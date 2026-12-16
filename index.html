@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>모도</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="모도 is an interactive phone app prototype for a Seoul meetup service, built from the approved core-screens design canvas: a ten-step onboarding that fills in a name tag (goals, name, group size, tastes, a first question) and ends with first meetup picks, a home with a swipe banner and drawn category icons, an explore list, a meetup detail page, an apply sheet, a CatchTable-style checkout with a held seat, a done screen, an entry ticket, a press-and-hold venue reveal, my meetups and a profile tab. White ground, strong coral buttons, near-black night screens and a clinking-glasses logo that animates on the splash. It works like a social event or meetup booking app.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+:root{color-scheme:light;--ink:#191F28;--g7:#333D4B;--g6:#4E5968;--g5:#6B7684;--g4:#8B95A1;--g3:#B0B8C1;--g2:#D1D6DB;--line:#E5E8EB;--div:#F2F4F6;--soft:#F2F4F6;--red:#FF5A47;--urg:#E0442E;--blue:#E0442E;--brand:#E0442E;--brand-d:#C7351F;--brand-s:#FFEDEA;--coral:#FF5A47;--plum:#191F28;
+--ease:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);--st:47px;--sb:34px}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;word-break:keep-all;background:#E9ECEF;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+img{display:block}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.phone{position:relative;width:390px;height:844px;border-radius:56px;background:#fff;overflow:hidden;box-shadow:0 0 0 11px #0B0D10,0 0 0 12px #2A2F36,0 40px 80px -20px rgba(20,26,36,.45),0 20px 40px -20px rgba(20,26,36,.3);transform:scale(var(--k,1));transform-origin:center;isolation:isolate}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:20px;z-index:100;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:var(--st);display:flex;align-items:center;justify-content:space-between;padding:4px 34px 0 46px;z-index:99;font-size:16px;font-weight:600;pointer-events:none;transition:color .3s}
+.sbar.light{color:#fff}
+.sbar svg{display:block}
+.home-ind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);z-index:99;pointer-events:none;transition:background .3s}
+.home-ind.light{background:#fff}
+.caption{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:#8B95A1}
+@media (max-width:520px),(pointer:coarse) and (max-width:900px){
+ body{background:#fff}.phone{width:100vw;height:100%;border-radius:0;box-shadow:none;transform:none}
+ .island,.sbar,.home-ind,.caption{display:none}
+ :root{--st:max(env(safe-area-inset-top),12px);--sb:max(env(safe-area-inset-bottom),12px)}
+}
+/* pages */
+.screens{position:absolute;inset:0;overflow:hidden;background:#000}
+.page{position:absolute;inset:0;background:#fff;overflow:hidden;will-change:transform}
+.page::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;transition:opacity .45s var(--ease)}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 20px;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.row>*{scroll-snap-align:start;flex:none}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.toast{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 76px);z-index:90;background:rgba(25,31,40,.96);color:#fff;border-radius:16px;padding:0 8px 0 18px;height:54px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:500;transform:translateY(20px) scale(.96);opacity:0;transition:transform .5s var(--spring),opacity .25s;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast button{color:#FF5A47;font-weight:600;font-size:15px;height:44px;padding:0 10px}
+/* splash */
+.splash{position:absolute;inset:0;z-index:200;background:var(--coral);color:#fff;display:grid;place-items:center;transition:opacity .4s cubic-bezier(.3,0,.8,.15),transform .45s cubic-bezier(.3,0,.8,.15)}
+.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.splash .w{text-align:center}
+.smk{display:block;margin:0 auto;overflow:visible;animation:punch 1.4s both}
+.smk .gL,.smk .gR,.smk .spk,.bigm .gL,.bigm .gR,.bigm .spk{transform-box:view-box}
+.smk .gL,.bigm .gL{transform-origin:35px 88px}.smk .gR,.bigm .gR{transform-origin:85px 88px}
+.smk .gL{animation:gL 1.4s both}.smk .gR{animation:gR 1.4s both}
+.smk .spk,.bigm .spk{transform-origin:60px 43px}
+.smk .spk{animation:spop .5s cubic-bezier(.34,1.56,.64,1) .5s both}
+.smk .spk path{stroke-dasharray:1 1;animation:spk .42s cubic-bezier(.16,1,.3,1) .52s both}
+.smk .spk path+path{animation-delay:.55s}
+@keyframes gL{0%{opacity:0;transform:translateX(-19px) rotate(-11deg);animation-timing-function:cubic-bezier(.16,1,.3,1)}14%{opacity:1;transform:translateX(-14px) rotate(-9deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}21%{transform:translateX(-17px) rotate(-11.5deg);animation-timing-function:cubic-bezier(.55,0,.85,.4)}36%{transform:none;animation-timing-function:cubic-bezier(.2,.9,.3,1)}45%{transform:translateX(-3px) rotate(-2.5deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}56%{transform:translateX(.8px) rotate(.6deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}66%,100%{transform:none}}
+@keyframes gR{0%{opacity:0;transform:translateX(19px) rotate(11deg);animation-timing-function:cubic-bezier(.16,1,.3,1)}14%{opacity:1;transform:translateX(14px) rotate(9deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}21%{transform:translateX(17px) rotate(11.5deg);animation-timing-function:cubic-bezier(.55,0,.85,.4)}36%{transform:none;animation-timing-function:cubic-bezier(.2,.9,.3,1)}45%{transform:translateX(3px) rotate(2.5deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}56%{transform:translateX(-.8px) rotate(-.6deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}66%,100%{transform:none}}
+@keyframes punch{0%,35%{transform:none}39%{transform:scale(.965)}52%,100%{transform:none}}
+@keyframes spop{from{transform:scale(.55)}}
+@keyframes spk{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.splash .lg{font-size:44px;font-weight:900;letter-spacing:-.06em;display:flex;justify-content:center}
+.splash .lg span{display:inline-block;animation:sl .8s cubic-bezier(.16,1,.3,1) .74s both}
+.splash .lg span:nth-child(2){animation-delay:.81s}
+@keyframes sl{from{transform:translateY(30px) scale(.8);opacity:0}}
+.splash .tl{margin-top:8px;font-size:15px;color:rgba(255,255,255,.85);animation:fu .7s var(--out) .93s both}
+.bigm{width:210px;height:146px;overflow:visible}
+.bigm .c1,.bigm .c2{transition:transform .9s var(--spring)}
+.bigm .c1{transform:translateX(-5px)}.bigm .c2{transform:translateX(5px)}
+.bigm .ln{transform-origin:13px 9px;transform:scale(0);transition:transform .5s var(--spring) .45s}
+.rvp.open .bigm .c1,.rvp.open .bigm .c2{transform:none}.rvp.open .bigm .ln{transform:scale(1)}
+.smk .tb{transform-origin:12px 12px;animation:ln .6s var(--spring) both}
+.smk .se{animation:sein .7s var(--spring) .1s both}
+.bigm{width:140px;height:140px}
+.bigm .tb{transform-origin:12px 12px;transform:scale(.7);transition:transform .7s var(--spring)}
+.bigm .se{transform:translate(var(--dx),var(--dy));opacity:.3;transition:transform .9s var(--spring),opacity .4s}
+.rvp.open .bigm .tb,.rvp.open .bigm .se{transform:none;opacity:1}
+.bigm .gL{transform:translateX(-16px) rotate(-9deg)}.bigm .gR{transform:translateX(16px) rotate(9deg)}
+.bigm .spk{transform:scale(0);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .3s,opacity .1s .3s}
+.rvp.open .bigm .gL{animation:hitL .9s both}.rvp.open .bigm .gR{animation:hitR .9s both}
+.rvp.open .bigm .spk{transform:none;opacity:1}
+.toast{bottom:calc(var(--sb) + 80px)}
+.page{background:var(--bg,#fff)}
+.page>.scroll>.host,.page>.pin{zoom:var(--z,1)}
+.host{width:390px}
+.pin{position:absolute;left:0;right:0;bottom:0;z-index:5}
+.pin>*{position:relative!important}
+.page a{-webkit-user-drag:none}
+.hold-fill{transition:none}
+#nick::placeholder{color:#B0B8C1;font-weight:600}
+[data-live=name]:empty::before{content:'이름';color:#D1D6DB}
+[data-gate]{transition:background .2s}
+@keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.nope{animation:nope .32s}
+
+[data-scr="Onb2-1-Welcome"] a{color:#4E5968}
+[data-scr="Onb2-1-Welcome"] a:hover{color:#191F28}
+[data-scr="Onb2-2-Goal"] a{color:#4E5968}
+[data-scr="Onb2-2-Goal"] a:hover{color:#191F28}
+[data-scr="Onb2-3-Name"] a{color:#4E5968}
+[data-scr="Onb2-3-Name"] a:hover{color:#191F28}
+[data-scr="Onb2-4-Size"] a{color:#4E5968}
+[data-scr="Onb2-4-Size"] a:hover{color:#191F28}
+[data-scr="Onb2-5-Card"] a{color:#4E5968}
+[data-scr="Onb2-5-Card"] a:hover{color:#191F28}
+[data-scr="Onb2-6-Tastes"] a{color:#4E5968}
+[data-scr="Onb2-6-Tastes"] a:hover{color:#191F28}
+[data-scr="Onb2-7-Question"] a{color:#4E5968}
+[data-scr="Onb2-7-Question"] a:hover{color:#191F28}
+[data-scr="Onb2-8-Loading"] a{color:#4E5968}
+[data-scr="Onb2-8-Loading"] a:hover{color:#191F28}
+@property --p{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes count{from{--p:0}to{--p:100}}
+.orbit{animation:orbit 1.6s linear 2}
+.spin{animation:orbit .9s linear infinite}
+.pct{animation:count 3.2s ease-out forwards;counter-reset:p var(--p)}
+.pct::after{content:counter(p) "%"}
+@media (prefers-reduced-motion:reduce){.orbit,.spin{animation:none}.pct{animation:none;--p:100}}
+[data-scr="Onb2-9-Nametag"] a{color:#4E5968}
+[data-scr="Onb2-9-Nametag"] a:hover{color:#191F28}
+[data-scr="Onb2-10-First"] a{color:#4E5968}
+[data-scr="Onb2-10-First"] a:hover{color:#191F28}
+[data-scr="Main"] a{color:#6B7684}
+[data-scr="Main"] a:hover{color:#191F28}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail>a{flex:none;scroll-snap-align:center}
+[data-scr="Explore"] a{color:#6B7684}
+[data-scr="Explore"] a:hover{color:#191F28}
+[data-scr="Explore"] input::placeholder{color:#6B7684}
+[data-scr="Detail"] a{color:#6B7684}
+[data-scr="Detail"] a:hover{color:#191F28}
+[data-scr="Apply"] a{color:#6B7684}
+[data-scr="Apply"] a:hover{color:#191F28}
+[data-scr="Pay"] a{color:#6B7684}
+[data-scr="Pay"] a:hover{color:#191F28}
+[data-scr="Done"] a{color:#6B7684}
+[data-scr="Done"] a:hover{color:#191F28}
+[data-scr="Ticket"] a{color:#6B7684}
+[data-scr="Ticket"] a:hover{color:#191F28}
+[data-scr="Reveal"] a{color:#fff}
+[data-scr="Reveal"] a:hover{color:#FF5A47}
+[data-scr="RevealOpen"] a{color:#fff}
+[data-scr="RevealOpen"] a:hover{color:#FF5A47}
+[data-scr="MyMeet"] a{color:#6B7684}
+[data-scr="MyMeet"] a:hover{color:#191F28}
+[data-scr="My"] a{color:#6B7684}
+[data-scr="My"] a:hover{color:#191F28}
+</style>
+</head>
+<body>
+<div class="stage">
+ <div class="phone" id="phone">
+  <div class="screens" id="screens"></div>
+  <div class="sbar" id="sbar"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.7 10.8.7 8 .7S2.7 1.7.8 3.6L2 4.9c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3C11.5 5 9.8 4.3 8 4.3S4.5 5 3.3 6.2l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4zm0 3.5c-.5 0-1 .2-1.3.6L8 11.6l1.3-1.4c-.3-.4-.8-.6-1.3-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".5"/></svg></span></div>
+  <div class="island"></div>
+  <div class="home-ind" id="hind"></div>
+  <div class="toast" id="toast"><span id="toastT"></span><button id="toastB"></button></div>
+  <div class="splash" id="splash"><div class="w"><svg class="smk" width="132" height="132" viewBox="14 14 92 92" aria-hidden="true"><g transform="translate(0 6)" fill="#FFFFFF"><g class="gL"><rect x="20" y="38" width="30" height="50" rx="9" transform="rotate(14 35 88)"/></g><g class="gR"><rect x="70" y="38" width="30" height="50" rx="9" transform="rotate(-14 85 88)"/></g><g class="spk" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"><path pathLength="1" d="M60 30V19"/><path pathLength="1" d="M48 33l-6-8"/><path pathLength="1" d="M72 33l6-8"/></g></g></svg></div></div>
+ </div>
+</div>
+<template id="t-Onb2-1-Welcome"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #191F28; color: #fff; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<img src="img/b87f89a38f47f6a05c659076f8536540.jpg" alt="카페 테이블에 모여 웃으며 이야기하는 사람들" style="position: absolute; left: 0; top: 0; width: 390px; height: 540px; object-fit: cover; object-position: 40% 30%; display: block">
+<div style="position: absolute; left: 0; right: 0; top: 330px; height: 212px; background: linear-gradient(180deg, rgba(25,31,40,0) 0%, rgba(25,31,40,.75) 55%, #191F28 100%)"></div>
+<div style="position: absolute; left: 20px; top: 59px; display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 900; letter-spacing: -0.06em; text-shadow: 0 1px 6px rgba(0,0,0,.35)"><svg width="24" height="24" viewBox="14 14 92 92" aria-hidden="true"><g transform="translate(0 6)" fill="#fff"><rect x="20" y="38" width="30" height="50" rx="9" transform="rotate(14 35 88)"></rect><rect x="70" y="38" width="30" height="50" rx="9" transform="rotate(-14 85 88)"></rect><path d="M60 30V19M48 33l-6-8M72 33l6-8" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"></path></g></svg>모도</div>
+<div style="position: absolute; left: 24px; right: 24px; top: 548px; text-align: center">
+<h1 style="margin: 0; font-size: 38px; line-height: 1.18; font-weight: 800; letter-spacing: -0.045em">평범한 일상을<br>새롭게 한다</h1>
+</div>
+<a href="Onb2-2-Goal.dc.html" style="position: absolute; left: 20px; right: 20px; top: 668px; height: 56px; border-radius: 28px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">시작하기</a>
+<a href="Main.dc.html" style="position: absolute; left: 20px; right: 20px; top: 736px; height: 56px; border-radius: 28px; background: #fff; color: #191F28; font-size: 17px; font-weight: 600; display: grid; place-items: center; text-decoration: none">이미 계정이 있어요</a>
+<p style="position: absolute; left: 24px; right: 24px; bottom: 14px; margin: 0; text-align: center; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,.62)">계속하면 <span style="text-decoration: underline">이용약관</span>과 <span style="text-decoration: underline">개인정보 처리방침</span>에 동의하게 돼요</p>
+</div></template>
+<template id="t-Onb2-2-Goal"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px">
+<div style="height: 52px; display: flex; align-items: center; padding: 0 8px">
+<a href="Onb2-1-Welcome.dc.html" aria-label="뒤로" style="margin-right: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">목표</span>
+<span style="width: 64px; display: flex; justify-content: flex-end; padding-right: 12px"></span>
+</div>
+<div style="margin: 4px 20px 0; height: 4px; border-radius: 2px; background: #F2F4F6"><div style="width: 14%; height: 100%; border-radius: 2px; background: #FF5A47"></div></div>
+</div>
+<h1 style="margin: 28px 20px 0; text-align: center; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em">모도에서 뭘 찾고 있어요?</h1>
+<p style="margin: 8px 20px 0; text-align: center; font-size: 15px; color: #6B7684">두 개까지 골라 주세요</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin: 28px 20px 0">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="6">
+<button onClick="{{g.toggle}}" aria-pressed="{{g.on}}" style="height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 18px; border-radius: 16px; background: #fff; border: {{g.border}}; font: inherit; font-size: 16px; font-weight: 600; color: #191F28; text-align: left; cursor: pointer">
+<span style="flex: 1">{{g.label}}</span>
+<span style="width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; background: {{g.dot}}; box-shadow: {{g.ring}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+</button>
+</sc-for>
+</div>
+<a data-gate="goals" href="Onb2-3-Name.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 16px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">다음</a>
+</div></template>
+<template id="t-Onb2-3-Name"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px">
+<div style="height: 52px; display: flex; align-items: center; padding: 0 8px">
+<a href="Onb2-2-Goal.dc.html" aria-label="뒤로" style="margin-right: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">이름표</span>
+<span style="width: 64px; display: flex; justify-content: flex-end; padding-right: 12px"></span>
+</div>
+<div style="margin: 4px 20px 0; height: 4px; border-radius: 2px; background: #F2F4F6"><div style="width: 28%; height: 100%; border-radius: 2px; background: #FF5A47"></div></div>
+</div>
+<h1 style="margin: 32px 20px 0; font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.045em">뭐라고<br>불러드릴까요?</h1>
+<p style="margin: 10px 20px 0; font-size: 15px; line-height: 1.5; color: #6B7684">본명이 아니어도 돼요</p>
+<label for="nick" style="position: absolute; left: -9999px">부를 이름</label>
+<input id="nick" value="" placeholder="이름을 입력해 주세요" autocomplete="off" maxlength="8" style="display: block; box-sizing: border-box; margin: 24px 20px 0; width: 350px; height: 56px; border: 0; border-bottom: 2px solid #191F28; font: inherit; font-size: 22px; font-weight: 700; color: #191F28; padding: 0 2px; outline: none; background: transparent">
+<div style="margin: 28px 20px 0">
+<div style="border-radius: 18px; overflow: hidden; border: 1px solid #E5E8EB; box-shadow: 0 6px 20px rgba(25,31,40,.07); background: #fff">
+<div style="height: 52px; background: #FF5A47; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">
+<b style="font-size: 16px; font-weight: 800; letter-spacing: -0.02em">안녕하세요, 저는</b>
+</div>
+<div style="min-height: 96px; display: grid; place-items: center; padding: 12px 18px"><b data-live="name" style="font-size: 44px; font-weight: 800; letter-spacing: -0.05em"></b></div>
+</div>
+</div>
+<p style="margin: 16px 20px 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"></path></svg>나중에 언제든 바꿀 수 있어요</p>
+<a data-gate="name" href="Onb2-4-Size.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 16px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">이름표에 쓰기</a>
+</div></template>
+<template id="t-Onb2-4-Size"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px">
+<div style="height: 52px; display: flex; align-items: center; padding: 0 8px">
+<a href="Onb2-3-Name.dc.html" aria-label="뒤로" style="margin-right: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">에너지</span>
+<span style="width: 64px; display: flex; justify-content: flex-end; padding-right: 12px"></span>
+</div>
+<div style="margin: 4px 20px 0; height: 4px; border-radius: 2px; background: #F2F4F6"><div style="width: 42%; height: 100%; border-radius: 2px; background: #FF5A47"></div></div>
+</div>
+<p style="margin: 28px 20px 0; text-align: center; font-size: 15px; font-weight: 600; color: #E0442E">지인, 좋은 이름이에요</p>
+<h1 style="margin: 6px 20px 0; text-align: center; font-size: 28px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em">몇 명일 때<br>제일 편해요?</h1>
+<div style="display: flex; flex-direction: column; gap: 12px; margin: 24px 20px 0">
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="3">
+<button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="display: flex; align-items: center; gap: 16px; padding: 10px 16px 10px 10px; border-radius: 18px; background: #fff; border: {{s.border}}; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+<img src="{{s.img}}" alt="{{s.alt}}" style="width: 112px; height: 104px; border-radius: 12px; object-fit: cover; flex: none">
+<span style="flex: 1"><b style="display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.03em">{{s.n}}</b><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #6B7684">{{s.desc}}</span></span>
+<span style="width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; background: {{s.dot}}; box-shadow: {{s.ring}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+</button>
+</sc-for>
+</div>
+<a data-gate="size" href="Onb2-5-Card.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 16px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">다음</a>
+</div></template>
+<template id="t-Onb2-5-Card"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px">
+<div style="height: 52px; display: flex; align-items: center; padding: 0 8px">
+<a href="Onb2-4-Size.dc.html" aria-label="뒤로" style="margin-right: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">에너지</span>
+<span style="width: 64px; display: flex; justify-content: flex-end; padding-right: 12px"></span>
+</div>
+<div style="margin: 4px 20px 0; height: 4px; border-radius: 2px; background: #F2F4F6"><div style="width: 50%; height: 100%; border-radius: 2px; background: #FF5A47"></div></div>
+</div>
+<div style="position: relative; margin: 44px auto 0; width: 300px; height: 330px">
+<div style="position: absolute; left: 14px; top: 46px; width: 200px; height: 260px; border-radius: 22px; background: #F2F4F6; transform: rotate(-9deg)"></div>
+<div style="position: absolute; right: 14px; top: 46px; width: 200px; height: 260px; border-radius: 22px; background: #F2F4F6; transform: rotate(9deg)"></div>
+<div style="position: absolute; left: 47px; top: 10px; width: 206px; height: 300px; box-sizing: border-box; border-radius: 22px; border: 3px solid #FF5A47; overflow: hidden; background: #fff; box-shadow: 0 10px 28px rgba(25,31,40,.14)">
+<img src="{{img}}" alt="{{alt}}" style="width: 100%; height: 236px; object-fit: cover; display: block">
+<div style="height: 58px; background: #FF5A47; color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 800; letter-spacing: -0.04em">{{type}}</div>
+</div>
+</div>
+<h1 style="margin: 24px 20px 0; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: -0.04em">{{type}}</h1>
+<p style="margin: 8px 36px 0; text-align: center; font-size: 16px; line-height: 1.55; color: #4E5968">{{d1}}<br>{{d2}}</p>
+<a href="Onb2-6-Tastes.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 16px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">다음</a>
+</div></template>
+<template id="t-Onb2-6-Tastes"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px">
+<div style="height: 52px; display: flex; align-items: center; padding: 0 8px">
+<a href="Onb2-5-Card.dc.html" aria-label="뒤로" style="margin-right: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">좋아하는 것</span>
+<span style="width: 64px; display: flex; justify-content: flex-end; padding-right: 12px"></span>
+</div>
+<div style="margin: 4px 20px 0; height: 4px; border-radius: 2px; background: #F2F4F6"><div style="width: 66%; height: 100%; border-radius: 2px; background: #FF5A47"></div></div>
+</div>
+<h1 style="margin: 24px 20px 0; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em">퇴근하고 뭐 할 때<br>제일 신나요?</h1>
+<p style="margin: 8px 20px 0; font-size: 15px; color: #6B7684">하나 이상 골라 주세요</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; margin: 22px 20px 0">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
+<button onClick="{{t.toggle}}" aria-pressed="{{t.on}}" style="border: 0; padding: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: #191F28">
+<span style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1">
+<span style="position: absolute; inset: 0; border-radius: 16px; background: {{t.back}}; transform: {{t.rot}}"></span>
+<img src="{{t.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block">
+<sc-if value="{{t.on}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 8px; bottom: 8px; width: 26px; height: 26px; border-radius: 7px; background: #191F28; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+</span>
+<span style="display: block; margin-top: 7px; font-size: 14px; font-weight: 600">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+<a data-gate="tastes" href="Onb2-7-Question.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 16px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">다음</a>
+</div></template>
+<template id="t-Onb2-7-Question"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px">
+<div style="height: 52px; display: flex; align-items: center; padding: 0 8px">
+<a href="Onb2-6-Tastes.dc.html" aria-label="뒤로" style="margin-right: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">첫 질문</span>
+<span style="width: 64px; display: flex; justify-content: flex-end; padding-right: 12px"><a href="Onb2-8-Loading.dc.html" style="font-size: 15px; color: #6B7684; text-decoration: none; padding: 12px 0">건너뛰기</a></span>
+</div>
+<div style="margin: 4px 20px 0; height: 4px; border-radius: 2px; background: #F2F4F6"><div style="width: 84%; height: 100%; border-radius: 2px; background: #FF5A47"></div></div>
+</div>
+<h1 style="margin: 28px 20px 0; text-align: center; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em">처음 만난 사람에게<br>받고 싶은 질문은?</h1>
+<p style="margin: 8px 20px 0; text-align: center; font-size: 15px; color: #6B7684">하나만 골라 주세요</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin: 28px 20px 0">
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="3">
+<button onClick="{{q.pick}}" aria-pressed="{{q.on}}" style="height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 18px; border-radius: 16px; background: #fff; border: {{q.border}}; font: inherit; font-size: 16px; font-weight: 600; color: #191F28; text-align: left; cursor: pointer">
+<span style="flex: 1">{{q.text}}</span>
+<span style="width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; background: {{q.dot}}; box-shadow: {{q.ring}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+</button>
+</sc-for>
+</div>
+<a data-gate="q" href="Onb2-8-Loading.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 16px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">다음</a>
+</div></template>
+<template id="t-Onb2-8-Loading"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px"><div style="height: 52px; display: flex; align-items: center; padding: 0 8px"><a href="Onb2-7-Question.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a></div></div>
+<div style="position: relative; margin: 72px auto 0; width: 200px; height: 200px">
+<div class="orbit" aria-hidden="true" style="position: absolute; inset: 0"><span style="position: absolute; left: 88.0px; top: 6.0px; width: 24px; height: 24px; border-radius: 50%; background: #FF5A47; opacity: 1.00"></span><span style="position: absolute; left: 147.0px; top: 31.0px; width: 22px; height: 22px; border-radius: 50%; background: #FF5A47; opacity: 0.89"></span><span style="position: absolute; left: 172.0px; top: 90.0px; width: 20px; height: 20px; border-radius: 50%; background: #FF5A47; opacity: 0.78"></span><span style="position: absolute; left: 149.0px; top: 149.0px; width: 18px; height: 18px; border-radius: 50%; background: #FF5A47; opacity: 0.67"></span><span style="position: absolute; left: 92.0px; top: 174.0px; width: 16px; height: 16px; border-radius: 50%; background: #FF5A47; opacity: 0.56"></span><span style="position: absolute; left: 35.0px; top: 151.0px; width: 14px; height: 14px; border-radius: 50%; background: #FF5A47; opacity: 0.45"></span><span style="position: absolute; left: 12.0px; top: 94.0px; width: 12px; height: 12px; border-radius: 50%; background: #FF5A47; opacity: 0.34"></span><span style="position: absolute; left: 37.0px; top: 37.0px; width: 10px; height: 10px; border-radius: 50%; background: #FF5A47; opacity: 0.23"></span></div>
+<div style="position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #4E5968; font-variant-numeric: tabular-nums"><span class="pct" role="status" aria-label="고르는 중"></span></div>
+</div>
+<h1 style="margin: 28px 20px 0; text-align: center; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em">지인님 테이블을<br>고르는 중이에요</h1>
+<div style="margin: 28px 20px 0; padding: 22px 24px; border-radius: 20px; background: #F9FAFB; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span style="margin-top: 1px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #191F28; display: grid; place-items: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span><div><div style="font-size: 15px; font-weight: 700; color: #191F28">원하는 것</div><div style="font-size: 14px; color: #6B7684; margin-top: 2px">회사 밖 친구, 퇴근 후 할 일</div></div></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span style="margin-top: 1px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #191F28; display: grid; place-items: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span><div><div style="font-size: 15px; font-weight: 700; color: #191F28">편한 인원</div><div style="font-size: 14px; color: #6B7684; margin-top: 2px">한 테이블파 · 여섯 명</div></div></div>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span style="margin-top: 1px"><span style="width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; border: 2.5px solid #E5E8EB; border-top-color: #FF5A47; flex: none" class="spin"></span></span><div><div style="font-size: 15px; font-weight: 700; color: #8B95A1">좋아하는 것</div><div style="font-size: 14px; color: #6B7684; margin-top: 2px">러닝 · 등산 · 노포 한식</div></div></div>
+</div>
+<a href="Onb2-9-Nametag.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 34px; height: 56px; border-radius: 16px; border: 1px solid #E5E8EB; color: #4E5968; font-size: 16px; font-weight: 600; display: grid; place-items: center; text-decoration: none">결과 보기</a>
+</div></template>
+<template id="t-Onb2-9-Nametag"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box; padding-top: 63px">
+<h1 style="margin: 16px 20px 0; text-align: center; font-size: 28px; font-weight: 800; letter-spacing: -0.045em">이름표가 완성됐어요</h1>
+<p style="margin: 8px 28px 0; text-align: center; font-size: 15px; line-height: 1.5; color: #6B7684">모임 날 같은 테이블 사람들에게 이렇게 보여요.<br>언제든 고칠 수 있어요.</p>
+<div style="margin: 24px 20px 0">
+<div style="border-radius: 18px; overflow: hidden; border: 1px solid #E5E8EB; box-shadow: 0 6px 20px rgba(25,31,40,.07); background: #fff">
+<div style="height: 52px; background: #FF5A47; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">
+<b style="font-size: 16px; font-weight: 800; letter-spacing: -0.02em">안녕하세요, 저는</b>
+<span style="font-size: 12px; font-weight: 600; opacity: .85">모도 이름표</span>
+</div>
+<div style="min-height: 112px; display: grid; place-items: center; padding: 12px 18px"><div style="text-align: center"><b style="display: block; font-size: 44px; font-weight: 800; letter-spacing: -0.05em; line-height: 1.1">지인</b><span style="display: block; margin-top: 6px; font-size: 14px; color: #6B7684">{{type}}</span></div></div>
+
+</div>
+</div>
+<div style="margin: 24px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; gap: 14px; font-size: 16px; line-height: 1.45"><span style="flex: none; color: #191F28; margin-top: 1px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"></path><circle cx="17" cy="9" r="2.8"></circle><path d="M17.5 14.6c2.3.4 3.6 2 4 4.4"></path></svg></span><span >{{line}}</span></div>
+<div style="display: flex; align-items: flex-start; gap: 14px; font-size: 16px; line-height: 1.45"><span style="flex: none; color: #191F28; margin-top: 1px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span><span >{{tastes}}</span></div>
+<div style="display: flex; align-items: flex-start; gap: 14px; font-size: 16px; line-height: 1.45"><span style="flex: none; color: #191F28; margin-top: 1px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></span><span >{{goals}}</span></div>
+<sc-if value="{{hasQ}}"><div style="display: flex; align-items: flex-start; gap: 14px; font-size: 16px; line-height: 1.45"><span style="flex: none; color: #191F28; margin-top: 1px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4z"></path></svg></span><span >첫 질문: {{q}}</span></div></sc-if>
+<div style="display: flex; align-items: flex-start; gap: 14px; font-size: 16px; line-height: 1.45"><span style="flex: none; color: #191F28; margin-top: 1px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"></path></svg></span><span style="text-decoration: underline">본인 인증은 첫 모임 신청할 때 해요</span></div>
+</div>
+<p style="margin: 18px 24px 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>회사, 직급, 나이는 이름표에 적히지 않아요</p>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 112px; border-top: 1px solid #E5E8EB; background: #fff; display: flex; align-items: flex-start; justify-content: space-between; padding: 14px 20px 0; box-sizing: border-box">
+<a href="Onb2-7-Question.dc.html" style="height: 52px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: #191F28; text-decoration: underline">고치기</a>
+<a href="Onb2-10-First.dc.html" style="height: 52px; padding: 0 26px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 16px; font-weight: 700; display: grid; place-items: center; text-decoration: none">첫 모임 보기</a>
+</div>
+</div></template>
+<template id="t-Onb2-10-First"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all; box-sizing: border-box">
+<div style="padding-top: 47px"><div style="height: 52px; display: flex; align-items: center; padding: 0 8px"><a href="Onb2-9-Nametag.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><span style="flex: 1; text-align: center; font-size: 16px; font-weight: 700">첫 모임</span><span style="width: 44px"></span></div></div>
+<h1 style="margin: 20px 20px 0; text-align: center; font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em"><span style="color: #FF5A47">지인</span>님, 이제<br>조금 알 것 같아요</h1>
+<div style="margin: 16px 20px 0; padding: 16px 18px; border-radius: 18px; background: #F9FAFB; text-align: center; font-size: 15px; line-height: 1.55; color: #333D4B">{{table}} 골라둘게요.<br>아마 <b>{{topic}} 얘기</b>로 시작할 거예요.</div>
+<div style="position: relative; margin: 30px 20px 0; padding: 22px 12px 12px; border-radius: 20px; border: 2px solid #FF5A47">
+<span style="position: absolute; left: 50%; top: -15px; transform: translateX(-50%); height: 28px; padding: 0 12px; border-radius: 14px; background: #FF5A47; color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap">지인님 취향으로 골랐어요</span>
+<div style="margin: 0 4px 14px; text-align: center"><div style="font-size: 14px; color: #4E5968">이 취향이 겹치는 분들이 자주 오는 모임이에요</div><div style="margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px"><sc-for list="{{chips}}" as="c"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 14px; background: #fff; border: 1px solid #E5E8EB; font-size: 13px; font-weight: 700; color: #191F28">{{c}}</span></sc-for></div></div>
+<a href="Detail.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; background: #fff; border: 0; box-shadow: 0 2px 10px rgba(25,31,40,.08); text-decoration: none; color: #191F28">
+<img src="img/56cd9476e532be04d7eddcfb0e25015d.jpg" alt="" style="width: 72px; height: 72px; border-radius: 12px; object-fit: cover; flex: none">
+<div style="flex: 1"><div style="font-size: 13px; font-weight: 700; color: #E0442E">목요일 19:30</div><b style="display: block; margin-top: 2px; font-size: 16px; font-weight: 700; line-height: 1.35">을지로 노포에서 고기 한 판</b><div style="margin-top: 3px; font-size: 13px; color: #6B7684">을지로3가 · 6명 · 30,000원</div></div>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #191F28; color: #fff; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</div>
+<div style="margin: 12px 20px 0; display: flex; flex-direction: column; gap: 10px">
+<a href="Detail.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid #E5E8EB;  text-decoration: none; color: #191F28">
+<img src="img/935fe3280447c8f30d6100fab5f3ce39.jpg" alt="" style="width: 72px; height: 72px; border-radius: 12px; object-fit: cover; flex: none">
+<div style="flex: 1"><div style="font-size: 13px; font-weight: 700; color: #E0442E">금요일 19:30</div><b style="display: block; margin-top: 2px; font-size: 16px; font-weight: 700; line-height: 1.35">퇴근하고 한강 5km</b><div style="margin-top: 3px; font-size: 13px; color: #6B7684">반포 · 10명 · 10,000원</div></div>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #191F28; color: #fff; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</div>
+<a href="Main.dc.html" style="position: absolute; left: 0; right: 0; bottom: 34px; height: 48px; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #4E5968">홈에서 더 둘러보기</a>
+</div></template>
+<template id="t-Main"><div style="position: relative; width: 390px; height: 2310px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<header style="background: #fff">
+<div style="padding-top: 47px"><div style="height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 16px"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 24px; font-weight: 900; letter-spacing: -0.06em; color: #E0442E"><svg width="26" height="26" viewBox="14 14 92 92" aria-hidden="true"><g transform="translate(0 6)" fill="#E0442E"><rect x="20" y="38" width="30" height="50" rx="9" transform="rotate(14 35 88)"></rect><rect x="70" y="38" width="30" height="50" rx="9" transform="rotate(-14 85 88)"></rect><path d="M60 30V19M48 33l-6-8M72 33l6-8" stroke="#E0442E" stroke-width="8" stroke-linecap="round" fill="none"></path></g></svg>모도</span><span style="flex: 1; height: 44px; border-radius: 22px; border: 2px solid #E0442E; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; font-size: 14px; color: #4E5968">송년 모임, 아직 자리 있어요<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span></div></div>
+<div class="rail" style="gap: 14px; padding: 4px 16px 0; align-items: center"><span style="flex: none; height: 38px; padding: 0 16px; border-radius: 19px; background: #191F28; color: #fff; font-size: 16px; font-weight: 700; display: grid; place-items: center">홈</span><span style="flex: none; height: 38px; padding: 0 4px; font-size: 16px; font-weight: 700; color: #191F28; display: inline-flex; align-items: center; gap: 2px">이번 주<span style="width: 5px; height: 5px; border-radius: 50%; background: #E0442E; margin-top: -12px"></span></span><span style="flex: none; height: 38px; padding: 0 4px; font-size: 16px; font-weight: 500; color: #4E5968; display: inline-flex; align-items: center; gap: 2px">클래스</span><span style="flex: none; height: 38px; padding: 0 4px; font-size: 16px; font-weight: 500; color: #4E5968; display: inline-flex; align-items: center; gap: 2px">혼자 와도</span><span style="flex: none; height: 38px; padding: 0 4px; font-size: 16px; font-weight: 500; color: #4E5968; display: inline-flex; align-items: center; gap: 2px">송년</span></div>
+</header>
+<div class="rail" style="gap: 10px; padding: 16px 24px 0; scroll-padding: 0 24px"><a href="Detail.dc.html" style="position: relative; width: 342px; height: 456px; border-radius: 20px; overflow: hidden; text-decoration: none; color: #fff"><img src="img/835ecd3cebadec995b3823a612a013cf.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.72) 100%)"></div>
+<span style="position: absolute; right: 18px; top: 18px; font-size: 14px; font-weight: 700; opacity: .92">영화</span>
+<div style="position: absolute; left: 22px; right: 96px; bottom: 22px"><div style="font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em">같은 영화, 다른 감상</div><div style="margin-top: 8px; font-size: 14px; opacity: .85">금요일 20:00 · 합정</div></div>
+<span style="position: absolute; right: 16px; bottom: 22px; height: 28px; padding: 0 10px 0 12px; border-radius: 14px; background: rgba(255,255,255,.28); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px">1 / 5 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a><a href="Detail.dc.html" style="position: relative; width: 342px; height: 456px; border-radius: 20px; overflow: hidden; text-decoration: none; color: #fff"><img src="img/7554c5bc2906f918845ef0e9d68af149.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.72) 100%)"></div>
+<span style="position: absolute; right: 18px; top: 18px; font-size: 14px; font-weight: 700; opacity: .92">이번 주 모도 나이트</span>
+<div style="position: absolute; left: 22px; right: 96px; bottom: 22px"><div style="font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em">처음 보는 넷이, 한 테이블에</div><div style="margin-top: 8px; font-size: 14px; opacity: .85">토요일 19:30 · 강남</div></div>
+<span style="position: absolute; right: 16px; bottom: 22px; height: 28px; padding: 0 10px 0 12px; border-radius: 14px; background: rgba(255,255,255,.28); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px">2 / 5 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a><a href="Detail.dc.html" style="position: relative; width: 342px; height: 456px; border-radius: 20px; overflow: hidden; text-decoration: none; color: #fff"><img src="img/9dbad1347b80ebc2953e9e6d49872935.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.72) 100%)"></div>
+<span style="position: absolute; right: 18px; top: 18px; font-size: 14px; font-weight: 700; opacity: .92">송년 모임</span>
+<div style="position: absolute; left: 22px; right: 96px; bottom: 22px"><div style="font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em">올해 마지막 모임, 아직 자리 있어요</div><div style="margin-top: 8px; font-size: 14px; opacity: .85">12월 20일 토요일 · 성수</div></div>
+<span style="position: absolute; right: 16px; bottom: 22px; height: 28px; padding: 0 10px 0 12px; border-radius: 14px; background: rgba(255,255,255,.28); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px">3 / 5 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a><a href="Detail.dc.html" style="position: relative; width: 342px; height: 456px; border-radius: 20px; overflow: hidden; text-decoration: none; color: #fff"><img src="img/cfac7fa770f4ccbf969b2c5151135499.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.72) 100%)"></div>
+<span style="position: absolute; right: 18px; top: 18px; font-size: 14px; font-weight: 700; opacity: .92">스케이트</span>
+<div style="position: absolute; left: 22px; right: 96px; bottom: 22px"><div style="font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em">처음 타도 괜찮아요</div><div style="margin-top: 8px; font-size: 14px; opacity: .85">토요일 20:00 · 잠실</div></div>
+<span style="position: absolute; right: 16px; bottom: 22px; height: 28px; padding: 0 10px 0 12px; border-radius: 14px; background: rgba(255,255,255,.28); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px">4 / 5 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a><a href="Detail.dc.html" style="position: relative; width: 342px; height: 456px; border-radius: 20px; overflow: hidden; text-decoration: none; color: #fff"><img src="img/a1f3483e941a408263c6fbb6c529b6b1.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.72) 100%)"></div>
+<span style="position: absolute; right: 18px; top: 18px; font-size: 14px; font-weight: 700; opacity: .92">북카페</span>
+<div style="position: absolute; left: 22px; right: 96px; bottom: 22px"><div style="font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em">한 권씩 들고 오세요</div><div style="margin-top: 8px; font-size: 14px; opacity: .85">수요일 19:30 · 서촌</div></div>
+<span style="position: absolute; right: 16px; bottom: 22px; height: 28px; padding: 0 10px 0 12px; border-radius: 14px; background: rgba(255,255,255,.28); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px">5 / 5 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a></div>
+<div class="rail" style="gap: 10px; padding: 24px 16px 0"><a href="Explore.dc.html" style="width: 72px; flex: none; text-decoration: none; color: #191F28; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500"><span style="width: 72px; height: 72px; border-radius: 20px; background: #F2F4F6; display: grid; place-items: center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-14 17 30)"><path d="M10 15h14l-2 22H12z" fill="#fff" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M11.3 25h11.4l-1.1 12h-9.2z" fill="#FF5A47"></path><path d="M10 15h14l-2 22H12z" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g><g transform="rotate(14 31 30)"><path d="M24 15h14l-2 22H26z" fill="#fff" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M25.3 25h11.4l-1.1 12h-9.2z" fill="#FF5A47"></path><path d="M24 15h14l-2 22H26z" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g><path d="M24 9V5M18 10l-2-3M30 10l2-3" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>모도 나이트</a><a href="Explore.dc.html" style="width: 72px; flex: none; text-decoration: none; color: #191F28; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500"><span style="width: 72px; height: 72px; border-radius: 20px; background: #F2F4F6; display: grid; place-items: center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 9h10v14l11 4c3 1 4.5 3 4.5 6v3H13z" fill="#FF5A47" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 14h-4M23 19h-4" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9 41h31M17 36v5M33 36v5" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>스케이트</a><a href="Explore.dc.html" style="width: 72px; flex: none; text-decoration: none; color: #191F28; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500"><span style="width: 72px; height: 72px; border-radius: 20px; background: #F2F4F6; display: grid; place-items: center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 33c0-5 2-10 5-14l7 4 6-6c4 6 10 9 17 10 2.5.4 3.5 2 3.5 4v2H6z" fill="#FF5A47" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 37h38.5" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 25l3-2M23 28l3-2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path></svg></span>러닝</a><a href="Explore.dc.html" style="width: 72px; flex: none; text-decoration: none; color: #191F28; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500"><span style="width: 72px; height: 72px; border-radius: 20px; background: #F2F4F6; display: grid; place-items: center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 25c0-7 5.4-12 12-12s12 5 12 12z" fill="#fff" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="24" cy="10" r="3" fill="#FF5A47" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M12 25h24l-3 15H15z" fill="#FF5A47" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 28l1 9M28 28l-1 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg></span>베이킹</a><a href="Explore.dc.html" style="width: 72px; flex: none; text-decoration: none; color: #191F28; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500"><span style="width: 72px; height: 72px; border-radius: 20px; background: #F2F4F6; display: grid; place-items: center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v20H8z" fill="#fff" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.5 12.5l30.5-4.5 1.2 8-30.5 4.5z" fill="#FF5A47" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 11l3 7M25 9.7l3 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path><path d="M8 27h32" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>영화</a><a href="Explore.dc.html" style="width: 72px; flex: none; text-decoration: none; color: #191F28; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500"><span style="width: 72px; height: 72px; border-radius: 20px; background: #F2F4F6; display: grid; place-items: center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20h20v9a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#FF5A47" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 22.5h2.5a4.5 4.5 0 0 1 0 9H30" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 15c-1.5-2 1.5-3 0-6M23 15c-1.5-2 1.5-3 0-6" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 42h32" fill="none" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>북카페</a></div>
+
+
+
+
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 40px 20px 14px"><div><h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.03em">이번 주 HOT 인기 모임</h2></div><a href="Explore.dc.html" style="flex: none; display: inline-flex; align-items: center; font-size: 14px; color: #4E5968; text-decoration: none; padding: 6px 0">더보기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></div><div class="rail" style="gap: 12px; padding: 0 20px; scroll-padding: 0 20px"><a href="Detail.dc.html" style="width: 210px; text-decoration: none; color: #191F28"><span style="position: relative; display: block"><img src="img/56cd9476e532be04d7eddcfb0e25015d.jpg" alt="" style="display: block; object-fit: cover; width: 210px; height: 158px; border-radius: 14px"><span style="position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 17px; background: rgba(0,0,0,.28); display: grid; place-items: center; color: #fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span><span style="position: absolute; left: 8px; bottom: 8px; height: 26px; padding: 0 9px; border-radius: 13px; background: #fff; display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: #191F28"><svg width="12" height="12" viewBox="0 0 24 24" fill="#191F28" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>4.8</span></span><div style="margin-top: 10px; font-size: 12px; color: #6B7684">맛집 · 을지로3가</div><div style="margin-top: 2px; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">을지로 노포에서 고기 한 판</div><div style="margin-top: 2px; font-size: 13px; color: #6B7684">목 19:30</div><div style="margin-top: 6px; font-size: 17px; font-weight: 800">30,000원</div><div style="margin-top: 2px; font-size: 13px; color: #E0442E; font-weight: 600">3자리 남음</div></a><a href="Detail.dc.html" style="width: 210px; text-decoration: none; color: #191F28"><span style="position: relative; display: block"><img src="img/935fe3280447c8f30d6100fab5f3ce39.jpg" alt="" style="display: block; object-fit: cover; width: 210px; height: 158px; border-radius: 14px"><span style="position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 17px; background: rgba(0,0,0,.28); display: grid; place-items: center; color: #fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span><span style="position: absolute; left: 8px; bottom: 8px; height: 26px; padding: 0 9px; border-radius: 13px; background: #fff; display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: #191F28"><svg width="12" height="12" viewBox="0 0 24 24" fill="#191F28" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>4.9</span></span><div style="margin-top: 10px; font-size: 12px; color: #6B7684">러닝 · 반포</div><div style="margin-top: 2px; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">퇴근하고 한강 5km</div><div style="margin-top: 2px; font-size: 13px; color: #6B7684">금 19:30</div><div style="margin-top: 6px; font-size: 17px; font-weight: 800">10,000원</div><div style="margin-top: 2px; font-size: 13px; color: #E0442E; font-weight: 600">6자리 남음</div></a><a href="Detail.dc.html" style="width: 210px; text-decoration: none; color: #191F28"><span style="position: relative; display: block"><img src="img/4672484eb13ceffd34ee9dbc775bb739.jpg" alt="" style="display: block; object-fit: cover; width: 210px; height: 158px; border-radius: 14px"><span style="position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 17px; background: rgba(0,0,0,.28); display: grid; place-items: center; color: #fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span><span style="position: absolute; left: 8px; bottom: 8px; height: 26px; padding: 0 9px; border-radius: 13px; background: #fff; display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: #191F28"><svg width="12" height="12" viewBox="0 0 24 24" fill="#191F28" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>4.8</span></span><div style="margin-top: 10px; font-size: 12px; color: #6B7684">책 · 서촌</div><div style="margin-top: 2px; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">한 권 읽고 오는 저녁</div><div style="margin-top: 2px; font-size: 13px; color: #6B7684">수 19:30</div><div style="margin-top: 6px; font-size: 17px; font-weight: 800">20,000원</div><div style="margin-top: 2px; font-size: 13px; color: #E0442E; font-weight: 600">4자리 남음</div></a><a href="Detail.dc.html" style="width: 210px; text-decoration: none; color: #191F28"><span style="position: relative; display: block"><img src="img/416835c9361b21b9156e4ff24091553d.jpg" alt="" style="display: block; object-fit: cover; width: 210px; height: 158px; border-radius: 14px"><span style="position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 17px; background: rgba(0,0,0,.28); display: grid; place-items: center; color: #fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span><span style="position: absolute; left: 8px; bottom: 8px; height: 26px; padding: 0 9px; border-radius: 13px; background: #fff; display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: #191F28"><svg width="12" height="12" viewBox="0 0 24 24" fill="#191F28" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>4.9</span></span><div style="margin-top: 10px; font-size: 12px; color: #6B7684">한강 · 여의도</div><div style="margin-top: 2px; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">한강에서 해 지는 거 보기</div><div style="margin-top: 2px; font-size: 13px; color: #6B7684">일 17:30</div><div style="margin-top: 6px; font-size: 17px; font-weight: 800">5,000원</div><div style="margin-top: 2px; font-size: 13px; color: #E0442E; font-weight: 600">4자리 남음</div></a><a href="Detail.dc.html" style="width: 210px; text-decoration: none; color: #191F28"><span style="position: relative; display: block"><img src="img/88c71996037535f22d4c46561daa75b7.jpg" alt="" style="display: block; object-fit: cover; width: 210px; height: 158px; border-radius: 14px"><span style="position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 17px; background: rgba(0,0,0,.28); display: grid; place-items: center; color: #fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span><span style="position: absolute; left: 8px; bottom: 8px; height: 26px; padding: 0 9px; border-radius: 13px; background: #fff; display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: #191F28"><svg width="12" height="12" viewBox="0 0 24 24" fill="#191F28" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>4.9</span></span><div style="margin-top: 10px; font-size: 12px; color: #6B7684">루프탑 · 해방촌</div><div style="margin-top: 2px; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">루프탑에서 노을 보고 저녁까지</div><div style="margin-top: 2px; font-size: 13px; color: #6B7684">토 17:00</div><div style="margin-top: 6px; font-size: 17px; font-weight: 800">25,000원</div><div style="margin-top: 2px; font-size: 13px; color: #E0442E; font-weight: 600">3자리 남음</div></a></div><a href="Detail.dc.html" style="position: relative; display: block; margin: 36px 20px 0; height: 200px; border-radius: 20px; overflow: hidden; text-decoration: none; color: #fff"><img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.2) 75%)"></div><div style="position: absolute; left: 22px; right: 22px; top: 22px"><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; background: #FF5A47; font-size: 12px; font-weight: 700">모도 오리지널</span><div style="margin-top: 12px; font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em">이번 주 모도 나이트<br>강남 · 토요일 19:30</div></div><div style="position: absolute; left: 22px; right: 22px; bottom: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span style="opacity: .9">60,000원 · 7자리 남음</span><span style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 18px; background: #fff; color: #191F28; font-weight: 700">자리 보기</span></div></a><div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 44px 20px 14px"><div><h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.03em">호스트 노트</h2><p style="margin: 4px 0 0; font-size: 14px; color: #6B7684">호스트가 직접 쓴 모임 이야기</p></div></div><div class="rail" style="gap: 12px; padding: 0 20px 6px; scroll-padding: 0 20px"><a href="Detail.dc.html" style="width: 300px; border-radius: 16px; overflow: hidden; border: 1px solid #E5E8EB; background: #fff; text-decoration: none; color: #191F28"><img src="img/935fe3280447c8f30d6100fab5f3ce39.jpg" alt="" style="display: block; object-fit: cover; width: 300px; height: 180px"><div style="padding: 16px 16px 18px"><div style="font-size: 16px; font-weight: 700; line-height: 1.4">6분 페이스가 처음 오는 분께 딱 맞는 이유</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.5; color: #4E5968; height: 63px; overflow: hidden">말하면서 달릴 수 있는 속도예요. 5km 끝나면 다 같이 편의점에서 물 한 병씩 마시고 헤어져요.</div><div style="margin-top: 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6B7684"><img src="img/f7c38dd840c0531c1e2e44f529b2dff8.jpg" alt="" style="display: block; object-fit: cover; width: 24px; height: 24px; border-radius: 50%">민지 · 러닝 호스트</div></div></a><a href="Detail.dc.html" style="width: 300px; border-radius: 16px; overflow: hidden; border: 1px solid #E5E8EB; background: #fff; text-decoration: none; color: #191F28"><img src="img/4672484eb13ceffd34ee9dbc775bb739.jpg" alt="" style="display: block; object-fit: cover; width: 300px; height: 180px"><div style="padding: 16px 16px 18px"><div style="font-size: 16px; font-weight: 700; line-height: 1.4">책 모임인데 책 얘기는 절반만 해요</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.5; color: #4E5968; height: 63px; overflow: hidden">각자 읽은 부분을 5분씩 이야기하고, 나머지는 그 책 덕분에 떠오른 얘기로 채워져요.</div><div style="margin-top: 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6B7684"><img src="img/83eed7fc3617529a882dad93acd049dd.jpg" alt="" style="display: block; object-fit: cover; width: 24px; height: 24px; border-radius: 50%">수아 · 책 호스트</div></div></a><a href="Detail.dc.html" style="width: 300px; border-radius: 16px; overflow: hidden; border: 1px solid #E5E8EB; background: #fff; text-decoration: none; color: #191F28"><img src="img/56cd9476e532be04d7eddcfb0e25015d.jpg" alt="" style="display: block; object-fit: cover; width: 300px; height: 180px"><div style="padding: 16px 16px 18px"><div style="font-size: 16px; font-weight: 700; line-height: 1.4">노포는 여섯 명이 가야 메뉴를 다 시켜요</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.5; color: #4E5968; height: 63px; overflow: hidden">을지로 단골집 중 그날 자리 있는 곳으로 가요. 장소는 하루 전에 공개돼요.</div><div style="margin-top: 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6B7684"><img src="img/bf4cc2a87bbf7a7e77a08978d1c027f4.jpg" alt="" style="display: block; object-fit: cover; width: 24px; height: 24px; border-radius: 50%">다은 · 맛집 호스트</div></div></a></div><div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 44px 20px 14px"><div><h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.03em">처음이라면</h2></div></div><div style="margin: 0 20px; border: 1px solid #E5E8EB; border-radius: 16px; padding: 0 18px"><div style="border-bottom: 1px solid #F2F4F6; padding: 4px 0"><button style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; font: inherit; background: none; border: 0; padding: 0; text-align: left; color: #191F28"><b style="color: #B0B8C1; font-size: 15px">Q</b><span style="flex: 1; font-size: 15px; font-weight: 600">혼자 신청해도 되나요?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><p style="margin: 0 0 14px 25px; font-size: 14px; line-height: 1.55; color: #4E5968">대부분 혼자 와요. 처음 보는 4~6명이 한 테이블에 앉도록 모도가 자리를 맞춰요.</p></div><div style="border-bottom: 1px solid #F2F4F6; padding: 4px 0"><button style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; font: inherit; background: none; border: 0; padding: 0; text-align: left; color: #191F28"><b style="color: #B0B8C1; font-size: 15px">Q</b><span style="flex: 1; font-size: 15px; font-weight: 600">장소는 언제 알려주나요?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div><div style=" padding: 4px 0"><button style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; font: inherit; background: none; border: 0; padding: 0; text-align: left; color: #191F28"><b style="color: #B0B8C1; font-size: 15px">Q</b><span style="flex: 1; font-size: 15px; font-weight: 600">못 가게 되면 어떻게 하나요?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div></div>
+<div style="height: 130px"></div>
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(255,255,255,.94); border-top: 1px solid #F2F4F6; padding-bottom: 34px">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: #191F28; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.2L12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z" fill="currentColor"></path></svg>홈</a>
+<a href="Explore.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #6B7684; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>둘러보기</a>
+<a href="MyMeet.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #6B7684; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"></rect><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"></path></svg>내 모임</a>
+<a href="My.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #6B7684; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"></path></svg>마이</a>
+</nav>
+</div></template>
+<template id="t-Explore"><div style="position: relative; width: 390px; height: 2280px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<header style="padding-top: 47px">
+<h1 style="margin: 0; padding: 0 20px; height: 52px; display: flex; align-items: center; font-size: 26px; font-weight: 700; letter-spacing: -0.035em">둘러보기</h1>
+<label style="display: flex; align-items: center; gap: 8px; margin: 4px 20px 0; height: 46px; border-radius: 14px; background: #F9FAFB; padding: 0 14px; color: #6B7684">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input placeholder="모임, 동네, 호스트 검색" aria-label="검색" style="flex: 1; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; color: #191F28">
+</label>
+<div style="display: flex; gap: 8px; overflow: hidden; padding: 14px 20px 4px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="9">
+<button style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: {{c.fw}}">{{c.t}}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 6px; overflow: hidden; padding: 10px 20px 6px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+<button style="flex: none; width: 48px; height: 62px; border-radius: 14px; border: 0; background: none; font: inherit; color: #191F28; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><small style="font-size: 12px; color: {{d.c}}">{{d.d}}</small><b style="font-size: 17px; font-variant-numeric: tabular-nums">{{d.n}}</b></button>
+</sc-for>
+</div>
+</header>
+<div style="padding: 16px 20px 2px; font-size: 13px; color: #6B7684">모임 <b style="color: #191F28">15</b>개</div>
+<sc-for list="{{items}}" as="x" hint-placeholder-count="15">
+<a href="Detail.dc.html" style="display: flex; gap: 14px; padding: 14px 20px; align-items: center; text-decoration: none; color: inherit">
+<div style="position: relative; width: 96px; height: 96px; border-radius: 14px; overflow: hidden; flex: none; background: #E5E8EB">
+<img src="{{x.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; right: 2px; top: 2px; width: 32px; height: 32px; display: grid; place-items: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{x.hf}}" stroke="{{x.hs}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,.35))"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span>
+</div>
+<div style="flex: 1">
+<div style="font-size: 12px; font-weight: 600; color: #6B7684">{{x.k}}</div>
+<h4 style="margin: 3px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35">{{x.title}}</h4>
+<div style="font-size: 13px; color: #6B7684; margin-top: 4px">{{x.meta}}</div>
+<div style="font-size: 13px; font-weight: 600; color: #333D4B; margin-top: 6px; display: flex; gap: 6px; align-items: center">{{x.price}}<span style="color: #B0B8C1">·</span><span style="flex: 1; max-width: 80px; height: 4px; border-radius: 2px; background: #F2F4F6; overflow: hidden"><span style="display: block; height: 100%; width: {{x.pct}}; background: #191F28; border-radius: 2px"></span></span><span style="font-weight: 500; color: #6B7684">{{x.cap}}</span></div>
+</div>
+</a>
+</sc-for>
+
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(255,255,255,.94); border-top: 1px solid #F2F4F6; padding-bottom: 34px">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #6B7684; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2L12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"></path></svg>홈</a>
+<a href="Explore.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: #191F28; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#fff"></path></svg>둘러보기</a>
+<a href="MyMeet.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #6B7684; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"></rect><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"></path></svg>내 모임</a>
+<a href="My.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #6B7684; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"></path></svg>마이</a>
+</nav>
+</div></template>
+<template id="t-Detail"><div style="position: relative; width: 390px; height: 1700px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+
+<div style="position: relative; height: 600px; overflow: hidden; background: #111">
+<img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="조명이 낮은 바 카운터에 나란히 앉은 사람들" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 45%, rgba(0,0,0,.78) 100%)"></div>
+<div style="position: absolute; top: 47px; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px">
+<a href="Main.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: grid; place-items: center; color: #fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<button aria-label="공유" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg></button>
+</div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 32px; color: #fff">
+<span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; background: #FF5A47; font-size: 12px; font-weight: 700">모도 오리지널</span>
+<h1 style="margin: 14px 0 0; font-size: 46px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.08">모도 나이트<br>강남</h1>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.85)">낯선 24명과 보내는 토요일 저녁</p>
+</div>
+</div>
+
+<div style="padding: 20px 24px 0; display: flex; align-items: center; gap: 6px; font-size: 15px; color: #4E5968"><span style="font-weight: 700; color: #191F28">★ 4.8</span><span>·</span><a href="#" style="color: #191F28; font-weight: 600">후기 312개</a><span>·</span><span>강남역 근처</span></div>
+
+<div style="margin: 18px 24px 0; padding: 18px 0; border-top: 1px solid #E5E8EB; border-bottom: 1px solid #E5E8EB; display: flex; align-items: center; gap: 14px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #FF5A47; display: grid; place-items: center; flex: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h5l-.6 6.2a2 2 0 0 1-3.8 0z"></path><path d="M7.5 12v6M5.5 18h4"></path><path d="M14 4h5l-.6 6.2a2 2 0 0 1-3.8 0z"></path><path d="M16.5 12v6M14.5 18h4"></path></svg></span>
+<div><div style="font-size: 16px; font-weight: 700">모도 팀이 진행해요</div><div style="font-size: 14px; color: #6B7684; margin-top: 2px">처음 오는 분도 어색하지 않게 챙겨요</div></div>
+</div>
+
+<div style="padding: 24px 24px 0; display: grid; gap: 22px">
+<sc-for list="{{highs}}" as="h" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px">
+<span style="width: 28px; flex: none; color: #191F28; padding-top: 2px" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{h.icon}}"></path></svg></span>
+<div><div style="font-size: 16px; font-weight: 700">{{h.t}}</div><div style="margin-top: 3px; font-size: 14px; line-height: 1.5; color: #6B7684">{{h.d}}</div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="padding: 36px 0 0">
+<h2 style="margin: 0 24px 14px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em">일정</h2>
+<div style="display: flex; gap: 10px; padding: 0 24px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{flow}}" as="f" hint-placeholder-count="4">
+<div style="flex: none; width: 150px; box-sizing: border-box; padding: 16px; border-radius: 16px; border: 1px solid #E5E8EB">
+<div style="font-size: 13px; font-weight: 700; color: #E0442E; font-variant-numeric: tabular-nums">{{f.t}}</div>
+<div style="margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 1.45">{{f.d}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="padding: 36px 24px 0">
+<h2 style="margin: 0 0 14px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em">남은 자리</h2>
+<sc-for list="{{seats}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; padding: 6px 0">
+<span style="width: 34px; font-size: 15px; font-weight: 600">{{s.l}}</span>
+<span style="flex: 1; height: 8px; border-radius: 4px; background: #F2F4F6; overflow: hidden"><span style="display: block; height: 100%; width: {{s.w}}; background: #191F28; border-radius: 4px"></span></span>
+<span style="width: 52px; text-align: right; font-size: 14px; font-weight: 700; color: #E0442E">{{s.r}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="padding: 36px 0 0">
+<div style="display: flex; align-items: baseline; gap: 8px; margin: 0 24px 14px"><span style="font-size: 32px; font-weight: 800; letter-spacing: -0.04em">4.8</span><span style="font-size: 14px; color: #6B7684">후기 312개</span></div>
+<div style="display: flex; gap: 10px; padding: 0 24px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="2">
+<div style="flex: none; width: 270px; box-sizing: border-box; padding: 18px; border-radius: 16px; border: 1px solid #E5E8EB">
+<div style="font-size: 14px; font-weight: 700">{{r.who}}</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #333D4B">{{r.t}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #E5E8EB; padding: 12px 20px 34px; display: flex; gap: 12px; align-items: center">
+<div style="flex: 1"><div style="font-size: 18px; font-weight: 800; letter-spacing: -0.03em">60,000원 <small style="font-size: 13px; font-weight: 500; color: #6B7684">/ 1인</small></div><div style="font-size: 13px; font-weight: 600; color: #191F28; text-decoration: underline">10.31 (토) 19:30</div></div>
+<a href="Apply.dc.html" style="width: 150px; height: 54px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">신청하기</a>
+</div>
+</div></template>
+<template id="t-Apply"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<div style="position: relative; height: 440px; overflow: hidden; background: #111"><img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="position: relative; background: #fff; border-radius: 24px 24px 0 0; margin-top: -24px; padding: 28px 20px 0">
+<span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; background: #F2F4F6; font-size: 12px; font-weight: 700; color: #4E5968">모도 오리지널 · 나이트</span>
+<div style="margin: 12px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.035em">모도 나이트 · 강남</div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,.4)"></div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; padding: 0 20px 34px">
+<div style="height: 28px; display: grid; place-items: center"><span style="width: 36px; height: 4px; border-radius: 2px; background: #D1D6DB"></span></div>
+<h3 style="margin: 6px 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.03em">모도 나이트 · 강남</h3>
+<p style="font-size: 14px; color: #6B7684; margin: 0 0 20px">10.31 (토) 19:30 · 강남역 근처</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 14px; background: #F2F4F6">
+<button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height: 44px; border: 0; border-radius: 10px; background: {{w.bg}}; box-shadow: {{w.sh}}; font: inherit; font-size: 15px; font-weight: 600; color: {{w.fg}}; line-height: 1.2">여성<small style="display: block; font-size: 11px; font-weight: 500">3자리 남음</small></button>
+<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 44px; border: 0; border-radius: 10px; background: {{m.bg}}; box-shadow: {{m.sh}}; font: inherit; font-size: 15px; font-weight: 600; color: {{m.fg}}; line-height: 1.2">남성<small style="display: block; font-size: 11px; font-weight: 500">4자리 남음</small></button>
+</div>
+<div style="height: 18px"></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid #191F28; background: #FAFBFC">
+<span style="width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 7px #191F28; flex: none"></span>
+<div><b style="font-size: 15px; display: block">참가 1명</b><span style="font-size: 13px; color: #6B7684">웰컴 드링크와 가벼운 안주 포함</span></div>
+<span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #4E5968">60,000원</span>
+</div>
+<button onClick="{{toggleOk}}" aria-pressed="{{ok}}" style="display: flex; width: 100%; align-items: center; gap: 10px; padding: 14px 0 18px; border: 0; background: none; font: inherit; font-size: 15px; color: #333D4B; text-align: left; cursor: pointer">
+<span style="width: 24px; height: 24px; border-radius: 8px; background: {{okBg}}; box-shadow: {{okRing}}; display: grid; place-items: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>모임 안내와 이용 규칙을 확인했어요
+</button>
+<a data-gate="apply" href="Pay.dc.html" style="height: 56px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 600; display: grid; place-items: center; text-decoration: none">60,000원 결제하기</a>
+</div>
+</div></template>
+<template id="t-Pay"><div style="position: relative; width: 390px; height: 1340px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+
+<div style="padding-top: 47px">
+<div style="height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 8px">
+<a href="Apply.dc.html" aria-label="닫기" style="width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="font-size: 18px; font-weight: 700">모도 나이트 · 강남</div>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #F9FAFB">
+<span style="height: 36px; padding: 0 12px; border-radius: 10px; background: #fff; border: 1px solid #FFD2CB; display: grid; place-items: center; font-size: 17px; font-weight: 800; color: #E0442E; font-variant-numeric: tabular-nums">06:49</span>
+<span style="font-size: 14px; color: #333D4B">7분 동안 자리를 잡아뒀어요. 시간 안에 결제해 주세요.</span>
+</div>
+
+<div style="padding: 24px 20px; border-bottom: 1px solid #E5E8EB">
+<h2 style="margin: 0; font-size: 18px; font-weight: 800">신청 정보</h2>
+<div style="margin-top: 10px; font-size: 15px; color: #333D4B">10월 31일 (토) · 저녁 7시 30분 · {{g}} 1자리</div>
+<div style="margin-top: 14px; display: flex; justify-content: center"><button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #D1D6DB; background: #fff; font: inherit; font-size: 15px; color: #191F28">같이 갈 친구가 있어요</button></div>
+</div>
+
+<div style="padding: 24px 20px; border-bottom: 1px solid #E5E8EB">
+<div style="display: flex; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 18px; font-weight: 800">오는 이유</h2><span style="font-size: 13px; color: #8B95A1">여러 개 골라도 돼요</span></div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{why}}" as="w" hint-placeholder-count="6">
+<button onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid {{w.bd}}; background: #fff; color: {{w.fg}}; font: inherit; font-size: 15px; font-weight: {{w.fw}}; cursor: pointer">{{w.t}}</button>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #6B7684">모도 팀이 테이블을 짤 때 참고해요</p>
+</div>
+
+<div style="padding: 24px 20px 12px; border-bottom: 1px solid #E5E8EB">
+<h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 800">결제 수단</h2>
+<sc-for list="{{pms}}" as="m" hint-placeholder-count="3">
+<button onClick="{{m.pick}}" style="width: 100%; height: 56px; border: 0; background: none; padding: 0; font: inherit; color: #191F28; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left">
+<span style="width: 22px; height: 22px; border-radius: 50%; box-shadow: {{m.ring}}; flex: none"></span>
+<span style="font-size: 16px; font-weight: 600">{{m.name}}</span>
+<span style="margin-left: auto; font-size: 13px; color: #6B7684">{{m.sub}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="padding: 24px 20px 0">
+<button onClick="{{toggleAgree}}" style="width: 100%; height: 60px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid #D1D6DB; background: #fff; font: inherit; color: #191F28; display: flex; align-items: center; gap: 12px; cursor: pointer">
+<span style="width: 24px; height: 24px; border-radius: 6px; background: {{agreeBg}}; box-shadow: {{agreeRing}}; display: grid; place-items: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size: 17px; font-weight: 700">모두 동의해요</span>
+</button>
+<div style="padding: 14px 4px 0; display: grid; gap: 12px; font-size: 14px; color: #4E5968">
+<div style="display: flex; justify-content: space-between"><span>개인정보 제3자 제공 동의 (필수)</span><a href="#" style="font-size: 13px">보기</a></div>
+<div>취소·환불 규칙 동의 (필수)</div>
+</div>
+<div style="margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid #FFD2CB; font-size: 14px; font-weight: 600; color: #C9381F">자리가 정해진 모임이라 날짜가 가까울수록 환불이 줄어요</div>
+<div style="margin-top: 10px; border: 1px solid #E5E8EB; border-radius: 12px; overflow: hidden">
+<sc-for list="{{fees}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; gap: 16px; padding: 13px 16px; border-top: {{f.bt}}; font-size: 14px"><span style="width: 64px; flex: none; color: #6B7684">{{f.k}}</span><span style="color: #191F28">{{f.v}}</span></div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; box-shadow: 0 -1px 0 #E5E8EB; padding: 14px 20px 34px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #6B7684"><span>신청 정보</span><b style="color: #191F28; font-weight: 700">10.31 (토) 19:30 · {{g}} 1</b></div>
+<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; color: #6B7684">결제 금액</span><b style="font-size: 20px; font-weight: 800; color: #E0442E">60,000원</b></div>
+<a data-gate="pay" href="Done.dc.html" style="margin-top: 12px; height: 56px; border-radius: 14px; background: {{ctaBg}}; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">결제하기</a>
+</div>
+</div></template>
+<template id="t-Done"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<div style="display: flex; flex-direction: column; align-items: center; padding: 167px 24px 0; text-align: center">
+<svg viewBox="0 0 88 88" width="88" height="88" aria-hidden="true"><circle cx="44" cy="44" r="40" fill="#FF5A47"></circle><path d="M28 45l11 11 21-23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h2 style="margin: 28px 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.035em">신청이 완료됐어요</h2>
+<p style="margin: 0; font-size: 15px; color: #6B7684; line-height: 1.5">장소는 하루 전 오후 6시에 알려드릴게요.<br>그날 만나요.</p>
+<div style="width: 100%; box-sizing: border-box; margin-top: 32px; padding: 18px; border-radius: 18px; background: #F9FAFB; text-align: left; display: flex; gap: 14px; align-items: center">
+<img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="" style="width: 56px; height: 56px; border-radius: 12px; object-fit: cover">
+<div><b style="display: block; font-size: 16px">모도 나이트 · 강남</b><span style="display: block; font-size: 13px; color: #6B7684; margin-top: 3px">10.31 (토) 19:30 · 여성</span></div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 4px">
+<a href="Ticket.dc.html" style="height: 56px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 600; display: grid; place-items: center; text-decoration: none">입장권 보기</a>
+<a href="Main.dc.html" style="height: 52px; border-radius: 14px; color: #333D4B; font-size: 16px; font-weight: 600; display: grid; place-items: center; text-decoration: none">홈으로</a>
+</div>
+</div></template>
+<template id="t-Ticket"><div style="position: relative; width: 390px; height: 860px; overflow: hidden; background: #F9FAFB; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<div style="position: absolute; top: 47px; left: 0; right: 0; height: 52px; display: flex; align-items: center; padding: 0 6px">
+<a href="Main.dc.html" aria-label="닫기" style="width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex: 1; text-align: center; font-size: 17px; font-weight: 600">입장권</div>
+<span style="width: 44px"></span>
+</div>
+<div style="padding: 111px 24px 0">
+<div style="position: relative; border-radius: 22px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.05), 0 24px 48px -12px rgba(25,31,40,.22); overflow: hidden">
+<div style="position: relative; height: 150px; background: #111">
+<img src="img/2e627a5d8a488338f107bd7509641ae3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: .85; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.65))"></div>
+<div style="position: absolute; left: 20px; bottom: 16px; right: 20px; color: #fff"><small style="font-size: 12px; font-weight: 600; opacity: .85">모도 오리지널</small><b style="display: block; font-size: 22px; letter-spacing: -0.03em; margin-top: 2px">모도 나이트 · 성수</b></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; padding: 20px">
+<div><small style="display: block; font-size: 12px; color: #6B7684">날짜</small><b style="display: block; font-size: 15px; margin-top: 3px">10.31 (토)</b></div>
+<div><small style="display: block; font-size: 12px; color: #6B7684">시간</small><b style="display: block; font-size: 15px; margin-top: 3px">19:30</b></div>
+<div><small style="display: block; font-size: 12px; color: #6B7684">자리</small><b style="display: block; font-size: 15px; margin-top: 3px">여성</b></div>
+<div><small style="display: block; font-size: 12px; color: #6B7684">장소</small><b style="display: block; font-size: 15px; margin-top: 3px; filter: blur(5px); opacity: .6">성수동 ○○○ 2층</b></div>
+</div>
+<a href="Reveal.dc.html" style="margin: 0 20px; padding: 12px 14px; border-radius: 12px; background: #F9FAFB; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #4E5968; text-decoration: none">
+<span style="display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>장소 공개까지</span>
+<b style="font-size: 15px; color: #191F28; font-variant-numeric: tabular-nums">22:14:05</b>
+</a>
+<div style="position: relative; height: 24px; margin-top: 16px">
+<span style="position: absolute; left: 20px; right: 20px; top: 50%; border-top: 2px dashed #E5E8EB"></span>
+<span style="position: absolute; top: 0; left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #F9FAFB"></span>
+<span style="position: absolute; top: 0; right: -12px; width: 24px; height: 24px; border-radius: 50%; background: #F9FAFB"></span>
+</div>
+<div role="img" aria-label="입장 QR 코드" style="width: 148px; height: 148px; margin: 6px auto 0; display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); grid-template-rows: repeat(25, minmax(0, 1fr)); gap: 0">
+<sc-for list="{{qr}}" as="q" hint-placeholder-count="625"><span style="background: {{q.c}}; border-radius: 1px; margin: 0.4px"></span></sc-for>
+</div>
+<div style="text-align: center; font-size: 12px; color: #6B7684; padding: 10px 0 20px; font-variant-numeric: tabular-nums; letter-spacing: .06em">MD-1031-7724</div>
+</div>
+</div>
+<div style="position: relative; height: 60px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 1px #E5E8EB; margin: 28px 24px 0; overflow: hidden">
+<span style="position: absolute; top: 0; bottom: 0; left: 0; width: 60px; background: #E0442E; border-radius: 30px"></span>
+<span style="position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #6B7684">밀어서 체크인</span>
+<span style="position: absolute; left: 4px; top: 4px; width: 52px; height: 52px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.15)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+</div>
+<p style="text-align: center; font-size: 13px; color: #6B7684; margin: 14px 0 0">현장에서 스태프에게 보여주세요</p>
+</div></template>
+<template id="t-Reveal"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #191F28; color: #fff; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<div style="position: absolute; top: 47px; left: 0; right: 0; height: 52px; display: flex; align-items: center; padding: 0 6px">
+<a href="Ticket.dc.html" aria-label="닫기" style="width: 44px; height: 44px; display: grid; place-items: center; color: #fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex: 1; text-align: center; font-size: 17px; font-weight: 600">장소 공개</div>
+<span style="width: 44px"></span>
+</div>
+<div style="padding: 99px 24px 0">
+<div style="height: 230px; display: grid; place-items: center">
+<svg width="140" height="140" viewBox="14 14 92 92" aria-hidden="true" style="overflow: visible"><g transform="translate(0 6)" fill="#FF5A47"><g transform="translate(-16 0) rotate(-9 35 88)"><rect x="20" y="38" width="30" height="50" rx="9" transform="rotate(14 35 88)"></rect></g><g transform="translate(16 0) rotate(9 85 88)"><rect x="70" y="38" width="30" height="50" rx="9" transform="rotate(-14 85 88)"></rect></g></g></svg>
+</div>
+<div style="text-align: center">
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; padding-bottom: 32px">성수동,<br>조용한 칵테일 바</h1>
+</div>
+<a href="RevealOpen.dc.html" style="position: relative; display: grid; place-items: center; height: 60px; border-radius: 30px; background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-weight: 700; overflow: hidden; text-decoration: none">
+<span style="position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: #E0442E"></span>
+<span style="position: relative">꾹 눌러서 열기</span>
+</a>
+</div>
+</div></template>
+<template id="t-RevealOpen"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #191F28; color: #fff; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<div style="position: absolute; top: 47px; left: 0; right: 0; height: 52px; display: flex; align-items: center; padding: 0 6px">
+<a href="Ticket.dc.html" aria-label="닫기" style="width: 44px; height: 44px; display: grid; place-items: center; color: #fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex: 1; text-align: center; font-size: 17px; font-weight: 600">장소 공개</div>
+<span style="width: 44px"></span>
+</div>
+<div style="padding: 99px 24px 0">
+<div style="height: 230px; display: grid; place-items: center">
+<svg width="140" height="140" viewBox="14 14 92 92" aria-hidden="true" style="overflow: visible"><g transform="translate(0 6)" fill="#FF5A47"><rect x="20" y="38" width="30" height="50" rx="9" transform="rotate(14 35 88)"></rect><rect x="70" y="38" width="30" height="50" rx="9" transform="rotate(-14 85 88)"></rect><path d="M60 30V19M48 33l-6-8M72 33l6-8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"></path></g></svg>
+</div>
+<div style="text-align: center">
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; padding-bottom: 28px">오늘 밤은 여기예요</h1>
+</div>
+<div style="border-radius: 20px; overflow: hidden; background: #fff; color: #191F28">
+<div style="height: 160px; background: #111"><img src="img/2e627a5d8a488338f107bd7509641ae3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 18px"><b style="font-size: 20px; letter-spacing: -0.03em; display: block">성수 「오른편」 2층</b><span style="display: block; font-size: 14px; color: #6B7684; margin-top: 4px">성수역 3번 출구에서 걸어서 6분 · 칵테일 바</span></div>
+</div>
+<a href="Ticket.dc.html" style="margin-top: 20px; height: 56px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 600; display: grid; place-items: center; text-decoration: none">입장권 보기</a>
+</div>
+</div></template>
+<template id="t-MyMeet"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<div style="height: 47px"></div>
+<div style="height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 20px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #191F28; color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: 700">지</span>
+<h1 style="margin: 0; flex: 1; font-size: 24px; font-weight: 800; letter-spacing: -0.04em">내 모임</h1>
+<div style="display: flex; border-radius: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.08)"><button aria-label="모임 찾기" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #191F28; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button aria-label="알림" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #191F28; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg></button></div>
+</div>
+<div style="padding: 10px 20px 0">
+<a href="#" style="display: inline-flex; align-items: center; gap: 2px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em; color: #191F28; text-decoration: none">다가오는 모임<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<div style="margin-top: 16px; display: grid; gap: 16px">
+<a href="Ticket.dc.html" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
+<div style="position: relative; width: 92px; flex: none; padding-bottom: 12px"><img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="" style="width: 92px; height: 92px; border-radius: 12px; object-fit: cover; display: block"><span style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 24px; padding: 0 10px; border-radius: 12px; background: #191F28; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 0 0 2px #fff">확정</span></div>
+<div style="flex: 1; padding-bottom: 18px; border-bottom: 1px solid #E5E8EB">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FF5A47"></span>모도 팀</div>
+<div style="margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.35">모도 나이트 · 강남</div>
+<div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>10.31 (토) 19:30</div>
+<div style="margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>강남역 근처 · 하루 전 공개</div>
+</div></a>
+<a href="Ticket.dc.html" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
+<div style="position: relative; width: 92px; flex: none; padding-bottom: 12px"><img src="img/935fe3280447c8f30d6100fab5f3ce39.jpg" alt="" style="width: 92px; height: 92px; border-radius: 12px; object-fit: cover; display: block"><span style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 24px; padding: 0 10px; border-radius: 12px; background: #fff; color: #E0442E; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 0 0 2px #fff, inset 0 0 0 1.5px #E0442E">대기 1번</span></div>
+<div style="flex: 1; padding-bottom: 18px; border-bottom: 1px solid #E5E8EB">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><img src="img/f7c38dd840c0531c1e2e44f529b2dff8.jpg" alt="" style="width: 18px; height: 18px; border-radius: 50%; object-fit: cover">민지</div>
+<div style="margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.35">한강 러닝 · 6분 페이스</div>
+<div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>11.8 (일) 08:00</div>
+<div style="margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>여의나루역 2번 출구</div>
+</div></a>
+</div>
+<h2 style="margin: 22px 0 16px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em">지난 모임</h2>
+<a href="Ticket.dc.html" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
+<div style="position: relative; width: 92px; flex: none; padding-bottom: 12px"><img src="img/56cd9476e532be04d7eddcfb0e25015d.jpg" alt="" style="width: 92px; height: 92px; border-radius: 12px; object-fit: cover; display: block"><span style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 24px; padding: 0 10px; border-radius: 12px; background: #FF5A47; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 0 0 2px #fff">후기 쓰기</span></div>
+<div style="flex: 1; padding-bottom: 18px; border-bottom: none">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><img src="img/bf4cc2a87bbf7a7e77a08978d1c027f4.jpg" alt="" style="width: 18px; height: 18px; border-radius: 50%; object-fit: cover">다은</div>
+<div style="margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.35">을지로 노포 · 여섯 명</div>
+<div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>10.12 (토) 18:00</div>
+<div style="margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>을지로3가</div>
+</div></a>
+</div>
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(255,255,255,.96); border-top: 1px solid #E5E8EB; padding-bottom: 34px">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #8B95A1; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2L12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"></path></svg>홈</a>
+<a href="Explore.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #8B95A1; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>둘러보기</a>
+<a href="MyMeet.dc.html" aria-current="page" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: #191F28; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3" fill="currentColor"></rect><path d="M3.5 9.5h17" stroke="#fff" stroke-width="1.9"></path><path d="M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg>내 모임</a>
+<a href="My.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #8B95A1; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20.5c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5z"></path></svg>마이</a>
+</nav>
+</div></template>
+<template id="t-My"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F2F4F6; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<div style="height: 47px"></div>
+<div style="height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px"><h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.04em">마이</h1><button aria-label="설정" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #191F28; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></button></div>
+<div style="padding: 4px 16px 0; display: grid; gap: 12px">
+<div style="background: #fff; border-radius: 20px">
+<a href="Onb2-9-Nametag.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 18px 18px; text-decoration: none; color: #191F28"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FF5A47; color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 800; flex: none">지</span><span style="flex: 1; display: flex; align-items: center; gap: 8px"><b style="font-size: 19px">지인</b><span style="height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid #FF5A47; color: #E0442E; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">한 테이블파</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<div style="border-top: 1px solid #F2F4F6; padding: 14px 18px 18px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 700">내 혜택</span><span style="font-size: 15px; font-weight: 800">쿠폰 1장 · 1,200P</span></div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button style="height: 44px; border: 0; border-radius: 10px; background: #F2F4F6; font: inherit; font-size: 14px; font-weight: 600; color: #191F28">쿠폰함</button>
+<button style="height: 44px; border: 0; border-radius: 10px; background: #F2F4F6; font: inherit; font-size: 14px; font-weight: 600; color: #191F28">포인트</button>
+<button style="height: 44px; border: 0; border-radius: 10px; background: #F2F4F6; font: inherit; font-size: 14px; font-weight: 600; color: #191F28">결제 수단</button>
+</div></div></div>
+<div style="background: #fff; border-radius: 20px; padding: 16px 18px 4px">
+<div style="font-size: 14px; font-weight: 700; color: #4E5968">내 활동</div>
+<div style="margin-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><a href="#" style="height: 52px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg><span style="font-size: 16px">신청 내역</span></a><a href="#" style="height: 52px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg><span style="font-size: 16px">찜한 모임</span></a><a href="#" style="height: 52px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"></path></svg><span style="font-size: 16px">내 후기</span></a><a href="#" style="height: 52px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6.5"></circle><path d="M5 20.5h14M9 10h6"></path></svg><span style="font-size: 16px">동네 도장</span></a><a href="#" style="height: 52px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="3.8" r="1.6"></circle><circle cx="12" cy="20.2" r="1.6"></circle><circle cx="3.8" cy="12" r="1.6"></circle><circle cx="20.2" cy="12" r="1.6"></circle></svg><span style="font-size: 16px">다시 한 테이블</span></a><a href="#" style="height: 52px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"></rect><path d="M7.5 10h5M7.5 14h9"></path></svg><span style="font-size: 16px">내 이름표</span></a></div>
+<a href="#" style="height: 48px; margin-top: 4px; border-top: 1px solid #F2F4F6; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 15px; color: #191F28; text-decoration: none">전체보기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="background: #fff; border-radius: 20px; padding: 14px 18px">
+<div style="font-size: 14px; font-weight: 700; color: #4E5968">설정</div>
+<a href="#" style="height: 54px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #191F28"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg><span style="flex: 1; font-size: 16px">알림</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="#" style="height: 54px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #191F28"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#191F28" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="flex: 1; font-size: 16px">본인 인증</span><span style="font-size: 14px; color: #6B7684">완료</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(255,255,255,.96); border-top: 1px solid #E5E8EB; padding-bottom: 34px">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #8B95A1; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2L12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"></path></svg>홈</a>
+<a href="Explore.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #8B95A1; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>둘러보기</a>
+<a href="MyMeet.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #8B95A1; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>내 모임</a>
+<a href="My.dc.html" aria-current="page" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: #191F28; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" fill="currentColor"></circle><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"></path></svg>마이</a>
+</nav>
+</div></template>
+<script>
+{
+/* ---------- screens from the design canvas ---------- */
+const META={"Onb2-1-Welcome": {"h": 844, "bg": "#191F28"}, "Onb2-2-Goal": {"h": 844, "bg": "#fff"}, "Onb2-3-Name": {"h": 844, "bg": "#fff"}, "Onb2-4-Size": {"h": 844, "bg": "#fff"}, "Onb2-5-Card": {"h": 844, "bg": "#fff"}, "Onb2-6-Tastes": {"h": 844, "bg": "#fff"}, "Onb2-7-Question": {"h": 844, "bg": "#fff"}, "Onb2-8-Loading": {"h": 844, "bg": "#fff"}, "Onb2-9-Nametag": {"h": 844, "bg": "#fff"}, "Onb2-10-First": {"h": 844, "bg": "#fff"}, "Main": {"h": 2310, "bg": "#fff"}, "Explore": {"h": 2280, "bg": "#fff"}, "Detail": {"h": 1700, "bg": "#fff"}, "Apply": {"h": 844, "bg": "#fff"}, "Pay": {"h": 1340, "bg": "#fff"}, "Done": {"h": 844, "bg": "#fff"}, "Ticket": {"h": 860, "bg": "#F9FAFB"}, "Reveal": {"h": 844, "bg": "#191F28"}, "RevealOpen": {"h": 844, "bg": "#191F28"}, "MyMeet": {"h": 844, "bg": "#fff"}, "My": {"h": 844, "bg": "#F2F4F6"}};
+const FACT={
+"Onb2-1-Welcome":function(DCLogic){
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+return Component;},
+"Onb2-2-Goal":function(DCLogic){
+class Component extends DCLogic {
+
+renderVals() {
+  const base = [{"label": "회사 밖 친구를 만들고 싶어요", "img": "img/5051c9081ecfdc7eaf5c172b522b1ee6.jpg", "on": true}, {"label": "퇴근 후에 할 일이 생겼으면", "img": "img/e1b614d1a6c051b51682c24071241506.jpg", "on": true}, {"label": "깊은 대화를 나누고 싶어요", "img": "img/a6f97be9aa272e6353fe0bc3812cacd8.jpg", "on": false}, {"label": "새 취미를 시작하고 싶어요", "img": "img/4703ba16dda1eb86cdeaee74539ce2f5.jpg", "on": false}, {"label": "몸 쓰는 걸 같이 하고 싶어요", "img": "img/c0accdb0c4c28a74d7bb9fa9c6393354.jpg", "on": false}, {"label": "자연스럽게 좋은 인연도", "img": "img/2cec2213b5d073e170272c299bcd0e46.jpg", "on": false}];
+  ME.goalLabels = base.map(g => g.label); const on = base.map((_, i) => ME.goals.includes(i));
+  return { goals: base.map((g, i) => ({ ...g, on: on[i],
+    border: on[i] ? '2px solid #191F28' : '1px solid #E5E8EB',
+    dot: on[i] ? '#191F28' : '#fff', ring: on[i] ? 'none' : 'inset 0 0 0 1.5px #D1D6DB',
+    toggle: () => { if (!on[i] && ME.goals.length >= 2) return; ME.goals = on[i] ? ME.goals.filter(x => x !== i) : ME.goals.concat(i); this.setState({}); } })) };
+}
+}
+return Component;},
+"Onb2-3-Name":function(DCLogic){
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+return Component;},
+"Onb2-4-Size":function(DCLogic){
+class Component extends DCLogic {
+
+renderVals() {
+  const S = [{"img": "img/9decc83b46f138ec46e54824f011f19b.jpg", "alt": "한옥 툇마루에 나란히 앉아 웃는 두 사람", "n": "2–3명", "desc": "소수로 깊게 이야기하는 게 편해요"}, {"img": "img/d6b4f260cf60615d81ccd990c1b86c37.jpg", "alt": "간판 불 켜진 거리에서 한 테이블에 둘러앉아 먹는 사람들", "n": "6명", "desc": "한 테이블에서 다 같이 이야기할 만큼"}, {"img": "img/3ae9ef9d4db86cb288a35db9fe0000cc.jpg", "alt": "붉은 조명 아래 북적이는 파티의 사람들", "n": "10명 이상", "desc": "북적북적, 새 얼굴이 많을수록 좋아요"}];
+  return { stops: S.map((s, i) => { const on = ME.size === i; return { ...s, on,
+    border: on ? '2px solid #191F28' : '1px solid #E5E8EB',
+    dot: on ? '#191F28' : '#fff', ring: on ? 'none' : 'inset 0 0 0 1.5px #D1D6DB',
+    pick: () => { ME.size = i; this.setState({}); } }; }) };
+}
+}
+return Component;},
+"Onb2-5-Card":function(DCLogic){
+class Component extends DCLogic {
+renderVals() { return TYPE(); }
+}
+return Component;},
+"Onb2-6-Tastes":function(DCLogic){
+class Component extends DCLogic {
+
+renderVals() {
+  const T = [{"label": "러닝", "img": "img/4ca708c3fabd80c1e09e312ea896d6b5.jpg", "back": "#191F28", "rot": "rotate(4deg)"}, {"label": "전시", "img": "img/8b166d1194f8af0f6c9624839b7cccda.jpg", "back": "#FF5A47", "rot": "rotate(-3deg)"}, {"label": "등산", "img": "img/885f62407693c8d4f5596e440c40934a.jpg", "back": "#D1D6DB", "rot": "rotate(3deg)"}, {"label": "보드게임", "img": "img/8a3362480ac6fb1650dbbaf05dfb2eca.jpg", "back": "#D1D6DB", "rot": "rotate(-4deg)"}, {"label": "동네 책방", "img": "img/6f2d63c345914592672ff15869e0c699.jpg", "back": "#191F28", "rot": "rotate(3deg)"}, {"label": "도자기", "img": "img/f6bd65ce8b17f84d2ed8c5c4fe7cada6.jpg", "back": "#FF5A47", "rot": "rotate(-3deg)"}, {"label": "와인", "img": "img/01e6141870153b593ea6d3fb0c610754.jpg", "back": "#FF5A47", "rot": "rotate(4deg)"}, {"label": "고기", "img": "img/872110e4239c4dcbef8e8ea333af4c07.jpg", "back": "#D1D6DB", "rot": "rotate(-3deg)"}, {"label": "노포 한식", "img": "img/982b35b5516062e21821ad263907d14e.jpg", "back": "#191F28", "rot": "rotate(3deg)"}];
+  ME.tasteLabels = T.map(t => t.label); const on = T.map((_, i) => ME.tastes.includes(i));
+  return { count: on.filter(Boolean).length, tiles: T.map((t, i) => ({ ...t, on: on[i], toggle: () => { ME.tastes = on[i] ? ME.tastes.filter(x => x !== i) : ME.tastes.concat(i); this.setState({}); } })) };
+}
+}
+return Component;},
+"Onb2-7-Question":function(DCLogic){
+class Component extends DCLogic {
+
+renderVals() {
+  const Q = ["요즘 퇴근하고 제일 기다려지는 건?", "회사 사람들은 모르는 내 취미는?", "다음 주말에 꼭 하고 싶은 거 하나는?"];
+  ME.qs = Q; return { qs: Q.map((text, i) => { const on = ME.q === i; return { text, on,
+    border: on ? '2px solid #191F28' : '1px solid #E5E8EB',
+    dot: on ? '#191F28' : '#fff', ring: on ? 'none' : 'inset 0 0 0 1.5px #D1D6DB',
+    pick: () => { ME.q = i; this.setState({}); } }; }) };
+}
+}
+return Component;},
+"Onb2-8-Loading":function(DCLogic){
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+return Component;},
+"Onb2-9-Nametag":function(DCLogic){
+class Component extends DCLogic {
+renderVals() { return NT(); }
+}
+return Component;},
+"Onb2-10-First":function(DCLogic){
+class Component extends DCLogic {
+renderVals() { return NT(); }
+}
+return Component;},
+"Main":function(DCLogic){
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+return Component;},
+"Explore":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() {
+    const B = 'img/';
+    const chips = ['전체', '오늘', '이번 주말', '퇴근 후', '러닝', '와인', '맛집', '책', '야외'].map((t, i) => i === 0
+      ? { t, bg: '#191F28', bd: '#191F28', fg: '#fff', fw: 600 }
+      : { t, bg: '#fff', bd: '#E5E8EB', fg: '#4E5968', fw: 500 });
+    const dn = ['오늘', '금', '토', '일', '월', '화', '수', '목', '금', '토', '일', '월', '화', '수'];
+    const days = dn.map((d, i) => ({ d, n: i < 3 ? 29 + i : i - 2, c: d === '일' ? '#C9381F' : '#6B7684' }));
+    const X = (img, k, title, meta, price, a, b, saved) => ({ img: B + img + '.jpg', k, title, meta, price, cap: a + '/' + b, pct: Math.round(a / b * 100) + '%', hf: saved ? '#E0442E' : 'none', hs: saved ? '#E0442E' : 'currentColor' });
+    const items = [
+      X('eb43642f23760cb4cf7638e4249e1db3', '모도 오리지널', '모도 나이트 · 강남', '강남역 근처 · 10.31 (토) 19:30', '60,000원', 17, 24),
+      X('316f4ed845d546c4a56dc0e47120ef71', '모도 오리지널', '모도 와인 · 한남', '한남동 · 11.6 (금) 19:30', '150,000원', 16, 24),
+      X('c2bdfd8c890fb15daeeacd86280c2c6a', '모도 오리지널', '모도 나이트 · 을지로', '을지로 일대 · 11.7 (토) 19:30', '60,000원', 18, 24),
+      X('56cd9476e532be04d7eddcfb0e25015d', '맛집 · 다은', '을지로 노포에서 고기 한 판', '을지로3가 · 10.29 (목) 19:30', '30,000원', 5, 8),
+      X('2e627a5d8a488338f107bd7509641ae3', '바 투어 · 혜원', '바 세 곳, 한 잔씩만', '성수동 · 10.30 (금) 20:00', '45,000원', 7, 10),
+      X('dc4cb16ec9109816293202db3034651b', '러닝 · 민지', '청계천 나이트 런 7km', '청계천 · 11.3 (화) 20:00', '10,000원', 11, 15),
+      X('4672484eb13ceffd34ee9dbc775bb739', '책 · 수아', '한 권 읽고 오는 저녁', '서촌 · 11.4 (수) 19:30', '20,000원', 4, 8),
+      X('340a9b5c519bb37d9ea05dab899e4bfc', '포차 · 다은', '종로 포차 두 곳', '종로3가 · 11.5 (목) 19:00', '35,000원', 6, 8),
+      X('935fe3280447c8f30d6100fab5f3ce39', '러닝 · 민지', '퇴근하고 한강 5km, 6분 페이스', '반포 · 10.30 (금) 19:30', '10,000원', 14, 20),
+      X('b378ed1e2c89b806a7d6bb9175f94f07', '와인 · 혜원', '와인 세 병 나눠 마시는 금요일', '한남 · 10.30 (금) 20:00', '55,000원', 6, 8, true),
+      X('88c71996037535f22d4c46561daa75b7', '루프탑 · 혜원', '루프탑에서 노을 보고 저녁까지', '해방촌 · 10.31 (토) 17:00', '25,000원', 9, 12),
+      X('e8c3cf27f7f6aa9ffc32df81e9aa5d24', '포차 · 다은', '익선동 포차, 여섯 명만', '종로 · 10.31 (토) 20:00', '30,000원', 4, 6),
+      X('1f08a68f750dd35b799dc233ae27f4ad', '위스키 · 혜원', '위스키 처음 마셔보는 밤', '신사 · 11.1 (일) 19:00', '48,000원', 5, 8),
+      X('416835c9361b21b9156e4ff24091553d', '한강 · 민지', '한강에서 해 지는 거 보기', '여의도 · 11.1 (일) 17:30', '5,000원', 12, 16),
+      X('4bf6e02da9430009c8734995f792e1f0', '칵테일 · 혜원', '칵테일 두 잔과 재즈', '이태원 · 10.31 (토) 21:00', '40,000원', 3, 8)
+    ];
+    return { chips, days, items };
+  }
+}
+return Component;},
+"Detail":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      highs: [
+        { t: '네 명씩 앉아요', d: '한 시간 뒤 테이블을 바꿔서 여러 사람을 만나요', icon: 'M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4 20.5c.8-4 4-6 8-6s7.2 2 8 6' },
+        { t: '장소는 하루 전에 열려요', d: '강남역 근처 바, 전날 오후 6시에 알려드려요', icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7v5' },
+        { t: '드링크와 안주 포함', d: '웰컴 드링크, 가벼운 안주, 이름표까지 참가비에 있어요', icon: 'M6 3.5h12l-1.5 7a4.5 4.5 0 0 1-9 0zM12 15v5.5M8.5 20.5h7' }
+      ],
+      flow: [
+        { t: '19:30', d: '이름표 받고 웰컴 드링크' },
+        { t: '20:00', d: '네 명씩 첫 테이블' },
+        { t: '21:00', d: '테이블 한 번 바꾸기' },
+        { t: '22:00', d: '마음 맞는 사람끼리' }
+      ],
+      seats: [
+        { l: '여성', w: '75%', r: '3자리' },
+        { l: '남성', w: '66%', r: '4자리' }
+      ],
+      reviews: [
+        { who: '서연 · 강남', t: '테이블이 바뀌니까 어색할 틈이 없었어요. 몇 년 만에 새로운 사람을 만났어요.' },
+        { who: '준호 · 성수', t: '혼자 가도 될까 했는데 거의 다 혼자 왔더라고요. 다음 달 것도 바로 신청했어요.' }
+      ]
+    };
+  }
+}
+return Component;},
+"Apply":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() {
+    const seg = i => { const on = ME.gender === i; return { on, bg: on ? '#fff' : 'none', sh: on ? '0 1px 3px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04)' : 'none', fg: on ? '#191F28' : '#6B7684', pick: () => { ME.gender = i; this.setState({}); } }; };
+    return { w: seg(0), m: seg(1), ok: ME.rules, okBg: ME.rules ? '#191F28' : '#fff', okRing: ME.rules ? 'none' : 'inset 0 0 0 2px #D1D6DB', toggleOk: () => { ME.rules = !ME.rules; this.setState({}); } };
+  }
+}
+return Component;},
+"Pay":function(DCLogic){
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { why: {}, pm: -1, agree: false }; }
+  renderVals() {
+    const W = ['새 친구', '편한 대화', '취미 찾기', '그냥 궁금해서', '설렘도 좋아요', '동네 사람'];
+    const P = [{ name: '토스페이', sub: '바로 결제' }, { name: '카카오페이', sub: '' }, { name: '신용·체크카드', sub: '국민 1234' }];
+    const agree = this.state.agree;
+    return {
+      g: ME.gender === 1 ? '남성' : '여성',
+      why: W.map((t, i) => {
+        const on = !!this.state.why[i];
+        return { t, on, bd: on ? '#E0442E' : '#D1D6DB', fg: on ? '#E0442E' : '#333D4B', fw: on ? 700 : 500,
+          toggle: () => this.setState({ why: Object.assign({}, this.state.why, { [i]: !on }) }) };
+      }),
+      pms: P.map((p, i) => ({ name: p.name, sub: p.sub,
+        ring: i === this.state.pm ? 'inset 0 0 0 7px #E0442E' : 'inset 0 0 0 2px #D1D6DB',
+        pick: () => this.setState({ pm: i }) })),
+      agreeBg: agree ? '#E0442E' : '#fff', agreeRing: agree ? 'none' : 'inset 0 0 0 2px #D1D6DB',
+      toggleAgree: () => this.setState({ agree: !agree }),
+      ctaBg: '#E0442E',
+      fees: [
+        { k: '3일 전까지', v: '전액 환불', bt: 'none' },
+        { k: '2일 전', v: '30,000원 환불', bt: '1px solid #E5E8EB' },
+        { k: '1일 전 · 당일', v: '환불 없음', bt: '1px solid #E5E8EB' },
+        { k: '노쇼', v: '다음 모임 2주간 신청 제한', bt: '1px solid #E5E8EB' }
+      ]
+    };
+  }
+}
+return Component;},
+"Done":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+return Component;},
+"Ticket":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() {
+    let s = 91731;
+    const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    const fin = (x, y, ox, oy) => {
+      const dx = x - ox, dy = y - oy;
+      if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null;
+      const edge = dx === 0 || dy === 0 || dx === 6 || dy === 6;
+      const core = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
+      return edge || core;
+    };
+    const qr = [];
+    for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+      let v = fin(x, y, 0, 0);
+      if (v === null) v = fin(x, y, 18, 0);
+      if (v === null) v = fin(x, y, 0, 18);
+      const inZone = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+      if (v === null) v = inZone ? false : r() > 0.52;
+      qr.push({ c: v ? '#191F28' : 'transparent' });
+    }
+    return { qr };
+  }
+}
+return Component;},
+"Reveal":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+return Component;},
+"RevealOpen":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() {
+    const g = 'rgba(255,255,255,.14)';
+    return { ppl: [
+      { i: '디', r: '디자이너', bg: g }, { i: '요', r: '요리사', bg: g },
+      { i: '개', r: '개발자', bg: g }, { i: '나', r: '나', bg: '#E0442E' }
+    ] };
+  }
+}
+return Component;},
+"MyMeet":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+return Component;},
+"My":function(DCLogic){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+return Component;}
+};
+const TABS=['Main','Explore','MyMeet','My'];
+const MODE={Apply:'up',Ticket:'up',Reveal:'fade',RevealOpen:'fade',Done:'fade','Onb2-8-Loading':'fade','Onb2-9-Nametag':'fade'};
+/* what the person answers in onboarding and checkout: nothing is pre-filled */
+const ME={name:'',goals:[],size:null,tastes:[],q:null,gender:null,rules:false,goalLabels:[],tasteLabels:[],qs:[]};
+const TYPES=[
+ {type:'깊은 대화파',d1:'두세 명이 마주 앉아',d2:'천천히 이야기하는 걸 좋아해요',line:'두세 명이 편해요',table:'소수 테이블로',img:'img/9decc83b46f138ec46e54824f011f19b.jpg',alt:'한옥 툇마루에 나란히 앉아 웃는 두 사람'},
+ {type:'한 테이블파',d1:'여섯 명이 둘러앉아',d2:'다 같이 이야기하는 걸 좋아해요',line:'여섯 명이 편해요',table:'여섯 명 테이블로',img:'img/d6b4f260cf60615d81ccd990c1b86c37.jpg',alt:'간판 불 켜진 거리에서 한 테이블에 둘러앉아 먹는 사람들'},
+ {type:'북적북적파',d1:'새 얼굴이 많은 자리에서',d2:'여럿이 어울리는 걸 좋아해요',line:'여럿이 북적이는 게 편해요',table:'여럿이 모이는 모임으로',img:'img/3ae9ef9d4db86cb288a35db9fe0000cc.jpg',alt:'붉은 조명 아래 북적이는 파티의 사람들'}];
+const GOALS=['회사 밖 친구','퇴근 후 할 일','깊은 대화','새 취미','같이 몸 쓰기','좋은 인연'];
+const TYPE=()=>TYPES[ME.size==null?1:ME.size];
+/* the name tag; someone who skipped onboarding sees the sample one */
+function NT(){const t=TYPE();const done=ME.size!=null;
+ const tastes=ME.tastes.length?ME.tastes.map(i=>ME.tasteLabels[i]):(done?[]:['러닝','등산','노포 한식']);
+ const goals=ME.goals.length?ME.goals.map(i=>GOALS[i]):(done?[]:['회사 밖 친구','퇴근 후 할 일']);
+ const q=ME.q!=null?ME.qs[ME.q]:(done?'':'다음 주말에 꼭 하고 싶은 거 하나는?');
+ return {...t,tastes:tastes.join(' · '),goals:goals.join(', '),q,hasQ:!!q,topic:tastes[0]||'요즘 사는',chips:[t.type,...tastes.slice(0,2)]}}
+const GATE={
+ goals:[()=>ME.goals.length>0,'하나 이상 골라 주세요'],
+ name:[()=>ME.name.length>0,'부를 이름을 적어 주세요'],
+ size:[()=>ME.size!=null,'하나 골라 주세요'],
+ tastes:[()=>ME.tastes.length>0,'하나 이상 골라 주세요'],
+ q:[()=>ME.q!=null,'하나 고르거나 건너뛰기를 눌러 주세요'],
+ apply:[()=>ME.gender!=null&&ME.rules,()=>ME.gender==null?'여성 또는 남성 자리를 골라 주세요':'안내와 규칙 확인에 체크해 주세요'],
+ pay:[i=>i.state.pm>=0&&i.state.agree,i=>i.state.pm<0?'결제 수단을 골라 주세요':'약관에 동의해 주세요']};
+function gates(page){page.querySelectorAll('a[data-gate]').forEach(a=>{const g=GATE[a.dataset.gate];if(!a.dataset.bg)a.dataset.bg=a.style.background;
+ const ok=g[0](page._inst);a.style.background=ok?a.dataset.bg:'#D1D6DB';a.setAttribute('aria-disabled',ok?'false':'true')})}
+
+/* ---------- utils ---------- */
+const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const phone=$('#phone'),screens=$('#screens');
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n||8)}catch(e){}};
+const anim=(e,k,o)=>e.animate(k,Object.assign({fill:'forwards'},o)).finished;
+const EASE='cubic-bezier(.32,.72,0,1)';
+const mobile=()=>matchMedia('(max-width:520px),(pointer:coarse) and (max-width:900px)').matches;
+const fit=()=>{const m=mobile();phone.style.setProperty('--k',m?1:Math.min(1,(innerHeight-56)/868,(innerWidth-40)/414));
+ document.documentElement.style.setProperty('--z',m?Math.min(innerWidth/390,1.15):1)};
+addEventListener('resize',fit);fit();
+const light=v=>{$('#sbar').classList.toggle('light',v);$('#hind').classList.toggle('light',v)};
+let tt;const toast=t=>{const e=$('#toast');$('#toastT').textContent=t;$('#toastB').style.display='none';e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+
+/* ---------- a small renderer for the canvas's template format ---------- */
+class DCLogic{constructor(){this.props={};this.state={}}
+ setState(p){Object.assign(this.state,typeof p==='function'?p(this.state):p);this._r&&this._r()}}
+const HOLE=/\{\{\s*([^}]+?)\s*\}\}/g;
+function ev(expr,sc){expr=expr.trim();
+ if(expr==='true')return true;if(expr==='false')return false;if(expr==='null')return null;
+ if(/^-?\d+(\.\d+)?$/.test(expr))return +expr;
+ if(/^(['"]).*\1$/.test(expr))return expr.slice(1,-1);
+ let v=sc;for(const k of expr.split('.')){if(v==null)return undefined;v=v[k]}return v}
+const whole=s=>{const m=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(s);return m&&m[1]};
+const interp=(s,sc)=>s.replace(HOLE,(_,e)=>{const v=ev(e,sc);return v==null?'':String(v)});
+function proc(node,sc){
+ for(const c of [...node.childNodes]){
+  if(c.nodeType===3){if(c.data.includes('{{'))c.data=interp(c.data,sc);continue}
+  if(c.nodeType!==1)continue;
+  const tag=c.localName;
+  if(tag==='sc-for'){const list=ev(whole(c.getAttribute('list'))||'',sc)||[];const as=c.getAttribute('as')||'item';
+   const frag=c.ownerDocument.createDocumentFragment();
+   list.forEach((it,i)=>{const k=c.cloneNode(true);const s=Object.create(sc);s[as]=it;s.index=i;proc(k,s);while(k.firstChild)frag.appendChild(k.firstChild)});
+   c.replaceWith(frag);continue}
+  if(tag==='sc-if'){const v=c.getAttribute('value');const on=!!(whole(v||'')?ev(whole(v),sc):v);
+   if(on){proc(c,sc);c.replaceWith(...c.childNodes)}else c.remove();continue}
+  for(const a of [...c.attributes]){
+   if(a.name.startsWith('hint-')){c.removeAttribute(a.name);continue}
+   const w=whole(a.value);
+   if(a.name.startsWith('on')&&w){const fn=ev(w,sc);c.removeAttribute(a.name);if(typeof fn==='function')c.addEventListener(a.name.slice(2),e=>{fn(e)});continue}
+   if(a.value.includes('{{'))c.setAttribute(a.name,interp(a.value,sc))}
+  proc(c,sc)}}
+function renderInto(page){
+ const name=page.dataset.scr,inst=page._inst;
+ const frag=document.getElementById('t-'+name).content.cloneNode(true);
+ proc(frag,Object.assign(Object.create(null),inst.renderVals()));
+ /* the name typed in onboarding shows on later screens */
+ if(ME.name){const w=document.createTreeWalker(frag,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.data.includes('지인'))n.data=n.data.split('지인').join(ME.name)}
+ frag.querySelectorAll('input#nick').forEach(i=>i.setAttribute('value',ME.name));
+ frag.querySelectorAll('[data-live=name]').forEach(e=>e.textContent=ME.name);
+ const host=page.querySelector('.host'),sc=page.querySelector('.scroll'),top=sc.scrollTop;
+ host.replaceChildren(frag);page.querySelectorAll('.pin').forEach(p=>p.remove());
+ const root=host.firstElementChild;
+ /* tall screens scroll inside the phone; their bottom bars stay pinned */
+ if(META[name].h>844){root.style.overflow='visible';
+  for(const k of [...root.children]){const st=k.style;
+   if(st.position==='absolute'&&st.bottom==='0px'&&st.left==='0px'&&st.right==='0px'){
+    const pin=document.createElement('div');pin.className='pin';pin.appendChild(k);page.appendChild(pin);}}}
+ sc.scrollTop=top;gates(page);
+ page._enhance&&page._enhance(page)}
+function screen(name){
+ const page=document.createElement('div');page.className='page';page.dataset.scr=name;
+ page.style.setProperty('--bg',META[name].bg);
+ page.innerHTML='<div class="scroll"><div class="host"></div></div>';
+ const C=FACT[name](DCLogic);const inst=new C();inst.props=inst.props||{};inst.state=inst.state||{};
+ inst._r=()=>renderInto(page);page._inst=inst;page._light=META[name].bg.toUpperCase()==='#191F28';
+ page._enhance=ENH[name];renderInto(page);return page}
+
+/* ---------- navigation ---------- */
+const stack=[];const top=()=>stack[stack.length-1];
+let busy=false;
+function push(page,mode='slide'){
+ const prev=top();screens.appendChild(page);stack.push(page);page._mode=mode;light(page._light);
+ if(mode==='slide'){anim(page,[{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:520,easing:EASE});
+  if(prev){anim(prev,[{transform:'translateX(0)'},{transform:'translateX(-28%)'}],{duration:520,easing:EASE});prev.style.setProperty('--dim',.12)}}
+ else if(mode==='up')return anim(page,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:560,easing:EASE});
+ else if(mode==='fade')return anim(page,[{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:420,easing:EASE});
+ return wait(520)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function popTo(i){
+ if(i>=stack.length-1)return;
+ const p=stack[stack.length-1],prev=stack[i];
+ stack.slice(i+1,-1).forEach(x=>x.remove());stack.length=i+1;
+ light(prev._light);prev.style.setProperty('--dim',0);
+ if(p._mode==='up')await anim(p,[{transform:'translateY(0)'},{transform:'translateY(100%)'}],{duration:420,easing:EASE});
+ else if(p._mode==='fade'){prev.getAnimations().forEach(a=>a.cancel());prev.style.transform='';await anim(p,[{opacity:1},{opacity:0}],{duration:300,easing:EASE})}
+ else{anim(prev,[{transform:'translateX(-28%)'},{transform:'translateX(0)'}],{duration:440,easing:EASE});
+  await anim(p,[{transform:getComputedStyle(p).transform},{transform:'translateX(100%)'}],{duration:440,easing:EASE})}
+ p.remove();prev.getAnimations().forEach(a=>a.cancel());prev.style.transform=''}
+async function go(name){
+ if(busy||!META[name])return;busy=true;$('#toast').classList.remove('on');
+ try{
+  const i=stack.findIndex(p=>p.dataset.scr===name);
+  if(i>=0&&i<stack.length-1){await popTo(i)}
+  else if(i===stack.length-1){const sc=top().querySelector('.scroll');sc.scrollTo({top:0,behavior:'smooth'})}
+  else if(TABS.includes(name)){
+   /* switching tabs or landing on home: a fresh stack, crossfade */
+   const old=[...stack];const p=screen(name);screens.appendChild(p);stack.length=0;stack.push(p);p._mode='root';light(p._light);
+   await anim(p,[{opacity:0},{opacity:1}],{duration:TABS.includes(old[old.length-1]&&old[old.length-1].dataset.scr)?220:420,easing:EASE});
+   old.forEach(x=>x.remove());p.getAnimations().forEach(a=>a.cancel())}
+  else{await push(screen(name),MODE[name]||'slide')}
+ }finally{busy=false}}
+
+/* links between screens */
+screens.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');if(!a)return;
+ const h=a.getAttribute('href');e.preventDefault();
+ if(a._hold)return;
+ if(a.dataset.gate){const g=GATE[a.dataset.gate],pg=a.closest('.page');if(!g[0](pg._inst)){const m=g[1];toast(typeof m==='function'?m(pg._inst):m);buzz([8,40,8]);a.classList.remove('nope');void a.offsetWidth;a.classList.add('nope');return}}
+ const m=/^([\w-]+)\.dc\.html$/.exec(h);
+ if(m){buzz(6);go(m[1])}else if(h==='#')toast('데모에서는 아직 준비 중이에요')});
+/* the name field */
+screens.addEventListener('input',e=>{if(e.target.id!=='nick')return;ME.name=e.target.value.trim();const pg=e.target.closest('.page');
+ pg.querySelectorAll('[data-live=name]').forEach(x=>x.textContent=ME.name);gates(pg)});
+screens.addEventListener('keydown',e=>{if(e.target.id==='nick'&&e.key==='Enter'){e.preventDefault();if(ME.name){e.target.blur();go('Onb2-4-Size')}}});
+/* press feedback on anything tappable */
+let pressed;
+screens.addEventListener('pointerdown',e=>{const p=e.target.closest('a,button');if(p){pressed=p;p.style.transition='transform .12s';p.style.transform='scale(.97)'}});
+const up=()=>{if(pressed){const p=pressed;pressed=null;setTimeout(()=>{p.style.transform=''},70)}};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);screens.addEventListener('scroll',up,true);
+/* swipe right to go back: from anywhere except a sideways scroller, by touch or mouse */
+let noClick=false;
+screens.addEventListener('click',e=>{if(noClick){e.preventDefault();e.stopPropagation()}},true);
+const quiet=()=>{noClick=true;setTimeout(()=>noClick=false,60)};
+{let st=null;
+ const canX=el=>{for(;el&&el!==screens;el=el.parentElement){if(el.scrollWidth>el.clientWidth+2){const o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
+ const begin=(x,y,target)=>{const p=top();if(stack.length<2||busy||!['slide','up'].includes(p._mode))return;
+  const r=phone.getBoundingClientRect(),k=r.width/phone.offsetWidth;if((x-r.left)/k>36&&canX(target))return;
+  st={x,y,dx:0,p,prev:stack[stack.length-2],w:phone.offsetWidth,h:phone.offsetHeight,k,t0:performance.now(),lock:null,down:p._mode==='up'}};
+ const move=(x,y,e)=>{if(!st)return;const dx=(x-st.x)/st.k,dy=(y-st.y)/st.k;
+  if(st.lock===null){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+   /* sheets (신청 시트, 입장권) close by pulling down; pages go back by pulling right */
+   st.lock=st.down?(dy>Math.abs(dx)*1.2&&st.p.querySelector('.scroll').scrollTop<=0):(dx>Math.abs(dy)*1.2);
+   if(!st.lock){st=null;return}
+   st.p.getAnimations().forEach(a=>a.cancel());st.prev.getAnimations().forEach(a=>a.cancel());if(!st.down)st.prev.style.transform='translateX(-28%)'}
+  if(e.cancelable)e.preventDefault();
+  if(st.down){st.dx=Math.max(0,dy);st.p.style.transform=`translateY(${st.dx}px)`}
+  else{st.dx=Math.max(0,dx);st.p.style.transform=`translateX(${st.dx}px)`;st.prev.style.transform=`translateX(${-28+28*st.dx/st.w}%)`;st.prev.style.setProperty('--dim',.12*(1-st.dx/st.w))}};
+ const end=async()=>{if(!st)return;const s=st;st=null;if(!s.lock)return;quiet();
+  const size=s.down?s.h:s.w,v=s.dx/Math.max(1,performance.now()-s.t0),axis=s.down?'Y':'X';
+  if(s.dx>size*.28||v>.5){busy=true;
+   if(!s.down)anim(s.prev,[{transform:s.prev.style.transform},{transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
+   s.prev.style.setProperty('--dim',0);light(s.prev._light);
+   await anim(s.p,[{transform:`translate${axis}(${s.dx}px)`},{transform:`translate${axis}(100%)`}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
+   stack.pop();s.p.remove();s.prev.getAnimations().forEach(a=>a.cancel());s.prev.style.transform='';busy=false;buzz(5)}
+  else{anim(s.p,[{transform:`translate${axis}(${s.dx}px)`},{transform:`translate${axis}(0)`}],{duration:300,easing:EASE});
+   if(!s.down){anim(s.prev,[{transform:s.prev.style.transform},{transform:'translateX(-28%)'}],{duration:300,easing:EASE});s.prev.style.setProperty('--dim',.12)}}};
+ screens.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1)begin(t.clientX,t.clientY,e.target)},{passive:true});
+ screens.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY,e)},{passive:false});
+ screens.addEventListener('touchend',end);screens.addEventListener('touchcancel',()=>{end()});
+ screens.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)begin(e.clientX,e.clientY,e.target)});
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')move(e.clientX,e.clientY,e)});
+ addEventListener('pointerup',e=>{if(e.pointerType==='mouse')end()})}
+/* sideways scrollers (banner, rails) can be dragged with a mouse too */
+{let d=null;
+ screens.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const r=e.target.closest('.rail,[style*="overflow-x: auto"]');if(!r)return;
+  d={r,x:e.clientX,s:r.scrollLeft,moved:false};r._touched=performance.now()});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(!d.moved&&Math.abs(dx)<5)return;
+  if(!d.moved){d.moved=true;d.r.style.scrollSnapType='none';d.r.style.scrollBehavior='auto'}d.r.scrollLeft=d.s-dx;e.preventDefault()});
+ addEventListener('pointerup',()=>{if(!d)return;const {r,moved}=d;d=null;r._touched=performance.now();if(!moved)return;quiet();
+  const kids=[...r.children];if(!kids.length){r.style.scrollSnapType='';return}
+  const c=r.scrollLeft+r.clientWidth/2;let best=kids[0];for(const k of kids)if(Math.abs(k.offsetLeft+k.offsetWidth/2-c)<Math.abs(best.offsetLeft+best.offsetWidth/2-c))best=k;
+  r.scrollTo({left:best.offsetLeft-(r.clientWidth-best.offsetWidth)/2,behavior:'smooth'});setTimeout(()=>{r.style.scrollSnapType='';r.style.scrollBehavior=''},450)})}
+screens.addEventListener('touchstart',e=>{const r=e.target.closest('.rail');if(r)r._touched=performance.now()},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length>1)go(stack[stack.length-2].dataset.scr)});
+
+/* ---------- small extras on top of the canvas screens ---------- */
+const ENH={
+ /* 6b: press and hold to open the venue */
+ Reveal(page){
+  const a=page.querySelector('a[href="RevealOpen.dc.html"]');if(!a||a._hold)return;a._hold=true;
+  const fill=a.querySelector('span');const svg=page.querySelector('svg[viewBox="14 14 92 92"]');
+  const gs=svg?[...svg.querySelectorAll('g[transform^="translate(-16"],g[transform^="translate(16"]')]:[];
+  let raf,t0,done=false;const DUR=1100;
+  const set=k=>{fill.style.width=(38+62*k)+'%';gs.forEach((g,i)=>{const s=i?1:-1;g.setAttribute('transform',`translate(${s*16*(1-k)} 0) rotate(${s*9*(1-k)} ${i?85:35} 88)`)})};
+  const tick=()=>{const k=Math.min(1,(performance.now()-t0)/DUR);set(k);if(k<1){raf=requestAnimationFrame(tick);if(Math.random()<.15)buzz(3)}else finish()};
+  const finish=async()=>{done=true;buzz([10,40,18]);
+   if(svg)await anim(svg,[{transform:'scale(1)'},{transform:'scale(.94)',offset:.35},{transform:'scale(1.06)',offset:.7},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+   go('RevealOpen')};
+  a.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
+  const stop=()=>{if(done)return;cancelAnimationFrame(raf);const from=parseFloat(fill.style.width)||38;
+   if(from>38.5){const k0=(from-38)/62,s=performance.now();const back=()=>{const k=Math.max(0,k0*(1-(performance.now()-s)/250));set(k);if(k>0)raf=requestAnimationFrame(back)};raf=requestAnimationFrame(back);toast('조금 더 꾹 눌러 주세요')}};
+  a.addEventListener('pointerup',stop);a.addEventListener('pointerleave',stop);a.addEventListener('pointercancel',stop);
+  a.addEventListener('contextmenu',e=>e.preventDefault())},
+ /* 2: the home banner slides by itself every 3.5 s and pauses for 5 s after a touch */
+ Main(page){
+  const badge=[...page.querySelectorAll('span')].find(s=>/^1 \/ 5/.test(s.textContent.trim()));const rail=badge&&badge.closest('.rail');
+  if(!rail||rail._auto||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  rail._auto=setInterval(()=>{if(!rail.isConnected){clearInterval(rail._auto);return}
+   if(top()!==page||busy||performance.now()-(rail._touched??-1e9)<5000)return;
+   const kids=[...rail.children];const c=rail.scrollLeft+rail.clientWidth/2;
+   let i=0;kids.forEach((k,n)=>{if(Math.abs(k.offsetLeft+k.offsetWidth/2-c)<Math.abs(kids[i].offsetLeft+kids[i].offsetWidth/2-c))i=n});
+   const nx=kids[(i+1)%kids.length];rail.scrollTo({left:nx.offsetLeft-(rail.clientWidth-nx.offsetWidth)/2,behavior:'smooth'})},3500)},
+ /* 8: the picking screen moves on by itself once it reaches 100% */
+ 'Onb2-8-Loading'(page){if(page._t)return;page._t=setTimeout(()=>{if(top()===page)go('Onb2-9-Nametag')},matchMedia('(prefers-reduced-motion:reduce)').matches?1200:3600)}
+};
+
+/* ---------- boot ---------- */
+const first=screen('Onb2-1-Welcome');screens.appendChild(first);stack.push(first);first._mode='root';
+light(true);
+setTimeout(()=>buzz(12),504);
+setTimeout(()=>{$('#splash').classList.add('out');light(!!top()._light);setTimeout(()=>$('#splash').remove(),600)},1500);
+}
+
+</script>
+</body>
+</html>
