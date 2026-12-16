@@ -6,7 +6,6 @@
 <title>모도</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <meta name="claude:search" content="모도 is an interactive phone app prototype for a Seoul meetup service, built from the approved core-screens design canvas: a ten-step onboarding that fills in a name tag (goals, name, group size, tastes, a first question) and ends with first meetup picks, a home with a swipe banner and drawn category icons, an explore list, a meetup detail page, an apply sheet, a CatchTable-style checkout with a held seat, a done screen, an entry ticket, a press-and-hold venue reveal, my meetups and a profile tab. White ground, strong coral buttons, near-black night screens and a clinking-glasses logo that animates on the splash. It works like a social event or meetup booking app.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -88,7 +87,7 @@ img{display:block}
 .toast{bottom:calc(var(--sb) + 80px)}
 .page{background:var(--bg,#fff)}
 .page>.scroll>.host,.page>.pin{zoom:var(--z,1)}
-.host{width:390px}
+.host{width:390px;margin:0 auto}
 .pin{position:absolute;left:0;right:0;bottom:0;z-index:5}
 .pin>*{position:relative!important}
 .page a{-webkit-user-drag:none}
@@ -1059,7 +1058,35 @@ const EASE='cubic-bezier(.32,.72,0,1)';
 const mobile=()=>matchMedia('(max-width:520px),(pointer:coarse) and (max-width:900px)').matches;
 const fit=()=>{const m=mobile();phone.style.setProperty('--k',m?1:Math.min(1,(innerHeight-56)/868,(innerWidth-40)/414));
  document.documentElement.style.setProperty('--z',m?Math.min(innerWidth/390,1.15):1)};
-addEventListener('resize',fit);fit();
+/* phone screens: fit one-screen pages to the visible height (Safari bars), keep bottom buttons on screen */
+function fitH(page,root){if(!root)return;if(!page.isConnected){Promise.resolve().then(()=>page.isConnected&&root.isConnected&&fitH(page,root));return}const st=root.style;page.style.removeProperty('--z');
+ if(!mobile()){st.height='844px';return}
+ const z0=Math.min(innerWidth/390,1.15),VH=innerHeight,H=VH/z0;
+ const kids=[...root.children].filter(k=>getComputedStyle(k).display!=='none');
+ st.height='844px';st.overflow='hidden';
+ const R=()=>root.getBoundingClientRect(),sc=()=>R().height/parseFloat(st.height);
+ const box=k=>{const r=R(),q=k.getBoundingClientRect(),s=sc();return{t:(q.top-r.top)/s,h:q.height/s}};
+ /* absolute pieces in the lower half follow the bottom edge, so the free space comes out of the middle */
+ if(!root._conv){root._conv=1;for(const k of kids){const ks=k.style;
+  if(ks.position==='absolute'&&ks.top&&ks.top.endsWith('px')&&(!ks.bottom||ks.bottom==='auto')){const b=box(k);
+   if(b.t>422&&b.h<422){ks.bottom=(844-b.t-b.h)+'px';ks.top='auto'}}}}
+ st.height=H+'px';
+ const isB=k=>k.style.position==='absolute'&&k.style.bottom&&k.style.bottom!=='auto'&&!(k.style.top==='0px');
+ const B=kids.filter(isB);let topB=H,low=0;
+ for(const k of kids){const b=box(k);if(!b.h)continue;
+  if(isB(k))topB=Math.min(topB,b.t);
+  else if(!(k.style.position==='absolute'&&(b.h>=H-1||(b.t<10&&b.h>300)||!k.textContent.trim())))low=Math.max(low,b.t+b.h)}
+ /* Welcome: the dark fade follows the headline when it moves up over the photo */
+ if(page.dataset.scr==='Onb2-1-Welcome'){const g=kids.find(k=>k.style.background.includes('linear-gradient')&&!k.textContent.trim()),hd=kids.find(k=>/평범한/.test(k.textContent));
+  if(g&&hd){const t=Math.min(330,box(hd).t-150);g.style.top=t+'px';g.style.height=(H-t)+'px';
+   g.style.background='linear-gradient(180deg, rgba(25,31,40,0) 0px, rgba(25,31,40,.75) 116px, #191F28 212px, #191F28 100%)'}}
+ if(low>topB-10){const N=low+(H-topB)+18,zf=VH/N,zmin=z0*.87;
+  if(zf>=zmin){st.height=N+'px';page.style.setProperty('--z',zf.toFixed(4))}
+  else{/* very short screens: shrink a little, then scroll with the bottom buttons pinned */
+   page.style.setProperty('--z',zmin.toFixed(4));st.height=(N+0)+'px';
+   const bg=getComputedStyle(root).backgroundColor;B.forEach(k=>{k.style.position='fixed';k.style.zIndex='6';k.style.boxShadow=`0 -20px 18px 6px ${bg}, 0 30px 0 30px ${bg}`;if(/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(k).backgroundColor))k.style.backgroundColor=bg});
+   page.classList.add('pinb')}}}
+addEventListener('resize',()=>{fit();document.querySelectorAll('.page').forEach(pg=>{const r=pg.querySelector('.host')?.firstElementChild;const n=pg.dataset.scr;if(r&&META[n]&&META[n].h<=844)fitH(pg,r)})});fit();
 const light=v=>{$('#sbar').classList.toggle('light',v);$('#hind').classList.toggle('light',v)};
 let tt;const toast=t=>{const e=$('#toast');$('#toastT').textContent=t;$('#toastB').style.display='none';e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
 
@@ -1107,6 +1134,7 @@ function renderInto(page){
   for(const k of [...root.children]){const st=k.style;
    if(st.position==='absolute'&&st.bottom==='0px'&&st.left==='0px'&&st.right==='0px'){
     const pin=document.createElement('div');pin.className='pin';pin.appendChild(k);page.appendChild(pin);}}}
+ else fitH(page,root);
  sc.scrollTop=top;gates(page);
  page._enhance&&page._enhance(page)}
 function screen(name){
@@ -1138,6 +1166,7 @@ async function popTo(i){
  else{anim(prev,[{transform:'translateX(-28%)'},{transform:'translateX(0)'}],{duration:440,easing:EASE});
   await anim(p,[{transform:getComputedStyle(p).transform},{transform:'translateX(100%)'}],{duration:440,easing:EASE})}
  p.remove();prev.getAnimations().forEach(a=>a.cancel());prev.style.transform=''}
+window.__go=n=>go(n);window.__names=()=>Object.keys(META);
 async function go(name){
  if(busy||!META[name])return;busy=true;$('#toast').classList.remove('on');
  try{
