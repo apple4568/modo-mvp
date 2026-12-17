@@ -2004,7 +2004,7 @@ renderVals() {
   return { goals: base.map((g, i) => ({ ...g, on: on[i],
     border: on[i] ? '2px solid #191F28' : '1px solid #E5E8EB',
     dot: on[i] ? '#191F28' : '#fff', ring: on[i] ? 'none' : 'inset 0 0 0 1.5px #D1D6DB',
-    toggle: () => { if (!on[i] && ME.goals.length >= 2) return; ME.goals = on[i] ? ME.goals.filter(x => x !== i) : ME.goals.concat(i); this.setState({}); } })) };
+    toggle: () => { if (!on[i] && ME.goals.length >= 2) { toast('두 개까지 고를 수 있어요'); return; } ME.goals = on[i] ? ME.goals.filter(x => x !== i) : ME.goals.concat(i); this.setState({}); } })) };
 }
 }
 return Component;},
@@ -2048,7 +2048,7 @@ renderVals() {
   ME.qs = Q; return { qs: Q.map((text, i) => { const on = ME.q === i; return { text, on,
     border: on ? '2px solid #191F28' : '1px solid #E5E8EB',
     dot: on ? '#191F28' : '#fff', ring: on ? 'none' : 'inset 0 0 0 1.5px #D1D6DB',
-    pick: () => { ME.q = i; this.setState({}); } }; }) };
+    pick: () => { ME.q = ME.q === i ? null : i; this.setState({}); } }; }) };
 }
 }
 return Component;},
@@ -2656,7 +2656,7 @@ function fitH(page,root){if(!root)return;if(!page.isConnected){Promise.resolve()
  if(page.dataset.scr==='Onb2-1-Welcome'){const g=kids.find(k=>k.style.background.includes('linear-gradient')&&!k.textContent.trim()),hd=kids.find(k=>/평범한/.test(k.textContent));
   if(g&&hd){const t=Math.min(330,box(hd).t-150);g.style.top=t+'px';g.style.height=(H-t)+'px';
    g.style.background='linear-gradient(180deg, rgba(25,31,40,0) 0px, rgba(25,31,40,.75) 116px, #191F28 212px, #191F28 100%)'}}
- if(low>topB-10){const N=low+(H-topB)+18,zf=VH/N,zmin=z0*.87;
+ if(low>topB-10){const N=low+(H-topB)+18,zf=VH/N,zmin=z0*.84;
   if(zf>=zmin){st.height=N+'px';page.style.setProperty('--z',zf.toFixed(4))}
   else{/* very short screens: shrink a little, then scroll with the bottom buttons pinned */
    page.style.setProperty('--z',zmin.toFixed(4));st.height=(N+0)+'px';
@@ -2754,14 +2754,14 @@ async function go(name){
  if(!META[name])return;if(busy){pending=name;return}busy=true;$('#toast').classList.remove('on');
  try{
   const i=stack.findIndex(p=>p.dataset.scr===name);
-  if(i>=0&&i<stack.length-1){if(['Ticket','MyMeet','My','Detail'].includes(name))renderInto(stack[i]);await popTo(i)}
+  if(i>=0&&i<stack.length-1){if(REFRESH.includes(name))renderInto(stack[i]);await popTo(i)}
   else if(i===stack.length-1){const sc=top().querySelector('.scroll');sc.scrollTo({top:0,behavior:'smooth'})}
-  else if(TABS.includes(name)){
+  else if(TABS.includes(name)||name==='Onb2-1-Welcome'){
    /* switching tabs or landing on home: a fresh stack, crossfade */
    const old=[...stack];const p=screen(name);screens.appendChild(p);stack.length=0;stack.push(p);p._mode='root';light(p._light);
    await anim(p,[{opacity:0},{opacity:1}],{duration:TABS.includes(old[old.length-1]&&old[old.length-1].dataset.scr)?220:420,easing:EASE});
    old.forEach(x=>x.remove());p.getAnimations().forEach(a=>a.cancel())}
-  else{await push(screen(name),MODE[name]||'slide')}
+  else{await push(screen(name),MODE[name]||'slide');const pv=stack[stack.length-2];if(pv&&pv.dataset.scr==='Onb2-8-Loading'){stack.splice(stack.length-2,1);pv.remove()}}
  }finally{idle()}}
 /* the phone's back button and Safari's back swipe go back inside the app instead of leaving it */
 let trap=false;
@@ -2779,7 +2779,7 @@ screens.addEventListener('click',e=>{
  const a=e.target.closest('a[href]');if(!a)return;
  const h=a.getAttribute('href');e.preventDefault();
  if(a._hold)return;
- if(a.dataset.gate){const g=GATE[a.dataset.gate],pg=a.closest('.page');if(!g[0](pg._inst)){const m=g[1];toast(typeof m==='function'?m(pg._inst):m);buzz([8,40,8]);a.classList.remove('nope');void a.offsetWidth;a.classList.add('nope');return}}
+ if(a.dataset.gate){const g=GATE[a.dataset.gate],pg=a.closest('.page');if(!g[0](pg._inst)){if(busy)return;const m=g[1];toast(typeof m==='function'?m(pg._inst):m);buzz([8,40,8]);a.classList.remove('nope');void a.offsetWidth;a.classList.add('nope');return}}
  const m=/^([\w-]+)\.dc\.html$/.exec(h);
  if(!m){if(h==='#')toast('데모에서는 아직 준비 중이에요');return}
  buzz(6);const pg=a.closest('.page'),from=pg?pg.dataset.scr:'';let to=m[1];
@@ -2787,6 +2787,7 @@ screens.addEventListener('click',e=>{
  if(a.dataset.m)ME.meet=meetById(a.dataset.m);
  else if(to==='Detail'&&!FLOW.includes(from))ME.meet=meetFromText(a.textContent)||(from==='HostNote-A-Magazine'?meetById('run-hg'):MEETUPS[0]);
  if(to==='Explore')ME.exq=a.dataset.q||'';
+ if(from==='Onb2-7-Question'&&/건너뛰기/.test(a.textContent))ME.q=null;
  if(from==='Onb2-1-Welcome'&&to==='Main')useSample();
  if(from==='Onb2-10-First'){ME.onboarded=true;save()}
  if(from==='Pay'&&to==='Done'){pay(pg,a);return}
@@ -2794,6 +2795,7 @@ screens.addEventListener('click',e=>{
  if(/^(뒤로|닫기)$/.test(a.getAttribute('aria-label')||'')&&stack.length>1&&!(stack.findIndex(p=>p.dataset.scr===to)>0))to=stack[stack.length-2].dataset.scr;
  go(to)});
 const FLOW=['Detail','Apply','Pay','Done','Ticket','Reveal','RevealOpen'];
+const REFRESH=['Ticket','MyMeet','My','Detail','Onb2-9-Nametag'];
 /* paying: a short wait, the booking is kept, and there is no way back into the checkout */
 async function pay(pg,a){if(pg._paying)return;pg._paying=true;a.innerHTML='<span style="display:inline-flex;align-items:center;gap:10px"><span class="spin"></span>결제하는 중</span>';a.style.pointerEvents='none';
  await wait(1100);const m=CUR();if(!booking(m.id))ME.booked.unshift({id:m.id,seat:ME.gender==null?0:ME.gender});save();buzz([10,40,18]);
@@ -2833,7 +2835,7 @@ const quiet=()=>{noClick=true;setTimeout(()=>noClick=false,60)};
    if(!s.down)anim(s.prev,[{transform:s.prev.style.transform},{transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
    s.prev.style.setProperty('--dim',0);light(s.prev._light);
    await anim(s.p,[{transform:`translate${axis}(${s.dx}px)`},{transform:`translate${axis}(100%)`}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
-   stack.pop();s.p.remove();s.prev.getAnimations().forEach(a=>a.cancel());s.prev.style.transform='';buzz(5);if(['Ticket','MyMeet','My','Detail'].includes(s.prev.dataset.scr))renderInto(s.prev);idle()}
+   stack.pop();s.p.remove();s.prev.getAnimations().forEach(a=>a.cancel());s.prev.style.transform='';buzz(5);if(REFRESH.includes(s.prev.dataset.scr))renderInto(s.prev);idle()}
   else{anim(s.p,[{transform:`translate${axis}(${s.dx}px)`},{transform:`translate${axis}(0)`}],{duration:300,easing:EASE});
    if(!s.down){anim(s.prev,[{transform:s.prev.style.transform},{transform:'translateX(-28%)'}],{duration:300,easing:EASE});s.prev.style.setProperty('--dim',.12)}else if(s.p._sheet)s.prev.style.setProperty('--dim',.45)}};
  screens.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1)begin(t.clientX,t.clientY,e.target)},{passive:true});
@@ -3215,6 +3217,9 @@ const WIRE={
  'HostNote-A-Magazine'(page){const sh=page.querySelector('button[aria-label="공유"]');if(sh){sh.dataset.w=1;sh.addEventListener('click',()=>share('호스트 노트'))}
   /* the other hosts' cards open their meetups */
   page.querySelectorAll('a[href="HostNote-A-Magazine.dc.html"]').forEach(a=>a.setAttribute('href','Detail.dc.html'))},
+ /* the name tag opened from 마이 is a place to look and edit, with a way back */
+ 'Onb2-9-Nametag'(page){if(page._fromMy==null)page._fromMy=!!top()&&top().dataset.scr==='My';if(!page._fromMy)return;
+  const a=page.querySelector('a[href="Onb2-10-First.dc.html"]');if(a){a.setAttribute('href','My.dc.html');a.textContent='완료'}},
  Pay(page){
   page.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('같이 갈 친구'))b.addEventListener('click',friendSheet)});
   page.querySelectorAll('a[href="#"]').forEach(a=>{if(a.textContent.trim()==='보기')a.dataset.act='terms'})},
