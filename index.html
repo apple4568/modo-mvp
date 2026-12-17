@@ -2867,7 +2867,39 @@ const ENH={
    let i=0;kids.forEach((k,n)=>{if(Math.abs(k.offsetLeft+k.offsetWidth/2-c)<Math.abs(kids[i].offsetLeft+kids[i].offsetWidth/2-c))i=n});
    const nx=kids[(i+1)%kids.length];rail.scrollTo({left:nx.offsetLeft-(rail.clientWidth-nx.offsetWidth)/2,behavior:'smooth'})},3500)},
  /* 8: the picking screen moves on by itself once it reaches 100% */
- 'Onb2-8-Loading'(page){if(page._t)return;page._t=setTimeout(()=>{if(top()===page)go('Onb2-9-Nametag')},matchMedia('(prefers-reduced-motion:reduce)').matches?1200:3600)}
+ 'Onb2-8-Loading'(page){if(page._t)return;page._t=1;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=reduce?1200:2700;
+  const pct=page.querySelector('.pct'),orbit=page.querySelector('.orbit'),h1=page.querySelector('h1');
+  const card=h1&&h1.nextElementSibling,rows=card?[...card.children]:[];
+  const n=NT(),vals=[n.goals,n.type+' · '+n.line,n.tastes];
+  /* tighter spacing so all three rows clear the button on short phones */
+  const ring=orbit&&orbit.parentElement;if(ring){ring.style.marginTop='36px';if(innerHeight<640){ring.style.transformOrigin='50% 0';ring.style.transform='scale(.72)';ring.style.marginBottom='-56px';ring.style.marginTop='20px'}}
+  if(h1)h1.style.marginTop='22px';if(card){card.style.marginTop='22px';card.style.padding='18px 22px';card.style.gap='14px'}
+  const root=page.querySelector('.host')&&page.querySelector('.host').firstElementChild;if(root)fitH(page,root);
+  const CHECK='<span class="ld-ic ld-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  const SPIN='<span class="ld-ic ld-spin"></span>',WAIT='<span class="ld-ic ld-wait"></span>';
+  if(!document.getElementById('ld-css')){const st=document.createElement('style');st.id='ld-css';st.textContent=
+   '.ld-ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;flex:none}'+
+   '.ld-ok{background:#191F28;animation:ldpop .35s cubic-bezier(.3,1.6,.5,1)}.ld-wait{border:2.5px solid #E5E8EB}'+
+   '.ld-spin{border:2.5px solid #E5E8EB;border-top-color:#FF5A47;animation:ldspin .8s linear infinite}'+
+   '@keyframes ldspin{to{transform:rotate(360deg)}}@keyframes ldpop{0%{transform:scale(.4)}100%{transform:scale(1)}}'+
+   '@keyframes ldorb{to{transform:rotate(360deg)}}';document.head.appendChild(st)}
+  const set=(i,st)=>{const r=rows[i];if(!r)return;r.children[0].innerHTML=st==='ok'?CHECK:st==='spin'?SPIN:WAIT;
+   const t=r.children[1];t.children[0].style.color=st==='wait'?'#B0B8C1':st==='spin'?'#8B95A1':'#191F28';t.style.transition='opacity .3s';t.style.opacity=st==='wait'?.55:1};
+  rows.forEach((r,i)=>{const v=r.children[1]&&r.children[1].children[1];if(v&&vals[i])v.textContent=vals[i];set(i,i?'wait':'spin')});
+  if(pct){pct.classList.remove('pct');pct.textContent='0%'}
+  if(orbit){orbit.classList.remove('orbit');if(!reduce)orbit.style.animation='ldorb 1.4s linear infinite'}
+  let t0=null,done=0;
+  const step=now=>{if(!page.isConnected||top()!==page){t0=null;return}
+   if(t0==null)t0=now;const k=Math.min(1,(now-t0)/DUR),e=1-Math.pow(1-k,2.2),p=Math.round(e*100);
+   if(pct)pct.textContent=p+'%';
+   while(done<rows.length&&p>=Math.round((done+1)*100/rows.length)){set(done,'ok');done++;if(done<rows.length)set(done,'spin');navigator.vibrate&&navigator.vibrate(8)}
+   if(k<1)return requestAnimationFrame(step);
+   if(orbit)orbit.style.animationPlayState='paused';
+   if(h1&&!reduce)h1.innerHTML=h1.innerHTML.replace('고르는 중이에요','다 골랐어요');
+   setTimeout(()=>{if(top()===page)go('Onb2-9-Nametag')},reduce?200:550)};
+  /* start once the fade-in is over, so the count is seen from 0 */
+  setTimeout(()=>requestAnimationFrame(step),reduce?0:300)}
 };
 
 /* ---------- everything on the screens does something ---------- */
