@@ -90,13 +90,16 @@ img{display:block}
 .host{width:390px;margin:0 auto}
 .pin{position:absolute;left:0;right:0;bottom:0;z-index:5}
 .pin>*{position:relative!important}
-.page a{-webkit-user-drag:none}
+.page a{-webkit-user-drag:none;-webkit-touch-callout:none}
 .hold-fill{transition:none}
 #nick::placeholder{color:#B0B8C1;font-weight:600}
 [data-live=name]:empty::before{content:'이름';color:#D1D6DB}
 [data-gate]{transition:background .2s}
 @keyframes nope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .nope{animation:nope .32s}
+.page nav{background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+.spin{display:inline-block;width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;vertical-align:-3px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 [data-scr="Onb2-1-Welcome"] a{color:#4E5968}
 [data-scr="Onb2-1-Welcome"] a:hover{color:#191F28}
@@ -453,7 +456,7 @@ img{display:block}
 <a href="My.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #6B7684; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"></path></svg>마이</a>
 </nav>
 </div></template>
-<template id="t-Explore"><div style="position: relative; width: 390px; height: 2280px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
+<template id="t-Explore"><div style="position: relative; width: 390px; height: 2652px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
 <header style="padding-top: 47px">
 <h1 style="margin: 0; padding: 0 20px; height: 52px; display: flex; align-items: center; font-size: 26px; font-weight: 700; letter-spacing: -0.035em">둘러보기</h1>
 <label style="display: flex; align-items: center; gap: 8px; margin: 4px 20px 0; height: 46px; border-radius: 14px; background: #F9FAFB; padding: 0 14px; color: #6B7684">
@@ -471,9 +474,9 @@ img{display:block}
 </sc-for>
 </div>
 </header>
-<div style="padding: 16px 20px 2px; font-size: 13px; color: #6B7684">모임 <b style="color: #191F28">15</b>개</div>
+<div style="padding: 16px 20px 2px; font-size: 13px; color: #6B7684">모임 <b style="color: #191F28">18</b>개</div>
 <sc-for list="{{items}}" as="x" hint-placeholder-count="15">
-<a href="Detail.dc.html" style="display: flex; gap: 14px; padding: 14px 20px; align-items: center; text-decoration: none; color: inherit">
+<a href="Detail.dc.html" data-m="{{x.id}}" style="display: flex; gap: 14px; padding: 14px 20px; align-items: center; text-decoration: none; color: inherit">
 <div style="position: relative; width: 96px; height: 96px; border-radius: 14px; overflow: hidden; flex: none; background: #E5E8EB">
 <img src="{{x.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
 <span style="position: absolute; right: 2px; top: 2px; width: 32px; height: 32px; display: grid; place-items: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{x.hf}}" stroke="{{x.hs}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,.35))"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"></path></svg></span>
@@ -497,28 +500,28 @@ img{display:block}
 <template id="t-Detail"><div style="position: relative; width: 390px; height: 1700px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
 
 <div style="position: relative; height: 600px; overflow: hidden; background: #111">
-<img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="조명이 낮은 바 카운터에 나란히 앉은 사람들" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="{{mu.hero}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 45%, rgba(0,0,0,.78) 100%)"></div>
 <div style="position: absolute; top: 47px; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px">
 <a href="Main.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: grid; place-items: center; color: #fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
 <button aria-label="공유" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg></button>
 </div>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 32px; color: #fff">
-<span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; background: #FF5A47; font-size: 12px; font-weight: 700">모도 오리지널</span>
-<h1 style="margin: 14px 0 0; font-size: 46px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.08">모도 나이트<br>강남</h1>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.85)">낯선 24명과 보내는 토요일 저녁</p>
+<span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; background: #FF5A47; font-size: 12px; font-weight: 700">{{mu.badge}}</span>
+<h1 style="margin: 14px 0 0; font-size: {{mu.h1size}}; font-weight: 800; letter-spacing: -0.045em; line-height: 1.12">{{mu.h1a}}<sc-if value="{{mu.hasB}}"><br>{{mu.h1b}}</sc-if></h1>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.85)">{{mu.sub}}</p>
 </div>
 </div>
 
-<div style="padding: 20px 24px 0; display: flex; align-items: center; gap: 6px; font-size: 15px; color: #4E5968"><span style="font-weight: 700; color: #191F28">★ 4.8</span><span>·</span><a href="#" style="color: #191F28; font-weight: 600">후기 312개</a><span>·</span><span>강남역 근처</span></div>
+<div style="padding: 20px 24px 0; display: flex; align-items: center; gap: 6px; font-size: 15px; color: #4E5968"><span style="font-weight: 700; color: #191F28">★ {{mu.rate}}</span><span>·</span><a href="#" style="color: #191F28; font-weight: 600">후기 {{mu.nrev}}개</a><span>·</span><span>{{mu.area}}</span></div>
 
 <div style="margin: 18px 24px 0; padding: 18px 0; border-top: 1px solid #E5E8EB; border-bottom: 1px solid #E5E8EB; display: flex; align-items: center; gap: 14px">
-<span style="width: 48px; height: 48px; border-radius: 50%; background: #FF5A47; display: grid; place-items: center; flex: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h5l-.6 6.2a2 2 0 0 1-3.8 0z"></path><path d="M7.5 12v6M5.5 18h4"></path><path d="M14 4h5l-.6 6.2a2 2 0 0 1-3.8 0z"></path><path d="M16.5 12v6M14.5 18h4"></path></svg></span>
-<div><div style="font-size: 16px; font-weight: 700">모도 팀이 진행해요</div><div style="font-size: 14px; color: #6B7684; margin-top: 2px">처음 오는 분도 어색하지 않게 챙겨요</div></div>
+<sc-if value="{{mu.orig}}"><span style="width: 48px; height: 48px; border-radius: 50%; background: #FF5A47; display: grid; place-items: center; flex: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h5l-.6 6.2a2 2 0 0 1-3.8 0z"></path><path d="M7.5 12v6M5.5 18h4"></path><path d="M14 4h5l-.6 6.2a2 2 0 0 1-3.8 0z"></path><path d="M16.5 12v6M14.5 18h4"></path></svg></span></sc-if><sc-if value="{{mu.hasHostImg}}"><img src="{{mu.hostImg}}" alt="" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none"></sc-if>
+<div><div style="font-size: 16px; font-weight: 700">{{mu.hostBy}}</div><div style="font-size: 14px; color: #6B7684; margin-top: 2px">{{mu.hostLine}}</div></div>
 </div>
 
 <div style="padding: 24px 24px 0; display: grid; gap: 22px">
-<sc-for list="{{highs}}" as="h" hint-placeholder-count="3">
+<sc-for list="{{mu.highs}}" as="h" hint-placeholder-count="3">
 <div style="display: flex; gap: 16px">
 <span style="width: 28px; flex: none; color: #191F28; padding-top: 2px" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{h.icon}}"></path></svg></span>
 <div><div style="font-size: 16px; font-weight: 700">{{h.t}}</div><div style="margin-top: 3px; font-size: 14px; line-height: 1.5; color: #6B7684">{{h.d}}</div></div>
@@ -529,7 +532,7 @@ img{display:block}
 <div style="padding: 36px 0 0">
 <h2 style="margin: 0 24px 14px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em">일정</h2>
 <div style="display: flex; gap: 10px; padding: 0 24px; overflow-x: auto; scrollbar-width: none">
-<sc-for list="{{flow}}" as="f" hint-placeholder-count="4">
+<sc-for list="{{mu.flow}}" as="f" hint-placeholder-count="4">
 <div style="flex: none; width: 150px; box-sizing: border-box; padding: 16px; border-radius: 16px; border: 1px solid #E5E8EB">
 <div style="font-size: 13px; font-weight: 700; color: #E0442E; font-variant-numeric: tabular-nums">{{f.t}}</div>
 <div style="margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 1.45">{{f.d}}</div>
@@ -540,7 +543,7 @@ img{display:block}
 
 <div style="padding: 36px 24px 0">
 <h2 style="margin: 0 0 14px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em">남은 자리</h2>
-<sc-for list="{{seats}}" as="s" hint-placeholder-count="2">
+<sc-for list="{{mu.seats}}" as="s" hint-placeholder-count="2">
 <div style="display: flex; align-items: center; gap: 12px; padding: 6px 0">
 <span style="width: 34px; font-size: 15px; font-weight: 600">{{s.l}}</span>
 <span style="flex: 1; height: 8px; border-radius: 4px; background: #F2F4F6; overflow: hidden"><span style="display: block; height: 100%; width: {{s.w}}; background: #191F28; border-radius: 4px"></span></span>
@@ -550,9 +553,9 @@ img{display:block}
 </div>
 
 <div style="padding: 36px 0 0">
-<div style="display: flex; align-items: baseline; gap: 8px; margin: 0 24px 14px"><span style="font-size: 32px; font-weight: 800; letter-spacing: -0.04em">4.8</span><span style="font-size: 14px; color: #6B7684">후기 312개</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin: 0 24px 14px"><span style="font-size: 32px; font-weight: 800; letter-spacing: -0.04em">{{mu.rate}}</span><span style="font-size: 14px; color: #6B7684">후기 {{mu.nrev}}개</span></div>
 <div style="display: flex; gap: 10px; padding: 0 24px; overflow-x: auto; scrollbar-width: none">
-<sc-for list="{{reviews}}" as="r" hint-placeholder-count="2">
+<sc-for list="{{mu.reviews}}" as="r" hint-placeholder-count="2">
 <div style="flex: none; width: 270px; box-sizing: border-box; padding: 18px; border-radius: 16px; border: 1px solid #E5E8EB">
 <div style="font-size: 14px; font-weight: 700">{{r.who}}</div>
 <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #333D4B">{{r.t}}</p>
@@ -562,7 +565,7 @@ img{display:block}
 </div>
 
 <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #E5E8EB; padding: 12px 20px 34px; display: flex; gap: 12px; align-items: center">
-<div style="flex: 1"><div style="font-size: 18px; font-weight: 800; letter-spacing: -0.03em">60,000원 <small style="font-size: 13px; font-weight: 500; color: #6B7684">/ 1인</small></div><div style="font-size: 13px; font-weight: 600; color: #191F28; text-decoration: underline">10.31 (토) 19:30</div></div>
+<div style="flex: 1"><div style="font-size: 18px; font-weight: 800; letter-spacing: -0.03em">{{mu.price}} <small style="font-size: 13px; font-weight: 500; color: #6B7684">/ 1인</small></div><div style="font-size: 13px; font-weight: 600; color: #191F28; text-decoration: none; color: #6B7684">{{mu.when}}</div></div>
 <a href="Apply.dc.html" style="width: 150px; height: 54px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">신청하기</a>
 </div>
 </div></template>
@@ -620,31 +623,25 @@ img{display:block}
 </div>
 </div></template>
 <template id="t-Apply"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
-<div style="position: relative; height: 440px; overflow: hidden; background: #111"><img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="position: relative; background: #fff; border-radius: 24px 24px 0 0; margin-top: -24px; padding: 28px 20px 0">
-<span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; background: #F2F4F6; font-size: 12px; font-weight: 700; color: #4E5968">모도 오리지널 · 나이트</span>
-<div style="margin: 12px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.035em">모도 나이트 · 강남</div>
-</div>
-<div style="position: absolute; inset: 0; background: rgba(0,0,0,.4)"></div>
 
 <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; padding: 0 20px 34px">
 <div style="height: 28px; display: grid; place-items: center"><span style="width: 36px; height: 4px; border-radius: 2px; background: #D1D6DB"></span></div>
-<h3 style="margin: 6px 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.03em">모도 나이트 · 강남</h3>
-<p style="font-size: 14px; color: #6B7684; margin: 0 0 20px">10.31 (토) 19:30 · 강남역 근처</p>
+<h3 style="margin: 6px 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.03em">{{mu.title}}</h3>
+<p style="font-size: 14px; color: #6B7684; margin: 0 0 20px">{{mu.whenArea}}</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 14px; background: #F2F4F6">
-<button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height: 44px; border: 0; border-radius: 10px; background: {{w.bg}}; box-shadow: {{w.sh}}; font: inherit; font-size: 15px; font-weight: 600; color: {{w.fg}}; line-height: 1.2">여성<small style="display: block; font-size: 11px; font-weight: 500">3자리 남음</small></button>
-<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 44px; border: 0; border-radius: 10px; background: {{m.bg}}; box-shadow: {{m.sh}}; font: inherit; font-size: 15px; font-weight: 600; color: {{m.fg}}; line-height: 1.2">남성<small style="display: block; font-size: 11px; font-weight: 500">4자리 남음</small></button>
+<button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height: 44px; border: 0; border-radius: 10px; background: {{w.bg}}; box-shadow: {{w.sh}}; font: inherit; font-size: 15px; font-weight: 600; color: {{w.fg}}; line-height: 1.2">여성<small style="display: block; font-size: 11px; font-weight: 500">{{mu.rw}}</small></button>
+<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 44px; border: 0; border-radius: 10px; background: {{m.bg}}; box-shadow: {{m.sh}}; font: inherit; font-size: 15px; font-weight: 600; color: {{m.fg}}; line-height: 1.2">남성<small style="display: block; font-size: 11px; font-weight: 500">{{mu.rm}}</small></button>
 </div>
 <div style="height: 18px"></div>
 <div style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid #191F28; background: #FAFBFC">
 <span style="width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 7px #191F28; flex: none"></span>
-<div><b style="font-size: 15px; display: block">참가 1명</b><span style="font-size: 13px; color: #6B7684">웰컴 드링크와 가벼운 안주 포함</span></div>
-<span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #4E5968">60,000원</span>
+<div><b style="font-size: 15px; display: block">참가 1명</b><span style="font-size: 13px; color: #6B7684">{{mu.incl}}</span></div>
+<span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #4E5968">{{mu.price}}</span>
 </div>
 <button onClick="{{toggleOk}}" aria-pressed="{{ok}}" style="display: flex; width: 100%; align-items: center; gap: 10px; padding: 14px 0 18px; border: 0; background: none; font: inherit; font-size: 15px; color: #333D4B; text-align: left; cursor: pointer">
 <span style="width: 24px; height: 24px; border-radius: 8px; background: {{okBg}}; box-shadow: {{okRing}}; display: grid; place-items: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>모임 안내와 이용 규칙을 확인했어요
 </button>
-<a data-gate="apply" href="Pay.dc.html" style="height: 56px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 600; display: grid; place-items: center; text-decoration: none">60,000원 결제하기</a>
+<a data-gate="apply" href="Pay.dc.html" style="height: 56px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 600; display: grid; place-items: center; text-decoration: none">{{mu.cta}}</a>
 </div>
 </div></template>
 <template id="t-Pay"><div style="position: relative; width: 390px; height: 1340px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
@@ -652,18 +649,18 @@ img{display:block}
 <div style="padding-top: 47px">
 <div style="height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 8px">
 <a href="Apply.dc.html" aria-label="닫기" style="width: 44px; height: 44px; display: grid; place-items: center; color: #191F28"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
-<div style="font-size: 18px; font-weight: 700">모도 나이트 · 강남</div>
+<div style="font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0">{{mu.title}}</div>
 </div>
 </div>
 
 <div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #F9FAFB">
-<span style="height: 36px; padding: 0 12px; border-radius: 10px; background: #fff; border: 1px solid #FFD2CB; display: grid; place-items: center; font-size: 17px; font-weight: 800; color: #E0442E; font-variant-numeric: tabular-nums">06:49</span>
+<span style="height: 36px; padding: 0 12px; border-radius: 10px; background: #fff; border: 1px solid #FFD2CB; display: grid; place-items: center; font-size: 17px; font-weight: 800; color: #E0442E; font-variant-numeric: tabular-nums" data-hold-timer>07:00</span>
 <span style="font-size: 14px; color: #333D4B">7분 동안 자리를 잡아뒀어요. 시간 안에 결제해 주세요.</span>
 </div>
 
 <div style="padding: 24px 20px; border-bottom: 1px solid #E5E8EB">
 <h2 style="margin: 0; font-size: 18px; font-weight: 800">신청 정보</h2>
-<div style="margin-top: 10px; font-size: 15px; color: #333D4B">10월 31일 (토) · 저녁 7시 30분 · {{g}} 1자리</div>
+<div style="margin-top: 10px; font-size: 15px; color: #333D4B">{{mu.long}} · {{mu.seat1j}}</div>
 <div style="margin-top: 14px; display: flex; justify-content: center"><button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #D1D6DB; background: #fff; font: inherit; font-size: 15px; color: #191F28">같이 갈 친구가 있어요</button></div>
 </div>
 
@@ -700,14 +697,14 @@ img{display:block}
 <div style="margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid #FFD2CB; font-size: 14px; font-weight: 600; color: #C9381F">자리가 정해진 모임이라 날짜가 가까울수록 환불이 줄어요</div>
 <div style="margin-top: 10px; border: 1px solid #E5E8EB; border-radius: 12px; overflow: hidden">
 <sc-for list="{{fees}}" as="f" hint-placeholder-count="4">
-<div style="display: flex; gap: 16px; padding: 13px 16px; border-top: {{f.bt}}; font-size: 14px"><span style="width: 64px; flex: none; color: #6B7684">{{f.k}}</span><span style="color: #191F28">{{f.v}}</span></div>
+<div style="display: flex; gap: 16px; padding: 13px 16px; border-top: {{f.bt}}; font-size: 14px"><span style="width: 88px; flex: none; color: #6B7684">{{f.k}}</span><span style="color: #191F28">{{f.v}}</span></div>
 </sc-for>
 </div>
 </div>
 
 <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; box-shadow: 0 -1px 0 #E5E8EB; padding: 14px 20px 34px">
-<div style="display: flex; justify-content: space-between; font-size: 14px; color: #6B7684"><span>신청 정보</span><b style="color: #191F28; font-weight: 700">10.31 (토) 19:30 · {{g}} 1</b></div>
-<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; color: #6B7684">결제 금액</span><b style="font-size: 20px; font-weight: 800; color: #E0442E">60,000원</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #6B7684"><span>신청 정보</span><b style="color: #191F28; font-weight: 700">{{mu.when}} · {{mu.seat1}}</b></div>
+<div style="margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; color: #6B7684">결제 금액</span><b style="font-size: 20px; font-weight: 800; color: #E0442E">{{mu.price}}</b></div>
 <a data-gate="pay" href="Done.dc.html" style="margin-top: 12px; height: 56px; border-radius: 14px; background: {{ctaBg}}; color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; text-decoration: none">결제하기</a>
 </div>
 </div></template>
@@ -717,8 +714,8 @@ img{display:block}
 <h2 style="margin: 28px 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.035em">신청이 완료됐어요</h2>
 <p style="margin: 0; font-size: 15px; color: #6B7684; line-height: 1.5">장소는 하루 전 오후 6시에 알려드릴게요.<br>그날 만나요.</p>
 <div style="width: 100%; box-sizing: border-box; margin-top: 32px; padding: 18px; border-radius: 18px; background: #F9FAFB; text-align: left; display: flex; gap: 14px; align-items: center">
-<img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="" style="width: 56px; height: 56px; border-radius: 12px; object-fit: cover">
-<div><b style="display: block; font-size: 16px">모도 나이트 · 강남</b><span style="display: block; font-size: 13px; color: #6B7684; margin-top: 3px">10.31 (토) 19:30 · 여성</span></div>
+<img src="{{mu.img}}" alt="" style="width: 56px; height: 56px; border-radius: 12px; object-fit: cover">
+<div><b style="display: block; font-size: 16px">{{mu.title}}</b><span style="display: block; font-size: 13px; color: #6B7684; margin-top: 3px">{{mu.when}} · {{mu.g}}</span></div>
 </div>
 </div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 4px">
@@ -735,19 +732,19 @@ img{display:block}
 <div style="padding: 111px 24px 0">
 <div style="position: relative; border-radius: 22px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.05), 0 24px 48px -12px rgba(25,31,40,.22); overflow: hidden">
 <div style="position: relative; height: 150px; background: #111">
-<img src="img/2e627a5d8a488338f107bd7509641ae3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: .85; display: block">
+<img src="{{mu.hero}}" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: .85; display: block">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.65))"></div>
-<div style="position: absolute; left: 20px; bottom: 16px; right: 20px; color: #fff"><small style="font-size: 12px; font-weight: 600; opacity: .85">모도 오리지널</small><b style="display: block; font-size: 22px; letter-spacing: -0.03em; margin-top: 2px">모도 나이트 · 성수</b></div>
+<div style="position: absolute; left: 20px; bottom: 16px; right: 20px; color: #fff"><small style="font-size: 12px; font-weight: 600; opacity: .85">{{mu.k}}</small><b style="display: block; font-size: 22px; letter-spacing: -0.03em; margin-top: 2px">{{mu.title}}</b></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; padding: 20px">
-<div><small style="display: block; font-size: 12px; color: #6B7684">날짜</small><b style="display: block; font-size: 15px; margin-top: 3px">10.31 (토)</b></div>
-<div><small style="display: block; font-size: 12px; color: #6B7684">시간</small><b style="display: block; font-size: 15px; margin-top: 3px">19:30</b></div>
-<div><small style="display: block; font-size: 12px; color: #6B7684">자리</small><b style="display: block; font-size: 15px; margin-top: 3px">여성</b></div>
-<div><small style="display: block; font-size: 12px; color: #6B7684">장소</small><b style="display: block; font-size: 15px; margin-top: 3px; filter: blur(5px); opacity: .6">성수동 ○○○ 2층</b></div>
+<div><small style="display: block; font-size: 12px; color: #6B7684">날짜</small><b style="display: block; font-size: 15px; margin-top: 3px">{{mu.d}}</b></div>
+<div><small style="display: block; font-size: 12px; color: #6B7684">시간</small><b style="display: block; font-size: 15px; margin-top: 3px">{{mu.t}}</b></div>
+<div><small style="display: block; font-size: 12px; color: #6B7684">자리</small><b style="display: block; font-size: 15px; margin-top: 3px">{{mu.g}}</b></div>
+<div><small style="display: block; font-size: 12px; color: #6B7684">장소</small><b style="display: block; font-size: 15px; margin-top: 3px; filter: {{mu.pf}}; opacity: {{mu.po}}; transition: filter .6s, opacity .6s" data-place>{{mu.place}}</b></div>
 </div>
 <a href="Reveal.dc.html" style="margin: 0 20px; padding: 12px 14px; border-radius: 12px; background: #F9FAFB; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #4E5968; text-decoration: none">
-<span style="display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>장소 공개까지</span>
-<b style="font-size: 15px; color: #191F28; font-variant-numeric: tabular-nums">22:14:05</b>
+<span style="display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>{{mu.rvLabel}}</span>
+<b style="font-size: 15px; color: #191F28; font-variant-numeric: tabular-nums" data-until>{{mu.rvTime}}</b>
 </a>
 <div style="position: relative; height: 24px; margin-top: 16px">
 <span style="position: absolute; left: 20px; right: 20px; top: 50%; border-top: 2px dashed #E5E8EB"></span>
@@ -757,7 +754,7 @@ img{display:block}
 <div role="img" aria-label="입장 QR 코드" style="width: 148px; height: 148px; margin: 6px auto 0; display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); grid-template-rows: repeat(25, minmax(0, 1fr)); gap: 0">
 <sc-for list="{{qr}}" as="q" hint-placeholder-count="625"><span style="background: {{q.c}}; border-radius: 1px; margin: 0.4px"></span></sc-for>
 </div>
-<div style="text-align: center; font-size: 12px; color: #6B7684; padding: 10px 0 20px; font-variant-numeric: tabular-nums; letter-spacing: .06em">MD-1031-7724</div>
+<div style="text-align: center; font-size: 12px; color: #6B7684; padding: 10px 0 20px; font-variant-numeric: tabular-nums; letter-spacing: .06em">{{mu.code}}</div>
 </div>
 </div>
 <div style="position: relative; height: 60px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 1px #E5E8EB; margin: 28px 24px 0; overflow: hidden">
@@ -778,7 +775,7 @@ img{display:block}
 <svg width="140" height="140" viewBox="14 14 92 92" aria-hidden="true" style="overflow: visible"><g transform="translate(0 6)" fill="#FF5A47"><g transform="translate(-16 0) rotate(-9 35 88)"><rect x="20" y="38" width="30" height="50" rx="9" transform="rotate(14 35 88)"></rect></g><g transform="translate(16 0) rotate(9 85 88)"><rect x="70" y="38" width="30" height="50" rx="9" transform="rotate(-14 85 88)"></rect></g></g></svg>
 </div>
 <div style="text-align: center">
-<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; padding-bottom: 32px">성수동,<br>조용한 칵테일 바</h1>
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; padding-bottom: 32px">{{mu.rv1}}<br>{{mu.rv2}}</h1>
 </div>
 <a href="RevealOpen.dc.html" style="position: relative; display: grid; place-items: center; height: 60px; border-radius: 30px; background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-weight: 700; overflow: hidden; text-decoration: none">
 <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: #E0442E"></span>
@@ -797,11 +794,11 @@ img{display:block}
 <svg width="140" height="140" viewBox="14 14 92 92" aria-hidden="true" style="overflow: visible"><g transform="translate(0 6)" fill="#FF5A47"><rect x="20" y="38" width="30" height="50" rx="9" transform="rotate(14 35 88)"></rect><rect x="70" y="38" width="30" height="50" rx="9" transform="rotate(-14 85 88)"></rect><path d="M60 30V19M48 33l-6-8M72 33l6-8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"></path></g></svg>
 </div>
 <div style="text-align: center">
-<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; padding-bottom: 28px">오늘 밤은 여기예요</h1>
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; padding-bottom: 28px">{{mu.open}}</h1>
 </div>
 <div style="border-radius: 20px; overflow: hidden; background: #fff; color: #191F28">
-<div style="height: 160px; background: #111"><img src="img/2e627a5d8a488338f107bd7509641ae3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 18px"><b style="font-size: 20px; letter-spacing: -0.03em; display: block">성수 「오른편」 2층</b><span style="display: block; font-size: 14px; color: #6B7684; margin-top: 4px">성수역 3번 출구에서 걸어서 6분 · 칵테일 바</span></div>
+<div style="height: 160px; background: #111"><img src="{{mu.hero}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 18px"><b style="font-size: 20px; letter-spacing: -0.03em; display: block">{{mu.venue}}</b><span style="display: block; font-size: 14px; color: #6B7684; margin-top: 4px">{{mu.way}}</span></div>
 </div>
 <a href="Ticket.dc.html" style="margin-top: 20px; height: 56px; border-radius: 14px; background: #E0442E; color: #fff; font-size: 17px; font-weight: 600; display: grid; place-items: center; text-decoration: none">입장권 보기</a>
 </div>
@@ -809,31 +806,31 @@ img{display:block}
 <template id="t-MyMeet"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #fff; color: #191F28; font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif; letter-spacing: -0.01em; word-break: keep-all">
 <div style="height: 47px"></div>
 <div style="height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 20px">
-<span style="width: 40px; height: 40px; border-radius: 50%; background: #191F28; color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: 700">지</span>
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #191F28; color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: 700">{{me.initial}}</span>
 <h1 style="margin: 0; flex: 1; font-size: 24px; font-weight: 800; letter-spacing: -0.04em">내 모임</h1>
 <div style="display: flex; border-radius: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.08)"><button aria-label="모임 찾기" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #191F28; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button aria-label="알림" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #191F28; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg></button></div>
 </div>
 <div style="padding: 10px 20px 0">
 <a href="#" style="display: inline-flex; align-items: center; gap: 2px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em; color: #191F28; text-decoration: none">다가오는 모임<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
 <div style="margin-top: 16px; display: grid; gap: 16px">
-<a href="Ticket.dc.html" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
-<div style="position: relative; width: 92px; flex: none; padding-bottom: 12px"><img src="img/eb43642f23760cb4cf7638e4249e1db3.jpg" alt="" style="width: 92px; height: 92px; border-radius: 12px; object-fit: cover; display: block"><span style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 24px; padding: 0 10px; border-radius: 12px; background: #191F28; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 0 0 2px #fff">확정</span></div>
+<sc-if value="{{none}}"><div style="padding: 44px 0 12px; text-align: center"><div style="font-size: 17px; font-weight: 700; letter-spacing: -0.02em">아직 신청한 모임이 없어요</div><div style="margin-top: 6px; font-size: 14px; color: #6B7684; line-height: 1.5">신청하면 입장권과 장소가 여기에 모여요</div><a href="Explore.dc.html" style="margin: 20px auto 0; height: 48px; padding: 0 22px; border-radius: 14px; background: #191F28; color: #fff; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; text-decoration: none">모임 둘러보기</a></div></sc-if><sc-for list="{{booked}}" as="b"><a href="Ticket.dc.html" data-m="{{b.id}}" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
+<div style="position: relative; width: 92px; flex: none; padding-bottom: 12px"><img src="{{b.img}}" alt="" style="width: 92px; height: 92px; border-radius: 12px; object-fit: cover; display: block"><span style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 24px; padding: 0 10px; border-radius: 12px; background: #191F28; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 0 0 2px #fff">확정</span></div>
 <div style="flex: 1; padding-bottom: 18px; border-bottom: 1px solid #E5E8EB">
-<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FF5A47"></span>모도 팀</div>
-<div style="margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.35">모도 나이트 · 강남</div>
-<div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>10.31 (토) 19:30</div>
-<div style="margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>강남역 근처 · 하루 전 공개</div>
-</div></a>
-<a href="Ticket.dc.html" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><sc-if value="{{b.orig}}"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FF5A47"></span></sc-if><sc-if value="{{b.hasHostImg}}"><img src="{{b.hostImg}}" alt="" style="width: 18px; height: 18px; border-radius: 50%; object-fit: cover"></sc-if>{{b.hostName}}</div>
+<div style="margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.35">{{b.title}}</div>
+<div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>{{b.when}}</div>
+<div style="margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{b.placeLine}}</div>
+</div></a></sc-for>
+<sc-if value="{{sample}}"><a href="Ticket.dc.html" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
 <div style="position: relative; width: 92px; flex: none; padding-bottom: 12px"><img src="img/935fe3280447c8f30d6100fab5f3ce39.jpg" alt="" style="width: 92px; height: 92px; border-radius: 12px; object-fit: cover; display: block"><span style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 24px; padding: 0 10px; border-radius: 12px; background: #fff; color: #E0442E; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 0 0 2px #fff, inset 0 0 0 1.5px #E0442E">대기 1번</span></div>
 <div style="flex: 1; padding-bottom: 18px; border-bottom: 1px solid #E5E8EB">
 <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7684"><img src="img/f7c38dd840c0531c1e2e44f529b2dff8.jpg" alt="" style="width: 18px; height: 18px; border-radius: 50%; object-fit: cover">민지</div>
 <div style="margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.35">한강 러닝 · 6분 페이스</div>
 <div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>11.8 (일) 08:00</div>
 <div style="margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>여의나루역 2번 출구</div>
-</div></a>
+</div></a></sc-if>
 </div>
-<h2 style="margin: 22px 0 16px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em">지난 모임</h2>
+<sc-if value="{{sample}}"><h2 style="margin: 22px 0 16px; font-size: 21px; font-weight: 800; letter-spacing: -0.035em">지난 모임</h2>
 <a href="Ticket.dc.html" style="display: flex; gap: 16px; text-decoration: none; color: #191F28">
 <div style="position: relative; width: 92px; flex: none; padding-bottom: 12px"><img src="img/56cd9476e532be04d7eddcfb0e25015d.jpg" alt="" style="width: 92px; height: 92px; border-radius: 12px; object-fit: cover; display: block"><span style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 24px; padding: 0 10px; border-radius: 12px; background: #FF5A47; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 0 0 2px #fff">후기 쓰기</span></div>
 <div style="flex: 1; padding-bottom: 18px; border-bottom: none">
@@ -841,7 +838,7 @@ img{display:block}
 <div style="margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.35">을지로 노포 · 여섯 명</div>
 <div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>10.12 (토) 18:00</div>
 <div style="margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6B7684"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>을지로3가</div>
-</div></a>
+</div></a></sc-if>
 </div>
 <nav style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(255,255,255,.96); border-top: 1px solid #E5E8EB; padding-bottom: 34px">
 <a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: #8B95A1; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2L12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"></path></svg>홈</a>
@@ -855,9 +852,9 @@ img{display:block}
 <div style="height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px"><h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.04em">마이</h1><button aria-label="설정" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: #191F28; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></button></div>
 <div style="padding: 4px 16px 0; display: grid; gap: 12px">
 <div style="background: #fff; border-radius: 20px">
-<a href="Onb2-9-Nametag.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 18px 18px; text-decoration: none; color: #191F28"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FF5A47; color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 800; flex: none">지</span><span style="flex: 1; display: flex; align-items: center; gap: 8px"><b style="font-size: 19px">지인</b><span style="height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid #FF5A47; color: #E0442E; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">한 테이블파</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="Onb2-9-Nametag.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 18px 18px; text-decoration: none; color: #191F28"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FF5A47; color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 800; flex: none">{{me.initial}}</span><span style="flex: 1; display: flex; align-items: center; gap: 8px"><b style="font-size: 19px">{{me.name}}</b><span style="height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid #FF5A47; color: #E0442E; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">{{me.type}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
 <div style="border-top: 1px solid #F2F4F6; padding: 14px 18px 18px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 700">내 혜택</span><span style="font-size: 15px; font-weight: 800">쿠폰 1장 · 1,200P</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 700">내 혜택</span><span style="font-size: 15px; font-weight: 800">{{me.perk}}</span></div>
 <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <button style="height: 44px; border: 0; border-radius: 10px; background: #F2F4F6; font: inherit; font-size: 14px; font-weight: 600; color: #191F28">쿠폰함</button>
 <button style="height: 44px; border: 0; border-radius: 10px; background: #F2F4F6; font: inherit; font-size: 14px; font-weight: 600; color: #191F28">포인트</button>
@@ -1991,7 +1988,7 @@ img{display:block}
 <script>
 {
 /* ---------- screens from the design canvas ---------- */
-const META={"Onb2-1-Welcome": {"h": 844, "bg": "#191F28"}, "Onb2-2-Goal": {"h": 844, "bg": "#fff"}, "Onb2-3-Name": {"h": 844, "bg": "#fff"}, "Onb2-4-Size": {"h": 844, "bg": "#fff"}, "Onb2-5-Card": {"h": 844, "bg": "#fff"}, "Onb2-6-Tastes": {"h": 844, "bg": "#fff"}, "Onb2-7-Question": {"h": 844, "bg": "#fff"}, "Onb2-8-Loading": {"h": 844, "bg": "#fff"}, "Onb2-9-Nametag": {"h": 844, "bg": "#fff"}, "Onb2-10-First": {"h": 844, "bg": "#fff"}, "Main": {"h": 2310, "bg": "#fff"}, "Explore": {"h": 2280, "bg": "#fff"}, "Detail": {"h": 1700, "bg": "#fff"}, "HostNote-A-Magazine": {"h": 2240, "bg": "#fff", "title": "호스트 노트"}, "Apply": {"h": 844, "bg": "#fff"}, "Pay": {"h": 1340, "bg": "#fff"}, "Done": {"h": 844, "bg": "#fff"}, "Ticket": {"h": 860, "bg": "#F9FAFB"}, "Reveal": {"h": 844, "bg": "#191F28"}, "RevealOpen": {"h": 844, "bg": "#191F28"}, "MyMeet": {"h": 844, "bg": "#fff"}, "My": {"h": 844, "bg": "#F2F4F6"}, "Hero-A-MRT": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "A · 마이리얼트립형"}, "Hero-B-KREAM": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "B · KREAM형"}, "Hero-C-Fruits": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "C · 후루츠패밀리형"}, "Hero-D-NOL": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "D · 야놀자(NOL)형"}, "Hero-E-OliveYoung": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "E · 올리브영형"}, "HomeLow-A-Catch": {"h": 2360, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "A · 캐치테이블형 (랭킹 + 큐레이션)"}, "HomeLow-B-NOL": {"h": 2580, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "B · 야놀자형 (테마 카드 + 오리지널)"}, "HomeLow-C-Local": {"h": 2360, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "C · 마이리얼트립·KREAM형 (동네 + 취향)"}, "HomeLow-D-Yeogi": {"h": 2310, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "D · 여기어때형 (인기 + 호스트 노트)"}, "DetailV-A-Poster": {"h": 1560, "bg": "#fff", "group": "상세·결제 시안", "title": "A · 포스터형 (사진 + 핵심 3칸)"}, "DetailV-B-Magazine": {"h": 1720, "bg": "#fff", "group": "상세·결제 시안", "title": "B · 매거진형 (세리프 + 번호 섹션)"}, "DetailV-C-Gallery": {"h": 1560, "bg": "#fff", "group": "상세·결제 시안", "title": "C · 갤러리형 (사진 모음 + 하이라이트)"}, "DetailV-D-Seats": {"h": 1500, "bg": "#fff", "group": "상세·결제 시안", "title": "D · 자리 먼저형 (날짜 + 테이블 자리)"}, "DetailV-E-Story": {"h": 1200, "bg": "#fff", "group": "상세·결제 시안", "title": "E · 스토리형 (넘기는 사진 + 질문 카드)"}, "DetailV-F-Numbers": {"h": 1240, "bg": "#fff", "group": "상세·결제 시안", "title": "F · 숫자 한눈에형 (큰 숫자 + 접는 정보)"}, "PayV-2-Airbnb": {"h": 844, "bg": "#fff", "group": "상세·결제 시안", "title": "P2 · 에어비앤비형 (한 장 카드 + 결제 시점)"}, "PayV-3-Order": {"h": 1220, "bg": "#fff", "group": "상세·결제 시안", "title": "P3 · 29CM·오늘의집형 (주문서 + 쿠폰·결제수단)"}, "PayV-4-Check": {"h": 844, "bg": "#fff", "group": "상세·결제 시안", "title": "P4 · KREAM형 (결제 전 확인 4가지)"}, "MyMeet-A-Agoda": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "A · 아고다형 (다가오는 카드 + 다음 거 찾기)"}, "MyMeet-C-Timeleft": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "C · 타임레프트형 (다음 모임 큰 카드 + 남은 시간)"}, "MyMeet-D-Baemin": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "D · 배민형 (지난 모임 + 다시 신청)"}, "My-B-Tinder": {"h": 844, "bg": "#F2F4F6", "group": "내 모임·마이 4안", "title": "B · 틴더형 (이름표 완성도 + 숫자 타일)"}, "My-C-Baemin": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "C · 배민형 (혜택 카드 + 배너 + 메뉴)"}, "My-D-Agoda": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "D · 아고다형 (코랄 헤더 + 혜택·계정 카드)"}, "HostNote-B-Host": {"h": 1580, "bg": "#fff", "group": "호스트 노트 4안", "title": "B · 호스트 먼저형 (사람 소개 + 노트)"}, "HostNote-C-QnA": {"h": 1700, "bg": "#fff", "group": "호스트 노트 4안", "title": "C · 문답형 (처음 오는 사람이 묻는 4가지)"}, "HostNote-D-Story": {"h": 844, "bg": "#191F28", "group": "호스트 노트 4안", "title": "D · 스토리형 (탭해서 넘기는 4장)"}, "Gallery": {"h": 2229, "bg": "#FFFFFF", "title": "디자인 시안"}};
+const META={"Onb2-1-Welcome": {"h": 844, "bg": "#191F28"}, "Onb2-2-Goal": {"h": 844, "bg": "#fff"}, "Onb2-3-Name": {"h": 844, "bg": "#fff"}, "Onb2-4-Size": {"h": 844, "bg": "#fff"}, "Onb2-5-Card": {"h": 844, "bg": "#fff"}, "Onb2-6-Tastes": {"h": 844, "bg": "#fff"}, "Onb2-7-Question": {"h": 844, "bg": "#fff"}, "Onb2-8-Loading": {"h": 844, "bg": "#fff"}, "Onb2-9-Nametag": {"h": 844, "bg": "#fff"}, "Onb2-10-First": {"h": 844, "bg": "#fff"}, "Main": {"h": 2310, "bg": "#fff"}, "Explore": {"h": 2652, "bg": "#fff"}, "Detail": {"h": 1700, "bg": "#fff"}, "HostNote-A-Magazine": {"h": 2240, "bg": "#fff", "title": "호스트 노트"}, "Apply": {"h": 844, "bg": "#fff"}, "Pay": {"h": 1340, "bg": "#fff"}, "Done": {"h": 844, "bg": "#fff"}, "Ticket": {"h": 860, "bg": "#F9FAFB"}, "Reveal": {"h": 844, "bg": "#191F28"}, "RevealOpen": {"h": 844, "bg": "#191F28"}, "MyMeet": {"h": 844, "bg": "#fff"}, "My": {"h": 844, "bg": "#F2F4F6"}, "Hero-A-MRT": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "A · 마이리얼트립형"}, "Hero-B-KREAM": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "B · KREAM형"}, "Hero-C-Fruits": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "C · 후루츠패밀리형"}, "Hero-D-NOL": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "D · 야놀자(NOL)형"}, "Hero-E-OliveYoung": {"h": 844, "bg": "#fff", "group": "홈 히어로 5안", "title": "E · 올리브영형"}, "HomeLow-A-Catch": {"h": 2360, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "A · 캐치테이블형 (랭킹 + 큐레이션)"}, "HomeLow-B-NOL": {"h": 2580, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "B · 야놀자형 (테마 카드 + 오리지널)"}, "HomeLow-C-Local": {"h": 2360, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "C · 마이리얼트립·KREAM형 (동네 + 취향)"}, "HomeLow-D-Yeogi": {"h": 2310, "bg": "#fff", "group": "홈 아래쪽 4안", "title": "D · 여기어때형 (인기 + 호스트 노트)"}, "DetailV-A-Poster": {"h": 1560, "bg": "#fff", "group": "상세·결제 시안", "title": "A · 포스터형 (사진 + 핵심 3칸)"}, "DetailV-B-Magazine": {"h": 1720, "bg": "#fff", "group": "상세·결제 시안", "title": "B · 매거진형 (세리프 + 번호 섹션)"}, "DetailV-C-Gallery": {"h": 1560, "bg": "#fff", "group": "상세·결제 시안", "title": "C · 갤러리형 (사진 모음 + 하이라이트)"}, "DetailV-D-Seats": {"h": 1500, "bg": "#fff", "group": "상세·결제 시안", "title": "D · 자리 먼저형 (날짜 + 테이블 자리)"}, "DetailV-E-Story": {"h": 1200, "bg": "#fff", "group": "상세·결제 시안", "title": "E · 스토리형 (넘기는 사진 + 질문 카드)"}, "DetailV-F-Numbers": {"h": 1240, "bg": "#fff", "group": "상세·결제 시안", "title": "F · 숫자 한눈에형 (큰 숫자 + 접는 정보)"}, "PayV-2-Airbnb": {"h": 844, "bg": "#fff", "group": "상세·결제 시안", "title": "P2 · 에어비앤비형 (한 장 카드 + 결제 시점)"}, "PayV-3-Order": {"h": 1220, "bg": "#fff", "group": "상세·결제 시안", "title": "P3 · 29CM·오늘의집형 (주문서 + 쿠폰·결제수단)"}, "PayV-4-Check": {"h": 844, "bg": "#fff", "group": "상세·결제 시안", "title": "P4 · KREAM형 (결제 전 확인 4가지)"}, "MyMeet-A-Agoda": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "A · 아고다형 (다가오는 카드 + 다음 거 찾기)"}, "MyMeet-C-Timeleft": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "C · 타임레프트형 (다음 모임 큰 카드 + 남은 시간)"}, "MyMeet-D-Baemin": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "D · 배민형 (지난 모임 + 다시 신청)"}, "My-B-Tinder": {"h": 844, "bg": "#F2F4F6", "group": "내 모임·마이 4안", "title": "B · 틴더형 (이름표 완성도 + 숫자 타일)"}, "My-C-Baemin": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "C · 배민형 (혜택 카드 + 배너 + 메뉴)"}, "My-D-Agoda": {"h": 844, "bg": "#fff", "group": "내 모임·마이 4안", "title": "D · 아고다형 (코랄 헤더 + 혜택·계정 카드)"}, "HostNote-B-Host": {"h": 1580, "bg": "#fff", "group": "호스트 노트 4안", "title": "B · 호스트 먼저형 (사람 소개 + 노트)"}, "HostNote-C-QnA": {"h": 1700, "bg": "#fff", "group": "호스트 노트 4안", "title": "C · 문답형 (처음 오는 사람이 묻는 4가지)"}, "HostNote-D-Story": {"h": 844, "bg": "#191F28", "group": "호스트 노트 4안", "title": "D · 스토리형 (탭해서 넘기는 4장)"}, "Gallery": {"h": 2229, "bg": "#FFFFFF", "title": "디자인 시안"}};
 const FACT={
 "Onb2-1-Welcome":function(DCLogic){
 class Component extends DCLogic {
@@ -2085,23 +2082,7 @@ class Component extends DCLogic {
     const dn = ['오늘', '금', '토', '일', '월', '화', '수', '목', '금', '토', '일', '월', '화', '수'];
     const days = dn.map((d, i) => ({ d, n: i < 3 ? 29 + i : i - 2, c: d === '일' ? '#C9381F' : '#6B7684' }));
     const X = (img, k, title, meta, price, a, b, saved) => ({ img: B + img, k, title, meta, price, cap: a + '/' + b, pct: Math.round(a / b * 100) + '%', hf: saved ? '#E0442E' : 'none', hs: saved ? '#E0442E' : 'currentColor' });
-    const items = [
-      X('eb43642f23760cb4cf7638e4249e1db3', '모도 오리지널', '모도 나이트 · 강남', '강남역 근처 · 10.31 (토) 19:30', '60,000원', 17, 24),
-      X('316f4ed845d546c4a56dc0e47120ef71', '모도 오리지널', '모도 와인 · 한남', '한남동 · 11.6 (금) 19:30', '150,000원', 16, 24),
-      X('c2bdfd8c890fb15daeeacd86280c2c6a', '모도 오리지널', '모도 나이트 · 을지로', '을지로 일대 · 11.7 (토) 19:30', '60,000원', 18, 24),
-      X('56cd9476e532be04d7eddcfb0e25015d', '맛집 · 다은', '을지로 노포에서 고기 한 판', '을지로3가 · 10.29 (목) 19:30', '30,000원', 5, 8),
-      X('2e627a5d8a488338f107bd7509641ae3', '바 투어 · 혜원', '바 세 곳, 한 잔씩만', '성수동 · 10.30 (금) 20:00', '45,000원', 7, 10),
-      X('dc4cb16ec9109816293202db3034651b', '러닝 · 민지', '청계천 나이트 런 7km', '청계천 · 11.3 (화) 20:00', '10,000원', 11, 15),
-      X('4672484eb13ceffd34ee9dbc775bb739', '책 · 수아', '한 권 읽고 오는 저녁', '서촌 · 11.4 (수) 19:30', '20,000원', 4, 8),
-      X('340a9b5c519bb37d9ea05dab899e4bfc', '포차 · 다은', '종로 포차 두 곳', '종로3가 · 11.5 (목) 19:00', '35,000원', 6, 8),
-      X('935fe3280447c8f30d6100fab5f3ce39', '러닝 · 민지', '퇴근하고 한강 5km, 6분 페이스', '반포 · 10.30 (금) 19:30', '10,000원', 14, 20),
-      X('b378ed1e2c89b806a7d6bb9175f94f07', '와인 · 혜원', '와인 세 병 나눠 마시는 금요일', '한남 · 10.30 (금) 20:00', '55,000원', 6, 8, true),
-      X('88c71996037535f22d4c46561daa75b7', '루프탑 · 혜원', '루프탑에서 노을 보고 저녁까지', '해방촌 · 10.31 (토) 17:00', '25,000원', 9, 12),
-      X('e8c3cf27f7f6aa9ffc32df81e9aa5d24', '포차 · 다은', '익선동 포차, 여섯 명만', '종로 · 10.31 (토) 20:00', '30,000원', 4, 6),
-      X('1f08a68f750dd35b799dc233ae27f4ad', '위스키 · 혜원', '위스키 처음 마셔보는 밤', '신사 · 11.1 (일) 19:00', '48,000원', 5, 8),
-      X('416835c9361b21b9156e4ff24091553d', '한강 · 민지', '한강에서 해 지는 거 보기', '여의도 · 11.1 (일) 17:30', '5,000원', 12, 16),
-      X('4bf6e02da9430009c8734995f792e1f0', '칵테일 · 혜원', '칵테일 두 잔과 재즈', '이태원 · 10.31 (토) 21:00', '40,000원', 3, 8)
-    ];
+    const items = MEETUPS.map(m => ({ id: m.id, img: m.img, k: m.host === '모도' ? '모도 오리지널' : m.cat + ' · ' + m.host, title: m.title, meta: m.area + ' · ' + m.d + ' ' + m.t, price: won(m.price), cap: m.a + '/' + m.b, pct: Math.round(m.a / m.b * 100) + '%', hf: 'none', hs: 'currentColor' }));
     return { chips, days, items };
   }
 }
@@ -2162,7 +2143,6 @@ class Component extends DCLogic {
     const P = [{ name: '토스페이', sub: '바로 결제' }, { name: '카카오페이', sub: '' }, { name: '신용·체크카드', sub: '국민 1234' }];
     const agree = this.state.agree;
     return {
-      g: ME.gender === 1 ? '남성' : '여성',
       why: W.map((t, i) => {
         const on = !!this.state.why[i];
         return { t, on, bd: on ? '#E0442E' : '#D1D6DB', fg: on ? '#E0442E' : '#333D4B', fw: on ? 700 : 500,
@@ -2176,7 +2156,7 @@ class Component extends DCLogic {
       ctaBg: '#E0442E',
       fees: [
         { k: '3일 전까지', v: '전액 환불', bt: 'none' },
-        { k: '2일 전', v: '30,000원 환불', bt: '1px solid #E5E8EB' },
+        { k: '2일 전', v: MV().half + ' 환불', bt: '1px solid #E5E8EB' },
         { k: '1일 전 · 당일', v: '환불 없음', bt: '1px solid #E5E8EB' },
         { k: '노쇼', v: '다음 모임 2주간 신청 제한', bt: '1px solid #E5E8EB' }
       ]
@@ -2232,7 +2212,7 @@ class Component extends DCLogic {
 return Component;},
 "MyMeet":function(DCLogic){
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() { return MYMEET(); }
 }
 return Component;},
 "My":function(DCLogic){
@@ -2617,6 +2597,7 @@ return Component;},
 "Gallery":function(DCLogic){class Component extends DCLogic{renderVals(){return {}}}return Component;}
 };
 const TABS=['Main','Explore','MyMeet','My'];
+const SHEET={Apply:1};
 const MODE={Apply:'up',Ticket:'up',Reveal:'fade',RevealOpen:'fade',Done:'fade','Onb2-8-Loading':'fade','Onb2-9-Nametag':'fade'};
 /* what the person answers in onboarding and checkout: nothing is pre-filled */
 const ME={name:'',goals:[],size:null,tastes:[],q:null,gender:null,rules:false,goalLabels:[],tasteLabels:[],qs:[]};
@@ -2681,9 +2662,10 @@ function fitH(page,root){if(!root)return;if(!page.isConnected){Promise.resolve()
    page.style.setProperty('--z',zmin.toFixed(4));st.height=(N+0)+'px';
    const bg=getComputedStyle(root).backgroundColor;B.forEach(k=>{k.dataset.pinned=1;k.style.position='fixed';k.style.zIndex='6';k.style.boxShadow=`0 -20px 18px 6px ${bg}, 0 30px 0 30px ${bg}`;if(/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(k).backgroundColor))k.style.backgroundColor=bg});
    page.classList.add('pinb')}}}
-addEventListener('resize',()=>{fit();document.querySelectorAll('.page').forEach(pg=>{const r=pg.querySelector('.host')?.firstElementChild;const n=pg.dataset.scr;if(r&&META[n]&&META[n].h<=844)fitH(pg,r)})});fit();
+addEventListener('resize',()=>{fit();document.querySelectorAll('.page').forEach(pg=>{const r=pg.querySelector('.host')?.firstElementChild;if(r&&!pg._tall)fitH(pg,r)})});fit();
 const light=v=>{$('#sbar').classList.toggle('light',v);$('#hind').classList.toggle('light',v)};
-let tt;const toast=t=>{const e=$('#toast');$('#toastT').textContent=t;$('#toastB').style.display='none';e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+let tt;const toast=t=>{const e=$('#toast');$('#toastT').textContent=t;$('#toastB').style.display='none';
+ const tp=top(),pin=tp&&(tp.querySelector('.pin')||(tp._sheet&&tp.querySelector('.host').firstElementChild.lastElementChild)),k=phone.getBoundingClientRect().width/phone.offsetWidth;e.style.bottom=pin&&!SH?Math.round(pin.getBoundingClientRect().height/k+12)+'px':'';e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
 
 /* ---------- a small renderer for the canvas's template format ---------- */
 class DCLogic{constructor(){this.props={};this.state={}}
@@ -2716,25 +2698,28 @@ function proc(node,sc){
 function renderInto(page){
  const name=page.dataset.scr,inst=page._inst;
  const frag=document.getElementById('t-'+name).content.cloneNode(true);
- proc(frag,Object.assign(Object.create(null),inst.renderVals()));
+ proc(frag,Object.assign(Object.create(null),inst.renderVals(),{mu:MV(),me:MEV()}));
  /* the name typed in onboarding shows on later screens */
  if(ME.name){const w=document.createTreeWalker(frag,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.data.includes('지인'))n.data=n.data.split('지인').join(ME.name)}
  frag.querySelectorAll('input#nick').forEach(i=>i.setAttribute('value',ME.name));
  frag.querySelectorAll('[data-live=name]').forEach(e=>e.textContent=ME.name);
  const host=page.querySelector('.host'),sc=page.querySelector('.scroll'),top=sc.scrollTop;
  host.replaceChildren(frag);page.querySelectorAll('.pin').forEach(p=>p.remove());
- const root=host.firstElementChild;
+ const root=host.firstElementChild;if(page._sheet)root.style.background='transparent';
  /* tall screens scroll inside the phone; their bottom bars stay pinned */
- if(META[name].h>844){root.style.overflow='visible';
+ let tall=META[name].h>844;
+ if(name==='MyMeet'){const rows=ME.booked.length+(ME.sample?2:0),need=152+126*rows+(ME.sample?63:0)+110;root.style.height=Math.max(844,need)+'px';tall=need>844}
+ page._tall=tall;
+ if(tall){root.style.overflow='visible';
   for(const k of [...root.children]){const st=k.style;
    if(st.position==='absolute'&&st.bottom==='0px'&&st.left==='0px'&&st.right==='0px'){
     const pin=document.createElement('div');pin.className='pin';pin.appendChild(k);page.appendChild(pin);}}}
  else fitH(page,root);
- sc.scrollTop=top;gates(page);
+ sc.scrollTop=top;gates(page);save();
  page._enhance&&page._enhance(page)}
 function screen(name){
  const page=document.createElement('div');page.className='page';page.dataset.scr=name;
- page.style.setProperty('--bg',META[name].bg);
+ page.style.setProperty('--bg',SHEET[name]?'transparent':META[name].bg);page._sheet=!!SHEET[name];
  page.innerHTML='<div class="scroll"><div class="host"></div></div>';
  const C=FACT[name](DCLogic);const inst=new C();inst.props=inst.props||{};inst.state=inst.state||{};
  inst._r=()=>renderInto(page);page._inst=inst;page._light=META[name].bg.toUpperCase()==='#191F28';
@@ -2742,12 +2727,15 @@ function screen(name){
 
 /* ---------- navigation ---------- */
 const stack=[];const top=()=>stack[stack.length-1];
-let busy=false;
+let busy=false,pending=null;
+/* after any move: let the next queued tap run, keep the browser's back button inside the app */
+function idle(){busy=false;track();if(pending){const n=pending;pending=null;if(top()&&n!==top().dataset.scr)go(n)}}
 function push(page,mode='slide'){
  const prev=top();screens.appendChild(page);stack.push(page);page._mode=mode;light(page._light);
  if(mode==='slide'){anim(page,[{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:520,easing:EASE});
   if(prev){anim(prev,[{transform:'translateX(0)'},{transform:'translateX(-28%)'}],{duration:520,easing:EASE});prev.style.setProperty('--dim',.12)}}
- else if(mode==='up')return anim(page,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:560,easing:EASE});
+ else if(mode==='up'){if(page._sheet&&prev){page._light=prev._light;light(prev._light);prev.style.setProperty('--dim',.45)}
+  return anim(page,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:page._sheet?440:520,easing:EASE})}
  else if(mode==='fade')return anim(page,[{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:420,easing:EASE});
  return wait(520)}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2763,10 +2751,10 @@ async function popTo(i){
  p.remove();prev.getAnimations().forEach(a=>a.cancel());prev.style.transform=''}
 window.__go=n=>go(n);window.__names=()=>Object.keys(META);
 async function go(name){
- if(busy||!META[name])return;busy=true;$('#toast').classList.remove('on');
+ if(!META[name])return;if(busy){pending=name;return}busy=true;$('#toast').classList.remove('on');
  try{
   const i=stack.findIndex(p=>p.dataset.scr===name);
-  if(i>=0&&i<stack.length-1){await popTo(i)}
+  if(i>=0&&i<stack.length-1){if(['Ticket','MyMeet','My','Detail'].includes(name))renderInto(stack[i]);await popTo(i)}
   else if(i===stack.length-1){const sc=top().querySelector('.scroll');sc.scrollTo({top:0,behavior:'smooth'})}
   else if(TABS.includes(name)){
    /* switching tabs or landing on home: a fresh stack, crossfade */
@@ -2774,16 +2762,44 @@ async function go(name){
    await anim(p,[{opacity:0},{opacity:1}],{duration:TABS.includes(old[old.length-1]&&old[old.length-1].dataset.scr)?220:420,easing:EASE});
    old.forEach(x=>x.remove());p.getAnimations().forEach(a=>a.cancel())}
   else{await push(screen(name),MODE[name]||'slide')}
- }finally{busy=false}}
+ }finally{idle()}}
+/* the phone's back button and Safari's back swipe go back inside the app instead of leaving it */
+let trap=false;
+const canBack=()=>!!SH||stack.length>1||(!!top()&&top().dataset.scr!=='Main'&&TABS.includes(top().dataset.scr));
+function track(){try{if(canBack()&&!trap){history.pushState({modo:1},'');trap=true}}catch(e){}}
+addEventListener('popstate',()=>{trap=false;
+ if(SH)closeSheet();else if(busy)pending=null;else if(stack.length>1)go(stack[stack.length-2].dataset.scr);else if(top().dataset.scr!=='Main'&&TABS.includes(top().dataset.scr))go('Main');
+ else{try{history.back()}catch(e){}return}
+ setTimeout(track,0)});
 
 /* links between screens */
 screens.addEventListener('click',e=>{
+ const pg0=e.target.closest('.page');
+ if(pg0&&pg0._sheet&&pg0===top()&&stack.length>1&&!e.target.closest('a,button')&&e.target===pg0.querySelector('.host').firstElementChild){go(stack[stack.length-2].dataset.scr);return}
  const a=e.target.closest('a[href]');if(!a)return;
  const h=a.getAttribute('href');e.preventDefault();
  if(a._hold)return;
  if(a.dataset.gate){const g=GATE[a.dataset.gate],pg=a.closest('.page');if(!g[0](pg._inst)){const m=g[1];toast(typeof m==='function'?m(pg._inst):m);buzz([8,40,8]);a.classList.remove('nope');void a.offsetWidth;a.classList.add('nope');return}}
  const m=/^([\w-]+)\.dc\.html$/.exec(h);
- if(m){buzz(6);go(m[1])}else if(h==='#')toast('데모에서는 아직 준비 중이에요')});
+ if(!m){if(h==='#')toast('데모에서는 아직 준비 중이에요');return}
+ buzz(6);const pg=a.closest('.page'),from=pg?pg.dataset.scr:'';let to=m[1];
+ /* the card that was tapped decides which meetup the next screens are about */
+ if(a.dataset.m)ME.meet=meetById(a.dataset.m);
+ else if(to==='Detail'&&!FLOW.includes(from))ME.meet=meetFromText(a.textContent)||(from==='HostNote-A-Magazine'?meetById('run-hg'):MEETUPS[0]);
+ if(to==='Explore')ME.exq=a.dataset.q||'';
+ if(from==='Onb2-1-Welcome'&&to==='Main')useSample();
+ if(from==='Onb2-10-First'){ME.onboarded=true;save()}
+ if(from==='Pay'&&to==='Done'){pay(pg,a);return}
+ /* back and close buttons go to where you came from */
+ if(/^(뒤로|닫기)$/.test(a.getAttribute('aria-label')||'')&&stack.length>1&&!(stack.findIndex(p=>p.dataset.scr===to)>0))to=stack[stack.length-2].dataset.scr;
+ go(to)});
+const FLOW=['Detail','Apply','Pay','Done','Ticket','Reveal','RevealOpen'];
+/* paying: a short wait, the booking is kept, and there is no way back into the checkout */
+async function pay(pg,a){if(pg._paying)return;pg._paying=true;a.innerHTML='<span style="display:inline-flex;align-items:center;gap:10px"><span class="spin"></span>결제하는 중</span>';a.style.pointerEvents='none';
+ await wait(1100);const m=CUR();if(!booking(m.id))ME.booked.unshift({id:m.id,seat:ME.gender==null?0:ME.gender});save();buzz([10,40,18]);
+ await go('Done');
+ for(const p of stack.slice(1,-1))if(['Detail','Apply','Pay','HostNote-A-Magazine'].includes(p.dataset.scr)){stack.splice(stack.indexOf(p),1);p.remove()}
+ const r=stack[0];r.getAnimations().forEach(x=>x.cancel());r.style.transform='';r.style.setProperty('--dim',0)}
 /* the name field */
 screens.addEventListener('input',e=>{if(e.target.id!=='nick')return;ME.name=e.target.value.trim();const pg=e.target.closest('.page');
  pg.querySelectorAll('[data-live=name]').forEach(x=>x.textContent=ME.name);gates(pg)});
@@ -2809,7 +2825,7 @@ const quiet=()=>{noClick=true;setTimeout(()=>noClick=false,60)};
    if(!st.lock){st=null;return}
    st.p.getAnimations().forEach(a=>a.cancel());st.prev.getAnimations().forEach(a=>a.cancel());if(!st.down)st.prev.style.transform='translateX(-28%)'}
   if(e.cancelable)e.preventDefault();
-  if(st.down){st.dx=Math.max(0,dy);st.p.style.transform=`translateY(${st.dx}px)`}
+  if(st.down){st.dx=Math.max(0,dy);st.p.style.transform=`translateY(${st.dx}px)`;if(st.p._sheet)st.prev.style.setProperty('--dim',.45*(1-st.dx/st.h))}
   else{st.dx=Math.max(0,dx);st.p.style.transform=`translateX(${st.dx}px)`;st.prev.style.transform=`translateX(${-28+28*st.dx/st.w}%)`;st.prev.style.setProperty('--dim',.12*(1-st.dx/st.w))}};
  const end=async()=>{if(!st)return;const s=st;st=null;if(!s.lock)return;quiet();
   const size=s.down?s.h:s.w,v=s.dx/Math.max(1,performance.now()-s.t0),axis=s.down?'Y':'X';
@@ -2817,9 +2833,9 @@ const quiet=()=>{noClick=true;setTimeout(()=>noClick=false,60)};
    if(!s.down)anim(s.prev,[{transform:s.prev.style.transform},{transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
    s.prev.style.setProperty('--dim',0);light(s.prev._light);
    await anim(s.p,[{transform:`translate${axis}(${s.dx}px)`},{transform:`translate${axis}(100%)`}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
-   stack.pop();s.p.remove();s.prev.getAnimations().forEach(a=>a.cancel());s.prev.style.transform='';busy=false;buzz(5)}
+   stack.pop();s.p.remove();s.prev.getAnimations().forEach(a=>a.cancel());s.prev.style.transform='';buzz(5);if(['Ticket','MyMeet','My','Detail'].includes(s.prev.dataset.scr))renderInto(s.prev);idle()}
   else{anim(s.p,[{transform:`translate${axis}(${s.dx}px)`},{transform:`translate${axis}(0)`}],{duration:300,easing:EASE});
-   if(!s.down){anim(s.prev,[{transform:s.prev.style.transform},{transform:'translateX(-28%)'}],{duration:300,easing:EASE});s.prev.style.setProperty('--dim',.12)}}};
+   if(!s.down){anim(s.prev,[{transform:s.prev.style.transform},{transform:'translateX(-28%)'}],{duration:300,easing:EASE});s.prev.style.setProperty('--dim',.12)}else if(s.p._sheet)s.prev.style.setProperty('--dim',.45)}};
  screens.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1)begin(t.clientX,t.clientY,e.target)},{passive:true});
  screens.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY,e)},{passive:false});
  screens.addEventListener('touchend',end);screens.addEventListener('touchcancel',()=>{end()});
@@ -2851,7 +2867,7 @@ const ENH={
   const tick=()=>{const k=Math.min(1,(performance.now()-t0)/DUR);set(k);if(k<1){raf=requestAnimationFrame(tick);if(Math.random()<.15)buzz(3)}else finish()};
   const finish=async()=>{done=true;buzz([10,40,18]);
    if(svg)await anim(svg,[{transform:'scale(1)'},{transform:'scale(.94)',offset:.35},{transform:'scale(1.06)',offset:.7},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
-   go('RevealOpen')};
+   ME.revealed[CUR().id]=true;save();go('RevealOpen')};
   a.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
   const stop=()=>{if(done)return;cancelAnimationFrame(raf);const from=parseFloat(fill.style.width)||38;
    if(from>38.5){const k0=(from-38)/62,s=performance.now();const back=()=>{const k=Math.max(0,k0*(1-(performance.now()-s)/250));set(k);if(k>0)raf=requestAnimationFrame(back)};raf=requestAnimationFrame(back);toast('조금 더 꾹 눌러 주세요')}};
@@ -2862,10 +2878,25 @@ const ENH={
   const badge=[...page.querySelectorAll('span')].find(s=>/^1 \/ 5/.test(s.textContent.trim()));const rail=badge&&badge.closest('.rail');
   if(!rail||rail._auto||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   rail._auto=setInterval(()=>{if(!rail.isConnected){clearInterval(rail._auto);return}
-   if(top()!==page||busy||performance.now()-(rail._touched??-1e9)<5000)return;
+   if(top()!==page||busy||SH||performance.now()-(rail._touched??-1e9)<5000)return;
    const kids=[...rail.children];const c=rail.scrollLeft+rail.clientWidth/2;
    let i=0;kids.forEach((k,n)=>{if(Math.abs(k.offsetLeft+k.offsetWidth/2-c)<Math.abs(kids[i].offsetLeft+kids[i].offsetWidth/2-c))i=n});
    const nx=kids[(i+1)%kids.length];rail.scrollTo({left:nx.offsetLeft-(rail.clientWidth-nx.offsetWidth)/2,behavior:'smooth'})},3500)},
+ /* 5c: the tick draws itself once */
+ Done(page){if(page._d)return;page._d=1;const svg=page.querySelector('svg');if(!svg||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const mark=[...svg.querySelectorAll('path,polyline')].pop();svg.style.transformOrigin='50% 50%';
+  svg.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:520,delay:120,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'});
+  if(mark&&mark.getTotalLength){const L=mark.getTotalLength();mark.style.strokeDasharray=L;mark.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:360,delay:420,easing:'ease-out',fill:'backwards'})}
+  const rest=[...svg.parentElement.children].filter(x=>x!==svg);rest.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:380+i*70,easing:EASE,fill:'backwards'}))},
+ /* 5b: the held seat really counts down */
+ Pay(page){if(page._t0==null)page._t0=Date.now();clearInterval(page._tm);
+  const tick=()=>{if(!page.isConnected){clearInterval(page._tm);return}let s=420-Math.floor((Date.now()-page._t0)/1000);
+   if(s<=0){page._t0=Date.now();s=420;if(top()===page)toast('자리를 7분 더 잡아뒀어요')}
+   const e=page.querySelector('[data-hold-timer]');if(e)e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  tick();page._tm=setInterval(tick,1000)},
+ /* 6: the time until the venue opens runs */
+ Ticket(page){clearInterval(page._tm);page._tm=setInterval(()=>{if(!page.isConnected){clearInterval(page._tm);return}
+  const e=page.querySelector('[data-until]');if(e&&!ME.revealed[CUR().id])e.textContent=untilText()},1000)},
  /* 8: the picking screen moves on by itself once it reaches 100% */
  'Onb2-8-Loading'(page){if(page._t)return;page._t=1;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=reduce?1200:2700;
@@ -2902,8 +2933,121 @@ const ENH={
   setTimeout(()=>requestAnimationFrame(step),reduce?0:300)}
 };
 
+/* ---------- one catalog of meetups: the card you tap is the meetup you see, book and get a ticket for ---------- */
+const HOST={
+ 모도:{n:'모도 팀',by:'모도 팀이 진행해요',line:'처음 오는 분도 어색하지 않게 챙겨요'},
+ 민지:{n:'민지',img:'img/f7c38dd840c0531c1e2e44f529b2dff8.jpg',line:'러닝 호스트 · 말하면서 뛸 수 있는 속도로 가요'},
+ 수아:{n:'수아',img:'img/83eed7fc3617529a882dad93acd049dd.jpg',line:'책 호스트 · 책 얘기는 절반만 해요'},
+ 다은:{n:'다은',img:'img/bf4cc2a87bbf7a7e77a08978d1c027f4.jpg',line:'맛집 호스트 · 을지로와 종로 단골집을 돌아요'},
+ 혜원:{n:'혜원',img:'img/3e40dd9bf6bff00922c3f9ef91acfdb2.jpg',line:'술 호스트 · 처음 마시는 분께는 골라드려요'}};
+const MIC={
+ people:'M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4 20.5c.8-4 4-6 8-6s7.2 2 8 6',
+ pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7v5',
+ cup:'M6 3.5h12l-1.5 7a4.5 4.5 0 0 1-9 0zM12 15v5.5M8.5 20.5h7',
+ clock:'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 8v4.5l3 2'};
+/* what changes with the kind of meetup: who sits how, what the fee covers, how the evening goes */
+const KIND={
+ night:{h1:['네 명씩 앉아요','한 시간 뒤 테이블을 바꿔서 여러 사람을 만나요','people'],h3:['드링크와 안주 포함','웰컴 드링크, 가벼운 안주, 이름표까지 참가비에 있어요','cup'],incl:'웰컴 드링크와 가벼운 안주 포함',
+  flow:[[0,'이름표 받고 웰컴 드링크'],[30,'네 명씩 첫 테이블'],[90,'테이블 한 번 바꾸기'],[150,'마음 맞는 사람끼리']],open:'오늘 밤은 여기예요',
+  rev:[['서연 · 강남','테이블이 바뀌니까 어색할 틈이 없었어요. 몇 년 만에 새로운 사람을 만났어요.'],['준호 · 성수','혼자 가도 될까 했는데 거의 다 혼자 왔더라고요. 다음 달 것도 바로 신청했어요.']]},
+ winenight:{h1:['네 명씩 앉아요','와인이 바뀔 때 테이블도 한 번 바꿔요','people'],h3:['와인 여섯 종과 안주 포함','여섯 병과 어울리는 안주, 이름표까지 참가비에 있어요','cup'],incl:'와인 여섯 종과 안주 포함',
+  flow:[[0,'이름표 받고 첫 잔'],[30,'네 명씩 첫 테이블'],[90,'테이블 바꾸고 다음 와인'],[150,'마음 맞는 사람끼리']],open:'오늘 밤은 여기예요',
+  rev:[['지원 · 한남','와인을 잘 몰라도 옆자리 분이 설명해 줘서 편했어요. 테이블이 바뀌는 게 좋았어요.'],['민석 · 용산','값은 있지만 와인이 좋았고, 대화가 끊기지 않았어요.']]},
+ food:{h1:['한 테이블에 다 같이','메뉴를 다 시켜서 조금씩 나눠 먹어요','people'],h3:['음식 포함','음식과 기본 안주가 참가비에 있어요. 술은 마신 만큼 나눠요','cup'],incl:'음식 포함 · 술은 마신 만큼',
+  flow:[[0,'가게 앞에서 만나기'],[10,'자리 잡고 첫 주문'],[60,'메뉴 하나씩 더'],[120,'2차는 가고 싶은 사람만']],open:'오늘 저녁은 여기예요',
+  rev:[['현우 · 을지로','혼자서는 못 시키는 메뉴를 다 먹어봤어요. 호스트가 주문을 다 챙겨줘요.'],['소연 · 종로','한 테이블이라 다 같이 얘기할 수 있었어요.']]},
+ bar:{h1:['한 테이블에 다 같이','같은 걸 마시면서 천천히 이야기해요','people'],h3:['첫 잔 포함','뭘 시킬지 모르겠으면 호스트가 골라드려요','cup'],incl:'첫 잔 포함',
+  flow:[[0,'가게 앞에서 만나기'],[15,'첫 잔 고르기'],[60,'두 번째 잔과 이야기'],[120,'더 있고 싶은 사람끼리']],open:'오늘 밤은 여기예요',
+  rev:[['유진 · 성수','뭘 시켜야 할지 몰랐는데 호스트가 취향을 물어보고 골라줬어요.'],['태민 · 한남','조용한 곳이라 이야기하기 좋았어요. 다음 것도 신청했어요.']]},
+ run:{h1:['말하면서 달리는 속도','6분 페이스라 처음 뛰는 분도 따라올 수 있어요','clock'],h3:['물과 짐 보관 포함','물 한 병과 짐 보관이 참가비에 있어요','cup'],incl:'물 한 병과 짐 보관 포함',
+  flow:[[0,'출발 지점에서 만나기'],[10,'같이 몸 풀기'],[20,'달리기'],[70,'편의점에서 물 한 병']],open:'여기서 만나요',
+  rev:[['지훈 · 반포','혼자 뛸 때보다 훨씬 덜 힘들었어요. 속도가 정말 편해요.'],['하은 · 잠원','끝나고 편의점 앞에서 얘기한 시간이 제일 좋았어요.']]},
+ book:{h1:['둘러앉아서 5분씩','각자 읽은 부분을 5분씩 이야기해요','people'],h3:['음료 한 잔 포함','책은 각자 한 권 들고 오세요','cup'],incl:'음료 한 잔 포함',
+  flow:[[0,'자리 잡고 음료 주문'],[15,'각자 5분씩 책 이야기'],[70,'책 덕분에 떠오른 이야기'],[110,'다음 책 추천하기']],open:'여기서 만나요',
+  rev:[['은지 · 서촌','책을 다 못 읽고 갔는데도 괜찮았어요. 얘기가 책 밖으로 자연스럽게 넘어가요.'],['도윤 · 종로','조용히 듣고만 있어도 편한 모임이었어요.']]},
+ view:{h1:['느슨하게 모여요','자리를 옮겨 다니며 이야기해요','people'],h3:['음료 한 잔 포함','해 지는 시간에 맞춰 시작해요','clock'],incl:'음료 한 잔 포함',
+  flow:[[0,'만나서 자리 잡기'],[20,'해 지는 거 보기'],[60,'이야기 나누기'],[120,'저녁은 가고 싶은 사람끼리']],open:'여기서 만나요',
+  rev:[['수빈 · 해방촌','노을 보면서 얘기하니까 처음 본 사이인데도 어색하지 않았어요.'],['재현 · 용산','끝나고 몇 명은 저녁도 같이 먹었어요.']]},
+ movie:{h1:['같이 보고 같이 이야기해요','영화가 끝나면 근처 카페로 옮겨요','people'],h3:['영화 표 포함','음료는 각자 주문해요','cup'],incl:'영화 표 포함',
+  flow:[[0,'영화관 앞에서 만나기'],[15,'영화 보기'],[125,'근처 카페로 이동'],[140,'한 시간 감상 나누기']],open:'오늘 밤은 여기예요',
+  rev:[['예린 · 합정','같은 영화를 보고도 다르게 본 얘기를 듣는 게 재밌었어요.'],['성민 · 망원','혼자 보는 것보다 훨씬 오래 기억에 남아요.']]},
+ skate:{h1:['처음 타는 분이 절반','벽 잡고 한 바퀴부터 같이 돌아요','people'],h3:['입장과 대여 포함','스케이트, 헬멧, 장갑 대여가 참가비에 있어요','cup'],incl:'입장과 스케이트 대여 포함',
+  flow:[[0,'매표소 앞에서 만나기'],[15,'스케이트 신고 연습'],[40,'다 같이 한 바퀴'],[100,'따뜻한 거 한 잔']],open:'오늘 밤은 여기예요',
+  rev:[['채원 · 잠실','넘어져도 다 같이 웃어서 창피하지 않았어요.'],['건우 · 송파','처음 탔는데 끝날 때쯤엔 혼자 돌 수 있었어요.']]}};
+/* id, kind, host, category, title, area, date, time, price, taken, seats, photo, hero line, rating, reviews,
+   place hint, reveal headline (2 lines), venue name, how to get there, other words the cards use for it */
+const MEETUPS=[
+ ['night-gn','night','모도','나이트','모도 나이트 · 강남','강남역 근처','10.31 (토)','19:30',60000,17,24,'img/eb43642f23760cb4cf7638e4249e1db3.jpg','낯선 24명과 보내는 토요일 저녁',4.8,312,'강남역 근처 바',['강남역 근처,','조용한 칵테일 바'],'강남 「오른편」 2층','강남역 11번 출구에서 걸어서 6분 · 칵테일 바',['이번 주 모도 나이트','처음 보는 넷이']],
+ ['wine-hn','winenight','모도','와인','모도 와인 · 한남','한남동','11.6 (금)','19:30',150000,16,24,'img/316f4ed845d546c4a56dc0e47120ef71.jpg','와인 여섯 병을 낯선 24명과 나누는 금요일',4.9,86,'한남동 와인 바',['한남동,','천장 높은 와인 바'],'한남 「세 번째 잔」 1층','한강진역 3번 출구에서 걸어서 8분 · 와인 바',[]],
+ ['night-ej','night','모도','나이트','모도 나이트 · 을지로','을지로 일대','11.7 (토)','19:30',60000,18,24,'img/c2bdfd8c890fb15daeeacd86280c2c6a.jpg','낯선 24명과 보내는 토요일 저녁',4.8,204,'을지로 골목 바',['을지로,','간판 없는 골목 바'],'을지로 「셔터」 3층','을지로3가역 10번 출구에서 걸어서 4분 · 바',[]],
+ ['nopo','food','다은','맛집','을지로 노포에서 고기 한 판','을지로3가','10.29 (목)','19:30',30000,5,8,'img/56cd9476e532be04d7eddcfb0e25015d.jpg','여섯 명이 가야 메뉴를 다 시켜요',4.8,58,'을지로 단골 노포',['을지로3가,','연탄불에 굽는 노포'],'을지로 「골목 고깃집」','을지로3가역 5번 출구에서 걸어서 3분 · 고깃집',['노포는 여섯 명이']],
+ ['bar3','bar','혜원','바 투어','바 세 곳, 한 잔씩만','성수동','10.30 (금)','20:00',45000,7,10,'img/2e627a5d8a488338f107bd7509641ae3.jpg','한 곳에 오래 앉지 않고 세 곳을 걸어요',4.7,41,'성수동 첫 번째 바',['성수동,','첫 잔은 조용한 바에서'],'성수 「오른편」 2층','성수역 3번 출구에서 걸어서 6분 · 칵테일 바',[]],
+ ['run-cg','run','민지','러닝','청계천 나이트 런 7km','청계천','11.3 (화)','20:00',10000,11,15,'img/dc4cb16ec9109816293202db3034651b.jpg','불 켜진 청계천을 따라 7km',4.9,73,'청계천 출발 지점',['청계천,','물소리 들리는 출발선'],'청계광장 소라탑 앞','광화문역 5번 출구에서 걸어서 2분 · 짐 보관 가능',[]],
+ ['book','book','수아','책','한 권 읽고 오는 저녁','서촌','11.4 (수)','19:30',20000,4,8,'img/4672484eb13ceffd34ee9dbc775bb739.jpg','책 얘기는 절반만 해요',4.8,37,'서촌 북카페',['서촌,','한옥을 고친 북카페'],'서촌 「느린 페이지」','경복궁역 2번 출구에서 걸어서 7분 · 북카페',['한 권씩 들고 오세요','책 모임인데']],
+ ['pocha2','food','다은','포차','종로 포차 두 곳','종로3가','11.5 (목)','19:00',35000,6,8,'img/340a9b5c519bb37d9ea05dab899e4bfc.jpg','한 곳에서 한 시간씩, 두 곳을 가요',4.7,29,'종로3가 포차 거리',['종로3가,','천막 포차 첫 집'],'종로3가역 6번 출구 앞','출구에서 나오면 바로 · 호스트가 먼저 와 있어요',[]],
+ ['run-hg','run','민지','러닝','퇴근하고 한강 5km, 6분 페이스','반포','10.30 (금)','19:30',10000,14,20,'img/935fe3280447c8f30d6100fab5f3ce39.jpg','말하면서 달릴 수 있는 속도로',4.9,128,'반포 한강공원 출발 지점',['반포 한강공원,','강이 보이는 출발선'],'반포한강공원 달빛광장','고속터미널역 8-1번 출구에서 걸어서 12분 · 짐 보관 가능',['퇴근하고 한강 5km','6분 페이스가']],
+ ['wine3','bar','혜원','와인','와인 세 병 나눠 마시는 금요일','한남','10.30 (금)','20:00',55000,6,8,'img/b378ed1e2c89b806a7d6bb9175f94f07.jpg','여덟 명이 세 병을 천천히',4.8,44,'한남동 와인 바',['한남동,','작은 와인 바 안쪽 방'],'한남 「코르크」 지하 1층','한강진역 1번 출구에서 걸어서 5분 · 와인 바',[]],
+ ['rooftop','view','혜원','루프탑','루프탑에서 노을 보고 저녁까지','해방촌','10.31 (토)','17:00',25000,9,12,'img/88c71996037535f22d4c46561daa75b7.jpg','해 지는 시간에 맞춰 올라가요',4.9,52,'해방촌 루프탑',['해방촌,','남산이 보이는 옥상'],'해방촌 「오층」 루프탑','녹사평역 2번 출구에서 걸어서 10분 · 루프탑 카페',[]],
+ ['ikseon','food','다은','포차','익선동 포차, 여섯 명만','종로','10.31 (토)','20:00',30000,4,6,'img/e8c3cf27f7f6aa9ffc32df81e9aa5d24.jpg','좁은 골목 포차에 여섯 명만',4.8,33,'익선동 골목 포차',['익선동,','한옥 골목 끝 포차'],'익선동 「골목 끝」','종로3가역 4번 출구에서 걸어서 3분 · 포차',[]],
+ ['whisky','bar','혜원','위스키','위스키 처음 마셔보는 밤','신사','11.1 (일)','19:00',48000,5,8,'img/1f08a68f750dd35b799dc233ae27f4ad.jpg','네 잔을 조금씩, 설명 들으면서',4.8,39,'신사동 위스키 바',['신사동,','조용한 위스키 바'],'신사 「반 잔」 2층','신사역 8번 출구에서 걸어서 5분 · 위스키 바',[]],
+ ['sunset','view','민지','한강','한강에서 해 지는 거 보기','여의도','11.1 (일)','17:30',5000,12,16,'img/416835c9361b21b9156e4ff24091553d.jpg','돗자리 펴고 해 질 때까지',4.9,91,'여의도 한강공원',['여의도 한강공원,','해가 정면으로 지는 자리'],'여의도한강공원 물빛광장','여의나루역 2번 출구에서 걸어서 5분 · 돗자리는 호스트가 챙겨요',[]],
+ ['jazz','bar','혜원','칵테일','칵테일 두 잔과 재즈','이태원','10.31 (토)','21:00',40000,3,8,'img/4bf6e02da9430009c8734995f792e1f0.jpg','라이브 한 세트 듣고 이야기해요',4.7,26,'이태원 재즈 바',['이태원,','라이브 하는 재즈 바'],'이태원 「늦은 밤」 지하','이태원역 1번 출구에서 걸어서 6분 · 재즈 바',[]],
+ ['movie','movie','수아','영화','같은 영화, 다른 감상','합정','10.30 (금)','20:00',18000,7,12,'img/835ecd3cebadec995b3823a612a013cf.jpg','같이 보고, 근처에서 한 시간 이야기해요',4.8,22,'합정 작은 영화관',['합정,','좌석 마흔 개짜리 영화관'],'합정 「필름 한 통」','합정역 7번 출구에서 걸어서 5분 · 작은 영화관',[]],
+ ['yearend','night','모도','송년','모도 송년의 밤 · 성수','성수동','12.20 (토)','19:00',70000,31,40,'img/9dbad1347b80ebc2953e9e6d49872935.jpg','올해 마지막 모임, 낯선 40명과',4.9,148,'성수동 대관 공간',['성수동,','통째로 빌린 2층'],'성수 「모퉁이」 2층 전체','성수역 4번 출구에서 걸어서 7분 · 대관 공간',['올해 마지막 모임']],
+ ['skate','skate','민지','스케이트','처음 타도 괜찮아요','잠실','10.31 (토)','20:00',22000,9,14,'img/cfac7fa770f4ccbf969b2c5151135499.jpg','벽 잡고 한 바퀴부터 같이 돌아요',4.8,31,'잠실 아이스링크',['잠실,','밤에 여는 아이스링크'],'잠실 아이스링크 매표소 앞','잠실역 3번 출구에서 걸어서 7분 · 대여료 포함',[]]
+].map(r=>({id:r[0],kind:r[1],host:r[2],cat:r[3],title:r[4],area:r[5],d:r[6],t:r[7],price:r[8],a:r[9],b:r[10],img:r[11],sub:r[12],rate:r[13],nrev:r[14],hint:r[15],rv:r[16],venue:r[17],way:r[18],alias:r[19]}));
+/* sharper photos for the big hero where the list photo is a small thumbnail */
+const HERO={'run-hg':'img/01c97b8a6d5e64c40837eca78dde1e46.jpg','night-gn':'img/7554c5bc2906f918845ef0e9d68af149.jpg','book':'img/a1f3483e941a408263c6fbb6c529b6b1.jpg'};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const addMin=(t,m)=>{const [h,mm]=t.split(':').map(Number);const x=h*60+mm+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const meetById=id=>MEETUPS.find(m=>m.id===id)||MEETUPS[0];
+/* which meetup a card is about: its title, or one of the other lines cards use for it */
+function meetFromText(txt){const sq=s=>s.replace(/\s+/g,''),t=sq(txt);let best=null,len=0;
+ for(const m of MEETUPS)for(const k of [m.title,...m.alias]){const q=sq(k);if(q.length>len&&t.includes(q)){best=m;len=q.length}}return best}
+/* everything the screens show about one meetup */
+function meetView(m,seat){const K=KIND[m.kind],H=HOST[m.host],orig=m.host==='모도';
+ const [mo,da]=m.d.split(' ')[0].split('.').map(Number),dow=m.d.split(' ')[1]||'';
+ const [hh,mi]=m.t.split(':').map(Number);
+ const tl=(hh<12?'오전 '+hh:hh<18?'오후 '+(hh===12?12:hh-12):'저녁 '+(hh-12))+'시'+(mi?' '+mi+'분':'');
+ const rem=m.b-m.a,rw=Math.floor(rem/2),rm=rem-rw,half=m.b/2;
+ const lines=m.title.includes(' · ')?m.title.split(' · '):m.title.includes(', ')?[m.title.split(', ')[0]+',',m.title.split(', ').slice(1).join(', ')]:[m.title];
+ const g=seat===1?'남성':'여성';
+ return {id:m.id,title:m.title,k:orig?'모도 오리지널':m.cat+' · '+m.host,chip:orig?'모도 오리지널 · '+m.cat:m.cat+' · '+m.host,badge:orig?'모도 오리지널':m.cat,
+  h1a:lines[0],h1b:lines[1]||'',hasB:!!lines[1],h1size:(m.title.length>12?36:46)+'px',sub:m.sub,
+  img:m.img,hero:HERO[m.id]||m.img,area:m.area,d:m.d,t:m.t,when:m.d+' '+m.t,meta:m.area+' · '+m.d+' '+m.t,whenArea:m.d+' '+m.t+' · '+m.area,
+  long:mo+'월 '+da+'일 '+dow+' · '+tl,price:won(m.price),half:won(m.price/2),rate:m.rate.toFixed(1),nrev:m.nrev,
+  orig,hostName:H.n,hostBy:orig?H.by:H.n+'님이 진행해요',hostLine:H.line,hostImg:H.img||'',hasHostImg:!!H.img,
+  rw:rw+'자리 남음',rm:rm+'자리 남음',g,seat1:g+' 1',seat1j:g+' 1자리',
+  highs:[{t:K.h1[0],d:K.h1[1],icon:MIC[K.h1[2]]},{t:'장소는 하루 전에 열려요',d:m.hint+', 전날 오후 6시에 알려드려요',icon:MIC.pin},{t:K.h3[0],d:K.h3[1],icon:MIC[K.h3[2]]}],
+  flow:K.flow.map(f=>({t:addMin(m.t,f[0]),d:f[1]})),
+  seats:[{l:'여성',w:Math.round((half-rw)/half*100)+'%',r:rw+'자리'},{l:'남성',w:Math.round((half-rm)/half*100)+'%',r:rm+'자리'}],
+  reviews:K.rev.map(r=>({who:r[0],t:r[1]})),incl:K.incl,cta:won(m.price)+' 결제하기',
+  rv1:m.rv[0],rv2:m.rv[1],open:K.open,venue:m.venue,way:m.way,blurPlace:m.venue,
+  code:'MD-'+String(mo).padStart(2,'0')+String(da).padStart(2,'0')+'-7724',left:rem+'자리 남음'}}
+
+/* ---------- what this person has done: the meetup on screen, bookings, opened venues ---------- */
+Object.assign(ME,{meet:null,booked:[],revealed:{},checked:{},sample:false,onboarded:false,likes:new Set(),reviewed:false,set:null});
+const CUR=()=>ME.meet||MEETUPS[0];
+const booking=id=>ME.booked.find(b=>b.id===id);
+/* the venue opens the evening before; the demo keeps one fixed gap so the clock visibly runs */
+const OPENS_AT=Date.now()+(22*3600+14*60+5)*1000;
+const untilText=()=>{const s=Math.max(0,Math.round((OPENS_AT-Date.now())/1000));const p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)};
+function MV(){const m=CUR(),b=booking(m.id),v=meetView(m,b?b.seat:ME.gender),open=!!ME.revealed[m.id];
+ return Object.assign(v,{booked:!!b,opened:open,pf:open?'none':'blur(5px)',po:open?1:.6,place:open?m.venue:m.area+' ○○○ 2층',rvLabel:open?'장소가 열렸어요':'장소 공개까지',rvTime:open?'다시 보기':untilText()})}
+function MEV(){const name=ME.name||'지인';return {name,initial:name.slice(0,1),type:TYPE().type,perk:ME.sample?'쿠폰 1장 · 1,200P':'쿠폰 1장 · 200P'}}
+function MYMEET(){const booked=ME.booked.map(b=>{const m=meetById(b.id),v=meetView(m,b.seat);v.placeLine=ME.revealed[m.id]?m.venue:m.area+' · 하루 전 공개';return v});
+ return {booked,sample:ME.sample,none:!booked.length&&!ME.sample}}
+/* "이미 계정이 있어요": a sample account that already has a booking and a past meetup */
+function useSample(){Object.assign(ME,{sample:true,onboarded:true});if(!booking('night-gn'))ME.booked.push({id:'night-gn',seat:0});
+ if(!ME.likes.size)ME.likes.add('와인 세 병 나눠 마시는 금요일');save()}
+function resetMe(){Object.assign(ME,{name:'',goals:[],size:null,tastes:[],q:null,gender:null,rules:false,meet:null,booked:[],revealed:{},checked:{},sample:false,onboarded:false,reviewed:false,set:null});ME.likes=new Set();save()}
+/* a reload keeps the demo where it was (this tab only) */
+const SKEY='modo-demo-1';
+function save(){try{sessionStorage.setItem(SKEY,JSON.stringify(Object.assign({},ME,{meet:ME.meet&&ME.meet.id,likes:[...(ME.likes||[])]})))}catch(e){}}
+function load(){try{const s=JSON.parse(sessionStorage.getItem(SKEY)||'null');if(!s)return false;
+ Object.assign(ME,s,{meet:s.meet?meetById(s.meet):null,likes:new Set(s.likes||[])});return true}catch(e){return false}}
+
 /* ---------- everything on the screens does something ---------- */
-ME.likes=ME.likes||new Set(['와인 세 병 나눠 마시는 금요일']);ME.reviewed=ME.reviewed||false;
 const SITE=location.href.split('#')[0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 {const st=document.createElement('style');st.textContent=`
@@ -2958,7 +3102,7 @@ function sheet(title,html,mount){closeSheet(true);
  el.addEventListener('touchstart',e=>{if(bd.scrollTop>0&&bd.contains(e.target))return;y0=e.touches[0].clientY;dy=0;el.style.transition='none'},{passive:true});
  el.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);el.style.transform=`translateY(${dy}px)`},{passive:true});
  el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.style.transition='';if(dy>90)closeSheet();else el.style.transform=''});
- requestAnimationFrame(()=>{bg.classList.add('on');el.classList.add('on')});buzz(5);
+ requestAnimationFrame(()=>{bg.classList.add('on');el.classList.add('on')});buzz(5);track();
  mount&&mount(el.querySelector('.sh-bd'),el);return el}
 function closeSheet(now){if(!SH)return;const {bg,el}=SH;SH=null;
  if(now){bg.remove();el.remove();return}
@@ -2971,8 +3115,10 @@ function segment(btns,onPick){if(btns.length<2)return;
  const sig=b=>b.getAttribute('style')||'';const counts={};btns.forEach(b=>counts[sig(b)]=(counts[sig(b)]||0)+1);
  let on=btns.findIndex(b=>counts[sig(b)]===1);if(on<0)on=0;
  const offStyle=sig(btns[(on+1)%btns.length]),onStyle=sig(btns[on]);
+ btns._paint=i=>btns.forEach((x,j)=>{x.setAttribute('style',j===i?onStyle:offStyle);x.setAttribute('aria-pressed',j===i)});
  btns.forEach((b,i)=>{b.dataset.seg=1;b.setAttribute('aria-pressed',i===on);
-  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();btns.forEach((x,j)=>{x.setAttribute('style',j===i?onStyle:offStyle);x.setAttribute('aria-pressed',j===i)});buzz(4);onPick&&onPick(i,b)})})}
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();btns._paint(i);b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});buzz(4);onPick&&onPick(i,b)})})}
+const segPaint=(btns,i)=>btns._paint&&btns._paint(i);
 
 /* share: real share sheet on phones, otherwise copy the link */
 async function share(title){const url=SITE;
@@ -2982,22 +3128,20 @@ async function share(title){const url=SITE;
 const heartSVG=on=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="${on?'#E0442E':'none'}" stroke="${on?'#E0442E':'currentColor'}" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>`;
 function likeToggle(title,el){const on=!ME.likes.has(title);on?ME.likes.add(title):ME.likes.delete(title);
  if(el){el.innerHTML=heartSVG(on);el.classList.remove('heart-pop');void el.offsetWidth;el.classList.add('heart-pop')}
- buzz(on?[6,30,6]:5);toast(on?'찜했어요. 마이 > 찜한 모임에서 볼 수 있어요':'찜을 풀었어요')}
+ buzz(on?[6,30,6]:5);save();toast(on?'찜했어요. 마이 > 찜한 모임에서 볼 수 있어요':'찜을 풀었어요')}
 
 /* the meetups the app knows about (from the explore list) */
-const MEETS=[['모도 나이트 · 강남','모도 오리지널','강남역 근처 · 10.31 (토) 19:30','60,000원'],['모도 와인 · 한남','모도 오리지널','한남동 · 11.6 (금) 19:30','150,000원'],['모도 나이트 · 을지로','모도 오리지널','을지로 일대 · 11.7 (토) 19:30','60,000원'],['을지로 노포에서 고기 한 판','맛집 · 다은','을지로3가 · 10.29 (목) 19:30','30,000원'],['바 세 곳, 한 잔씩만','바 투어 · 혜원','성수동 · 10.30 (금) 20:00','45,000원'],['청계천 나이트 런 7km','러닝 · 민지','청계천 · 11.3 (화) 20:00','10,000원'],['한 권 읽고 오는 저녁','책 · 수아','서촌 · 11.4 (수) 19:30','20,000원'],['종로 포차 두 곳','포차 · 다은','종로3가 · 11.5 (목) 19:00','35,000원'],['퇴근하고 한강 5km, 6분 페이스','러닝 · 민지','반포 · 10.30 (금) 19:30','10,000원'],['와인 세 병 나눠 마시는 금요일','와인 · 혜원','한남 · 10.30 (금) 20:00','55,000원'],['루프탑에서 노을 보고 저녁까지','루프탑 · 혜원','해방촌 · 10.31 (토) 17:00','25,000원'],['익선동 포차, 여섯 명만','포차 · 다은','종로 · 10.31 (토) 20:00','30,000원'],['위스키 처음 마셔보는 밤','위스키 · 혜원','신사 · 11.1 (일) 19:00','48,000원'],['한강에서 해 지는 거 보기','한강 · 민지','여의도 · 11.1 (일) 17:30','5,000원'],['칵테일 두 잔과 재즈','칵테일 · 혜원','이태원 · 10.31 (토) 21:00','40,000원']];
-const meetRow=m=>`<a class="sh-row" href="Detail.dc.html" data-go="Detail"><span class="sh-ic">🍷</span><span style="flex:1"><span style="font-size:12px;color:#8B95A1;font-weight:600">${esc(m[1])}</span><span style="display:block;font-weight:600;margin-top:1px">${esc(m[0])}</span><span class="sub">${esc(m[2])} · ${esc(m[3])}</span></span></a>`;
-const ICON={러닝:'🏃',맛집:'🍖',포차:'🍢',책:'📖',와인:'🍷',루프탑:'🌇',한강:'🌊',위스키:'🥃',칵테일:'🍸','바 투어':'🍸','모도 오리지널':'🥂'};
-const icFor=k=>{for(const w in ICON)if(k.includes(w))return ICON[w];return '✨'};
-const meetRow2=m=>meetRow(m).replace('🍷',icFor(m[1]));
+const MEETS=MEETUPS.map(m=>[m.title,m.host==='모도'?'모도 오리지널':m.cat+' · '+m.host,m.area+' · '+m.d+' '+m.t,won(m.price),m.id,m.img]);
+const meetRow2=(m,to)=>`<a class="sh-row" href="${to||'Detail'}.dc.html" data-go="${to||'Detail'}" data-m="${m[4]}"><img class="sh-ic" src="${m[5]}" alt="" style="object-fit:cover;width:48px;height:48px"><span style="flex:1;min-width:0"><span style="font-size:12px;color:#8B95A1;font-weight:600">${esc(m[1])}</span><span style="display:block;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m[0])}</span><span class="sub">${esc(m[2])} · ${esc(m[3])}</span></span></a>`;
+const meetOf=id=>MEETS.find(m=>m[4]===id);
 screens.addEventListener('click',()=>{},true);
-phone.addEventListener('click',e=>{const a=e.target.closest('.sh a[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go)});
+phone.addEventListener('click',e=>{const a=e.target.closest('.sh a[data-go]');if(!a)return;e.preventDefault();if(a.dataset.m)ME.meet=meetById(a.dataset.m);go(a.dataset.go)});
 
 /* search: type and the list narrows */
 function openSearch(q0){sheet('검색',`<input class="sh-in" id="sq" placeholder="모임, 동네, 호스트 검색" autocomplete="off" value="${esc(q0||'')}"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px">${['송년','러닝','와인','을지로','혼자'].map(t=>`<button class="sq-t" style="height:32px;padding:0 12px;border-radius:16px;background:#F2F4F6;font-size:13px;font-weight:600;color:#4E5968">${t}</button>`).join('')}</div><div id="sr"></div>`,bd=>{
   const inp=bd.querySelector('#sq'),out=bd.querySelector('#sr');
-  const run=()=>{const q=inp.value.trim();const hit=MEETS.filter(m=>!q||(m.join(' ')).includes(q)||(q==='혼자'&&m[1].includes('모도'))||(q==='송년'&&/10\.31|11\./.test(m[2])));
-   out.innerHTML=(q?`<div style="font-size:13px;color:#6B7684;margin:10px 0 2px">'${esc(q)}' 모임 ${hit.length}개</div>`:`<div style="font-size:13px;color:#6B7684;margin:10px 0 2px">이번 주 모임</div>`)+(hit.length?hit.map(meetRow2).join(''):'<div class="empty-x">찾는 모임이 아직 없어요.<br>다른 말로 찾아보세요.</div>')};
+  const run=()=>{const q=inp.value.trim();const hit=MEETS.filter(m=>!q||(m.join(' ')).includes(q)||(q==='혼자'&&m[1].includes('모도'))||(q==='클래스'&&/스케이트|위스키|책/.test(m[1]))||(q==='송년'&&/송년|12\./.test(m[0]+m[2])));
+   out.innerHTML=(q?`<div style="font-size:13px;color:#6B7684;margin:10px 0 2px">'${esc(q)}' 모임 ${hit.length}개</div>`:`<div style="font-size:13px;color:#6B7684;margin:10px 0 2px">이번 주 모임</div>`)+(hit.length?hit.map(m=>meetRow2(m)).join(''):'<div class="empty-x">찾는 모임이 아직 없어요.<br>다른 말로 찾아보세요.</div>')};
   inp.addEventListener('input',run);bd.querySelectorAll('.sq-t').forEach(b=>b.addEventListener('click',()=>{inp.value=b.textContent;run()}));
   run();setTimeout(()=>inp.focus(),350)})}
 
@@ -3006,9 +3150,11 @@ const WIRE={
  Main(page){
   const sb=[...page.querySelectorAll('span')].find(s=>(s.getAttribute('style')||'').includes('border: 2px solid #E0442E'));
   if(sb){sb.setAttribute('role','button');sb.style.cursor='pointer';sb.addEventListener('click',()=>openSearch())}
-  const tabs=page.querySelector('header .rail');if(tabs)segment([...tabs.children],i=>{const q=['','','클래스','혼자','송년'][i];if(i===1){go('Explore');return}if(q)openSearch(q)});
+  const tabs=page.querySelector('header .rail');if(tabs)[...tabs.children].forEach((b,i)=>b.addEventListener('click',e=>{e.preventDefault();buzz(4);const q=['','','클래스','혼자','송년'][i];if(i===1)go('Explore');else if(q)openSearch(q);else top().querySelector('.scroll').scrollTo({top:0,behavior:'smooth'})}));
+  const CAT={'모도 나이트':'모도 나이트','스케이트':'스케이트','러닝':'러닝','베이킹':'베이킹','영화':'영화','북카페':'책'};
+  page.querySelectorAll('a[href="Explore.dc.html"]').forEach(a=>{if(a.closest('nav'))return;const q=CAT[a.textContent.trim()];if(q)a.dataset.q=q});
   /* host notes open the note */
-  page.querySelectorAll('a[href="Detail.dc.html"]').forEach(a=>{if(/6분 페이스가|책 얘기는 절반|노포는 여섯 명이/.test(a.textContent))a.setAttribute('href','HostNote-A-Magazine.dc.html')});
+  page.querySelectorAll('a[href="Detail.dc.html"]').forEach(a=>{if(/6분 페이스가/.test(a.textContent))a.setAttribute('href','HostNote-A-Magazine.dc.html')});
   /* 처음이라면: open and close the answers */
   const A={'장소는 언제 알려주나요?':'모임 전날 오후 6시에 정확한 장소가 앱에서 열려요. 그 전에는 동네와 분위기만 알려드려요.','못 가게 되면 어떻게 하나요?':'모임 3일 전까지는 전액, 2일 전까지는 50% 환불돼요. 당일에는 환불이 안 돼요.'};
   page.querySelectorAll('button').forEach(b=>{const q=b.querySelector('span');if(!q||!/\?$/.test(q.textContent.trim()))return;
@@ -3021,34 +3167,54 @@ const WIRE={
  Explore(page){
   const inp=page.querySelector('input[aria-label="검색"]');const head=page.querySelector('header');
   const rows=[...head.querySelectorAll(':scope > div')];const chips=[...rows[0].querySelectorAll('button')],days=[...rows[1].querySelectorAll('button')];
-  rows.forEach(r=>{r.style.overflowX='auto';r.style.scrollbarWidth='none'});
+  rows.forEach(r=>{r.style.overflowX='auto';r.style.scrollbarWidth='none';r.classList.add('rail')});
   const items=[...page.querySelectorAll('a[href="Detail.dc.html"]')];
   const count=[...page.querySelectorAll('div')].find(d=>/^모임 \d+개$/.test(d.textContent.trim()));
+  /* the list is as long as what it shows, so a short result does not scroll into white */
+  const root=page.querySelector('.host').firstElementChild;root.style.height='auto';root.style.minHeight=(mobile()?innerHeight/Math.min(innerWidth/390,1.15):844)+'px';root.style.paddingBottom='104px';
   let chip=0,day=-1;
+  /* a clear button inside the search field */
+  const lab=inp.closest('label');const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','검색어 지우기');x.setAttribute('style','flex:none;width:28px;height:28px;margin-right:-6px;border-radius:50%;display:none;place-items:center;color:#8B95A1');
+  x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#D1D6DB"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';lab.appendChild(x);
   const date=i=>i<3?'10.'+(29+i):'11.'+(i-2);
   const match=(a)=>{const t=a.textContent;const q=inp.value.trim();
    if(q&&!t.includes(q))return false;
    if(day>=0&&!t.includes(date(day)+' '))return false;
    const c=chips[chip].textContent.trim();
-   if(c==='오늘')return t.includes('10.29 ');if(c==='이번 주말')return /\((토|일)\)/.test(t);
+   if(c==='오늘')return t.includes('10.29 ');if(c==='이번 주말')return /10\.31 |11\.1 /.test(t);
    if(c==='퇴근 후')return /\((월|화|수|목|금)\) (19|20|21)/.test(t);if(c==='야외')return /러닝|한강|루프탑/.test(t);
+   if(c==='맛집')return /맛집|포차/.test(t);
    if(c!=='전체')return t.includes(c);return true};
-  let empty=document.createElement('div');empty.className='empty-x';empty.textContent='조건에 맞는 모임이 없어요. 다른 날짜나 필터를 골라 보세요.';
-  const apply=()=>{let n=0;items.forEach(a=>{const ok=match(a);ok?a.removeAttribute('data-hid'):a.setAttribute('data-hid','');if(ok)n++});if(count)count.innerHTML=`모임 <b style="color: #191F28">${n}</b>개`;
-   if(!n){items[0]&&items[0].parentElement.insertBefore(empty,items[0])}else empty.remove()};
+  const empty=document.createElement('div');empty.className='empty-x';
+  const paintChips=()=>segPaint(chips,chip);
+  const paintDays=()=>days.forEach((b,j)=>{b.setAttribute('style',b.dataset.base+(j===day?';background: #191F28; color: #fff':''));b.setAttribute('aria-pressed',j===day);b.querySelectorAll('small').forEach(s=>s.style.color=j===day?'#fff':'')});
+  const apply=()=>{let n=0;const q=inp.value.trim();x.style.display=q?'grid':'none';
+   items.forEach(a=>{const ok=match(a);ok?a.removeAttribute('data-hid'):a.setAttribute('data-hid','');if(ok)n++});if(count)count.innerHTML=`모임 <b style="color: #191F28">${n}</b>개`;
+   if(!n){empty.innerHTML=`<b style="display:block;font-size:16px;color:#191F28;font-weight:700">${q?`'${esc(q)}' 모임은 아직 없어요`:'조건에 맞는 모임이 없어요'}</b><span style="display:block;margin-top:6px">${q?'열리면 알려드릴게요.':'다른 날짜나 필터를 골라 보세요.'}</span><span style="display:flex;gap:8px;justify-content:center;margin-top:18px">${q?'<button data-nt="1" style="height:44px;padding:0 18px;border-radius:12px;background:#191F28;color:#fff;font-size:14px;font-weight:700">열리면 알림 받기</button>':''}<button data-all="1" style="height:44px;padding:0 18px;border-radius:12px;background:#F2F4F6;color:#191F28;font-size:14px;font-weight:700">전체 모임 보기</button></span>`;
+    items[0]&&items[0].parentElement.insertBefore(empty,items[0]);
+    const nb=empty.querySelector('[data-nt]');if(nb)nb.onclick=()=>{nb.textContent='알림 신청 완료';nb.style.background='#F2F4F6';nb.style.color='#8B95A1';nb.disabled=true;buzz([6,30,6]);toast(`'${q}' 모임이 열리면 알려드릴게요`)};
+    empty.querySelector('[data-all]').onclick=()=>{inp.value='';chip=0;day=-1;paintChips();paintDays();apply();buzz(4)}}
+   else empty.remove()};
   segment(chips,i=>{chip=i;apply()});
   /* dates: tap to pick, tap again to clear */
-  const dOn='background: #191F28; color: #fff;';days.forEach((b,i)=>{b.dataset.base=b.getAttribute('style');b.addEventListener('click',()=>{day=day===i?-1:i;
-   days.forEach((x,j)=>{x.setAttribute('style',x.dataset.base+(j===day?';background: #191F28; color: #fff':''));x.querySelectorAll('small').forEach(s=>s.style.color=j===day?'#fff':'')});buzz(4);apply()})});
+  days.forEach((b,i)=>{b.dataset.base=b.getAttribute('style');b.addEventListener('click',()=>{day=day===i?-1:i;paintDays();buzz(4);apply()})});
   inp.addEventListener('input',apply);inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur()});
+  x.addEventListener('click',e=>{e.preventDefault();inp.value='';apply();inp.focus()});
+  /* arriving from a category on the home screen */
+  if(ME.exq){inp.value=ME.exq;ME.exq=''}
+  apply();
   /* hearts */
   items.forEach(a=>{const h=a.querySelector('span[style*="right: 2px"]');if(!h)return;const title=a.querySelector('h4').textContent.trim();
    h.innerHTML=heartSVG(ME.likes.has(title));h.setAttribute('role','button');h.setAttribute('aria-label','찜');
    h.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();likeToggle(title,h)})})},
  Detail(page){
-  const sh=page.querySelector('button[aria-label="공유"]');sh&&sh.addEventListener('click',()=>share('모도 나이트 · 강남'));
+  const sh=page.querySelector('button[aria-label="공유"]');if(sh){sh.dataset.w=1;sh.addEventListener('click',()=>share(CUR().title))}
+  /* already booked: the button leads to the ticket */
+  if(booking(CUR().id)){const a=page.querySelector('a[href="Apply.dc.html"]');if(a){a.setAttribute('href','Ticket.dc.html');a.textContent='입장권 보기';a.style.background='#191F28'}}
   page.querySelectorAll('a[href="#"]').forEach(a=>{if(a.textContent.includes('후기'))a.dataset.act='reviews'})},
- 'HostNote-A-Magazine'(page){const sh=page.querySelector('button[aria-label="공유"]');sh&&sh.addEventListener('click',()=>share('호스트 노트'))},
+ 'HostNote-A-Magazine'(page){const sh=page.querySelector('button[aria-label="공유"]');if(sh){sh.dataset.w=1;sh.addEventListener('click',()=>share('호스트 노트'))}
+  /* the other hosts' cards open their meetups */
+  page.querySelectorAll('a[href="HostNote-A-Magazine.dc.html"]').forEach(a=>a.setAttribute('href','Detail.dc.html'))},
  Pay(page){
   page.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('같이 갈 친구'))b.addEventListener('click',friendSheet)});
   page.querySelectorAll('a[href="#"]').forEach(a=>{if(a.textContent.trim()==='보기')a.dataset.act='terms'})},
@@ -3078,25 +3244,27 @@ const WIRE={
 
 /* data-act: tapped bits that open a sheet instead of following a link */
 const ACT={
- reviews(){sheet('후기 312개',`<div style="display:flex;align-items:center;gap:14px;padding:6px 0 16px;border-bottom:1px solid #F2F4F6"><b style="font-size:40px;font-weight:800;letter-spacing:-.04em">4.8</b><span><span style="color:#FFB800;font-size:18px;letter-spacing:2px">★★★★★</span><span class="sub" style="display:block;font-size:13px;color:#8B95A1">모도 나이트 참가자 312명</span></span></div>`+
-  [['서연 · 강남','테이블이 바뀌니까 어색할 틈이 없었어요. 몇 년 만에 새로운 사람을 만났어요.'],['준호 · 성수','혼자 가도 될까 했는데 거의 다 혼자 왔더라고요. 다음 달 것도 바로 신청했어요.']].map(r=>`<div style="padding:16px 0;border-bottom:1px solid #F2F4F6"><div style="font-size:13px;font-weight:700">${r[0]} <span style="color:#FFB800">★★★★★</span></div><p class="sh-p" style="margin:6px 0 0;color:#333D4B">${r[1]}</p></div>`).join('')+
+ reviews(){const v=MV();sheet(`후기 ${v.nrev}개`,`<div style="display:flex;align-items:center;gap:14px;padding:6px 0 16px;border-bottom:1px solid #F2F4F6"><b style="font-size:40px;font-weight:800;letter-spacing:-.04em">${v.rate}</b><span><span style="color:#FFB800;font-size:18px;letter-spacing:2px">★★★★★</span><span class="sub" style="display:block;font-size:13px;color:#8B95A1">${esc(v.title)} 참가자 ${v.nrev}명</span></span></div>`+
+  v.reviews.map(r=>`<div style="padding:16px 0;border-bottom:1px solid #F2F4F6"><div style="font-size:13px;font-weight:700">${esc(r.who)} <span style="color:#FFB800">★★★★★</span></div><p class="sh-p" style="margin:6px 0 0;color:#333D4B">${esc(r.t)}</p></div>`).join('')+
   `<p class="sh-p" style="margin-top:14px;font-size:12px;color:#B0B8C1">데모라서 후기는 두 개만 보여요.</p>`)},
  terms(){sheet('개인정보 제3자 제공 동의',`<p class="sh-p">모임을 진행하려고 아래 정보를 호스트와 나눠요. 동의하지 않으면 신청할 수 없어요.</p>`+
   [['받는 곳','모임 호스트'],['쓰는 곳','자리 배치, 참석 확인'],['나누는 정보','이름, 성별, 이름표 내용'],['보관 기간','모임 끝나고 30일']].map(r=>`<div class="sh-row"><span style="color:#6B7684;width:96px;flex:none">${r[0]}</span><b style="font-weight:600">${r[1]}</b></div>`).join('')+
   `<p class="sh-p" style="margin-top:12px;font-size:12px;color:#B0B8C1">데모용 예시 문구예요.</p><button class="sh-cta" onclick="this.closest('.sh').querySelector('.sh-x').click()">확인했어요</button>`)},
- upcoming(){sheet('다가오는 모임 2개',meetRow2(MEETS[0]).replace('href="Detail.dc.html" data-go="Detail"','href="Ticket.dc.html" data-go="Ticket"')+`<a class="sh-row" href="Ticket.dc.html" data-go="Ticket"><span class="sh-ic">🏃</span><span style="flex:1"><span style="font-size:12px;color:#E0442E;font-weight:700">대기 1번</span><span style="display:block;font-weight:600;margin-top:1px">한강 러닝 · 6분 페이스</span><span class="sub">여의나루역 2번 출구 · 11.8 (일) 08:00</span></span></a>`)},
+ upcoming(){const n=ME.booked.length+(ME.sample?1:0);if(!n){go('Explore');return}
+  sheet(`다가오는 모임 ${n}개`,ME.booked.map(b=>meetRow2(meetOf(b.id),'Ticket')).join('')+(ME.sample?`<a class="sh-row" href="#" data-wait="1"><img class="sh-ic" src="img/22719f724d084ba15f593701f232ab35.jpg" alt="" style="object-fit:cover;width:48px;height:48px"><span style="flex:1"><span style="font-size:12px;color:#E0442E;font-weight:700">대기 1번</span><span style="display:block;font-weight:600;margin-top:1px">한강 러닝 · 6분 페이스</span><span class="sub">여의나루역 2번 출구 · 11.8 (일) 08:00</span></span></a>`:''),bd=>{
+   const w=bd.querySelector('[data-wait]');if(w)w.onclick=e=>{e.preventDefault();closeSheet();setTimeout(()=>ACT.waitlist(),380)}})},
  waitlist(){sheet('대기 1번이에요',`<p class="sh-p">한강 러닝 · 6분 페이스 · 11.8 (일) 08:00</p><p class="sh-p">자리가 나면 바로 알려드려요. 알림을 받고 30분 안에 결제하면 자리가 확정돼요. 결제는 자리가 났을 때만 해요.</p><button class="sh-cta ghost" data-x="1">대기 그대로 두기</button><button class="sh-cta" style="background:#fff;color:#E0442E;border:1px solid #F2F4F6" data-cancel="1">대기 취소하기</button>`,bd=>{
   bd.querySelector('[data-x]').onclick=()=>closeSheet();bd.querySelector('[data-cancel]').onclick=()=>{closeSheet();toast('대기를 취소했어요')}})},
  review(){if(ME.reviewed){toast('이미 후기를 남겼어요. 고마워요!');return}
   sheet('을지로 노포 후기',`<p class="sh-p" style="text-align:center;margin:4px 0 0">다은 호스트의 을지로 노포 · 여섯 명, 어땠어요?</p><div class="stars">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i}점">★</button>`).join('')}</div><textarea class="sh-in" id="rv" placeholder="좋았던 점을 짧게 남겨 주세요 (다음에 오는 분들께 보여요)"></textarea><button class="sh-cta" id="rvgo" disabled>후기 남기기</button>`,bd=>{
    let s=0;const btn=bd.querySelector('#rvgo'),ta=bd.querySelector('#rv');const ok=()=>btn.disabled=!(s&&ta.value.trim().length>=2);
    bd.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{s=+b.dataset.s;bd.querySelectorAll('[data-s]').forEach(x=>{x.classList.toggle('on',+x.dataset.s<=s)});b.style.transform='scale(1.2)';setTimeout(()=>b.style.transform='',150);buzz(4);ok()}));
-   ta.addEventListener('input',ok);btn.addEventListener('click',()=>{ME.reviewed=true;closeSheet();toast('후기를 남겼어요. 고마워요!');buzz([8,40,8]);const pg=top();pg&&pg._inst&&renderInto(pg)})})},
- likes(){const L=MEETS.filter(m=>ME.likes.has(m[0]));sheet(`찜한 모임 ${L.length}개`,L.length?L.map(meetRow2).join(''):'<div class="empty-x">아직 찜한 모임이 없어요.<br>둘러보기에서 ♡를 눌러 보세요.</div>')},
- myreviews(){sheet('내 후기',ME.reviewed?`<div style="padding:8px 0"><div style="font-size:13px;font-weight:700">을지로 노포 · 여섯 명 <span style="color:#FFB800">★★★★★</span></div><p class="sh-p" style="margin-top:6px">방금 남긴 후기예요.</p></div>`:`<div class="empty-x">아직 남긴 후기가 없어요.<br>내 모임 > 지난 모임에서 남길 수 있어요.</div><button class="sh-cta" data-go2="1">후기 쓰러 가기</button>`,bd=>{const b=bd.querySelector('[data-go2]');if(b)b.onclick=()=>go('MyMeet')})},
- stamps(){const P=[['을지로','🍖',1],['반포','🏃',0],['서촌','📖',0],['성수','🍸',0],['한남','🍷',0],['여의도','🌊',0]];
-  sheet('동네 도장',`<p class="sh-p">모임에 다녀온 동네마다 도장이 찍혀요. 1개 모았어요.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px">${P.map(p=>`<div style="aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;border:2px ${p[2]?'solid #E0442E':'dashed #E5E8EB'};background:${p[2]?'#FFF1EE':'#fff'};color:${p[2]?'#E0442E':'#B0B8C1'}"><span><span style="font-size:26px;filter:${p[2]?'none':'grayscale(1) opacity(.4)'}">${p[1]}</span><b style="display:block;font-size:13px;margin-top:2px">${p[0]}</b></span></div>`).join('')}</div>`)},
- again(){sheet('다시 한 테이블',`<p class="sh-p">같은 테이블이었던 사람 중 서로 "또 만나요"를 누르면 다음 모임에 같은 테이블로 앉혀 드려요.</p>`+[['다은','을지로 노포 · 호스트'],['준','을지로 노포'],['하린','을지로 노포']].map((p,i)=>`<div class="sh-row"><span class="sh-ic" style="border-radius:50%;background:#FFF1EE;color:#E0442E;font-weight:800">${p[0][0]}</span><span style="flex:1"><b style="font-weight:600">${p[0]}</b><span class="sub">${p[1]}</span></span><button class="again-b" style="height:34px;padding:0 12px;border-radius:17px;background:#F2F4F6;font-size:13px;font-weight:700">또 만나요</button></div>`).join(''),bd=>{
+   ta.addEventListener('input',ok);btn.addEventListener('click',()=>{ME.reviewed=true;save();closeSheet();toast('후기를 남겼어요. 고마워요!');buzz([8,40,8]);const pg=top();pg&&pg._inst&&renderInto(pg)})})},
+ likes(){const L=MEETS.filter(m=>ME.likes.has(m[0]));sheet(`찜한 모임 ${L.length}개`,L.length?L.map(m=>meetRow2(m)).join(''):'<div class="empty-x">아직 찜한 모임이 없어요.<br>둘러보기에서 ♡를 눌러 보세요.</div>')},
+ myreviews(){sheet('내 후기',ME.reviewed?`<div style="padding:8px 0"><div style="font-size:13px;font-weight:700">을지로 노포 · 여섯 명 <span style="color:#FFB800">★★★★★</span></div><p class="sh-p" style="margin-top:6px">방금 남긴 후기예요.</p></div>`:(ME.sample?`<div class="empty-x">아직 남긴 후기가 없어요.<br>내 모임 > 지난 모임에서 남길 수 있어요.</div><button class="sh-cta" data-go2="1">후기 쓰러 가기</button>`:`<div class="empty-x">아직 남긴 후기가 없어요.<br>모임에 다녀온 뒤에 남길 수 있어요.</div>`),bd=>{const b=bd.querySelector('[data-go2]');if(b)b.onclick=()=>go('MyMeet')})},
+ stamps(){const P=[['을지로','🍖',ME.sample?1:0],['반포','🏃',0],['서촌','📖',0],['성수','🍸',0],['한남','🍷',0],['여의도','🌊',0]];
+  sheet('동네 도장',`<p class="sh-p">모임에 다녀온 동네마다 도장이 찍혀요. ${ME.sample?'1개 모았어요.':'첫 모임에 다녀오면 첫 도장이 찍혀요.'}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px">${P.map(p=>`<div style="aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;border:2px ${p[2]?'solid #E0442E':'dashed #E5E8EB'};background:${p[2]?'#FFF1EE':'#fff'};color:${p[2]?'#E0442E':'#B0B8C1'}"><span><span style="font-size:26px;filter:${p[2]?'none':'grayscale(1) opacity(.4)'}">${p[1]}</span><b style="display:block;font-size:13px;margin-top:2px">${p[0]}</b></span></div>`).join('')}</div>`)},
+ again(){sheet('다시 한 테이블',`<p class="sh-p">같은 테이블이었던 사람 중 서로 "또 만나요"를 누르면 다음 모임에 같은 테이블로 앉혀 드려요.</p>`+(ME.sample?'':'<div class="empty-x" style="padding:28px 20px 36px">모임에 다녀오면 같은 테이블이었던<br>사람들이 여기에 보여요.</div>')+(ME.sample?[['다은','을지로 노포 · 호스트'],['준','을지로 노포'],['하린','을지로 노포']]:[]).map((p,i)=>`<div class="sh-row"><span class="sh-ic" style="border-radius:50%;background:#FFF1EE;color:#E0442E;font-weight:800">${p[0][0]}</span><span style="flex:1"><b style="font-weight:600">${p[0]}</b><span class="sub">${p[1]}</span></span><button class="again-b" style="height:34px;padding:0 12px;border-radius:17px;background:#F2F4F6;font-size:13px;font-weight:700">또 만나요</button></div>`).join(''),bd=>{
    bd.querySelectorAll('.again-b').forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.on!=='1';b.dataset.on=on?'1':'0';b.textContent=on?'✓ 보냈어요':'또 만나요';b.style.background=on?'#E0442E':'#F2F4F6';b.style.color=on?'#fff':'';buzz(5)}))})},
  all(){ACT.again()},
  notiset(){settingsSheet()},
@@ -3105,35 +3273,46 @@ const ACT={
 screens.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.dataset.seg)return;e.preventDefault();e.stopPropagation();buzz(5);ACT[el.dataset.act]&&ACT[el.dataset.act](el)},true);
 
 function friendSheet(){sheet('같이 갈 친구가 있어요',`<p class="sh-p">친구에게 이 모임 링크를 보내 주세요. 친구도 신청하면 같은 테이블에 앉혀 드려요.</p><input class="sh-in" id="fn" placeholder="친구 이름 (같은 테이블 요청용)" maxlength="8"><button class="sh-cta" id="fs">링크 보내기</button><button class="sh-cta ghost" id="fc">링크 복사</button>`,bd=>{
- bd.querySelector('#fs').onclick=async()=>{const n=bd.querySelector('#fn').value.trim();await share('모도 나이트 · 강남');if(n)setTimeout(()=>toast(`${n}님과 같은 테이블로 요청했어요`),400)};
+ bd.querySelector('#fs').onclick=async()=>{const n=bd.querySelector('#fn').value.trim();await share(CUR().title);if(n)setTimeout(()=>toast(`${n}님과 같은 테이블로 요청했어요`),400)};
  bd.querySelector('#fc').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);toast('링크를 복사했어요')}catch(e){toast(SITE)}}})}
-function notiSheet(){sheet('알림',[['🎟','입장권이 도착했어요','모도 나이트 · 강남 · 방금'],['📍','장소는 내일 오후 6시에 열려요','모도 나이트 · 강남 · 1시간 전'],['🏃','대기 1번이에요','한강 러닝 · 6분 페이스 · 어제'],['✍️','을지로 노포는 어땠어요?','후기를 남겨 주세요 · 3일 전']].map((n,i)=>`<button class="sh-row" data-n="${i}"><span class="sh-ic">${n[0]}</span><span style="flex:1"><b style="font-weight:600">${n[1]}</b><span class="sub">${n[2]}</span></span></button>`).join(''),bd=>{
- bd.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.n;if(i<2)go('Ticket');else if(i===2){closeSheet();setTimeout(()=>ACT.waitlist(),380)}else{closeSheet();setTimeout(()=>ACT.review(),380)}}))})}
+function notiSheet(){const N=[];const b=ME.booked[0],t=b&&meetById(b.id).title;
+ if(b){N.push(['🎟','입장권이 도착했어요',t+' · 방금','ticket'],['📍','장소는 모임 전날 오후 6시에 열려요',t+' · 방금','ticket'])}
+ if(ME.sample){N.push(['🏃','대기 1번이에요','한강 러닝 · 6분 페이스 · 어제','wait'],['✍️','을지로 노포는 어땠어요?','후기를 남겨 주세요 · 3일 전','review'])}
+ else N.push(['🏷','이름표가 완성됐어요','200P를 받았어요 · 오늘','tag']);
+ sheet('알림',N.map((n,i)=>`<button class="sh-row" data-n="${n[3]}"><span class="sh-ic">${n[0]}</span><span style="flex:1"><b style="font-weight:600">${esc(n[1])}</b><span class="sub">${esc(n[2])}</span></span></button>`).join(''),bd=>{
+ bd.querySelectorAll('[data-n]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.n;if(k==='ticket'){ME.meet=meetById(b.id);go('Ticket')}else if(k==='tag')go('Onb2-9-Nametag');else{closeSheet();setTimeout(()=>ACT[k==='wait'?'waitlist':'review'](),380)}}))})}
 function settingsSheet(){const S=ME.set=ME.set||{a:true,b:true,c:false};
  sheet('설정',[['a','모임 알림','장소 공개, 시작 전 알림'],['b','자리 났어요 알림','대기 중인 모임에 자리가 나면'],['c','혜택 알림','쿠폰, 새 모임 소식']].map(r=>`<div class="sh-row"><span style="flex:1"><b style="font-weight:600">${r[1]}</b><span class="sub">${r[2]}</span></span><button class="sw ${S[r[0]]?'on':''}" data-k="${r[0]}" role="switch" aria-checked="${S[r[0]]}" aria-label="${r[1]}"></button></div>`).join('')+
  `<button class="sh-row" data-nt="1"><span style="flex:1;font-weight:600">내 이름표 고치기</span><span class="r">›</span></button><button class="sh-row" data-out="1"><span style="flex:1;font-weight:600;color:#6B7684">처음부터 다시 해 보기</span><span class="r">›</span></button>`,bd=>{
-  bd.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;S[k]=!S[k];b.classList.toggle('on',S[k]);b.setAttribute('aria-checked',S[k]);buzz(4)}));
+  bd.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;S[k]=!S[k];b.classList.toggle('on',S[k]);b.setAttribute('aria-checked',S[k]);buzz(4);save()}));
   bd.querySelector('[data-nt]').onclick=()=>go('Onb2-9-Nametag');
-  bd.querySelector('[data-out]').onclick=()=>{Object.assign(ME,{name:'',goals:[],size:null,tastes:[],q:null,gender:null,rules:false});go('Onb2-1-Welcome')}})}
+  bd.querySelector('[data-out]').onclick=()=>{resetMe();go('Onb2-1-Welcome')}})}
 function couponSheet(){sheet('쿠폰함 1장',`<div style="display:flex;border-radius:16px;overflow:hidden;border:1px solid #FFD9D2;margin:4px 0"><div style="flex:1;padding:16px"><span style="font-size:12px;font-weight:700;color:#E0442E">첫 모임 쿠폰</span><b style="display:block;font-size:24px;font-weight:800;margin-top:4px">3,000원</b><span class="sub" style="font-size:13px;color:#8B95A1">3만 원 이상 모임 · 12.31까지</span></div><div style="width:76px;background:#FFF1EE;display:grid;place-items:center;border-left:2px dashed #FFD9D2;color:#E0442E;font-weight:800;font-size:13px">사용<br>가능</div></div><p class="sh-p" style="margin-top:12px;font-size:12px;color:#B0B8C1">결제할 때 자동으로 적용돼요. 데모용 예시예요.</p><button class="sh-cta" data-ex="1">쓸 수 있는 모임 보기</button>`,bd=>{bd.querySelector('[data-ex]').onclick=()=>go('Explore')})}
-function pointSheet(){sheet('포인트 1,200P',[['후기 남기기','+500P','10.13'],['첫 모임 참석','+500P','10.12'],['이름표 완성','+200P','10.10']].map(r=>`<div class="sh-row"><span style="flex:1"><b style="font-weight:600">${r[0]}</b><span class="sub">${r[2]}</span></span><b style="color:#E0442E">${r[1]}</b></div>`).join('')+`<p class="sh-p" style="margin-top:10px">1P = 1원처럼 결제에 쓸 수 있어요.</p>`)}
+function pointSheet(){sheet(ME.sample?'포인트 1,200P':'포인트 200P',(ME.sample?[['후기 남기기','+500P','10.13'],['첫 모임 참석','+500P','10.12'],['이름표 완성','+200P','10.10']]:[['이름표 완성','+200P','오늘']]).map(r=>`<div class="sh-row"><span style="flex:1"><b style="font-weight:600">${r[0]}</b><span class="sub">${r[2]}</span></span><b style="color:#E0442E">${r[1]}</b></div>`).join('')+`<p class="sh-p" style="margin-top:10px">1P = 1원처럼 결제에 쓸 수 있어요.</p>`)}
 function paySheet(){sheet('결제 수단',[['💳','토스페이','기본 결제 수단',true],['🟡','카카오페이','',false],['🏦','신용·체크카드','',false]].map((r,i)=>`<button class="sh-row" data-pm="${i}"><span class="sh-ic">${r[0]}</span><span style="flex:1"><b style="font-weight:600">${r[1]}</b>${r[2]?`<span class="sub">${r[2]}</span>`:''}</span><span class="r" style="color:#E0442E;font-weight:800">${r[3]?'✓':''}</span></button>`).join(''),bd=>{
  bd.querySelectorAll('[data-pm]').forEach(b=>b.addEventListener('click',()=>{bd.querySelectorAll('[data-pm] .r').forEach(x=>x.textContent='');b.querySelector('.r').textContent='✓';const n=b.querySelector('b').textContent;bd.querySelectorAll('.sub').forEach(s=>{if(s.textContent==='기본 결제 수단')s.remove()});b.querySelector('b').insertAdjacentHTML('afterend','<span class="sub">기본 결제 수단</span>');buzz(4);toast(n+'로 바꿨어요')}))})}
 
-/* 입장권: slide to check in */
-function slideCheckin(page){const lab=[...page.querySelectorAll('div,span')].find(d=>d.children.length<=2&&/^밀어서 체크인/.test(d.textContent.trim()));if(!lab)return;
- let track=lab;for(let i=0;i<3&&track;i++){if((track.getAttribute('style')||'').includes('border-radius'))break;track=track.parentElement}
- if(!track||track._sl)return;track._sl=1;track.style.position=track.style.position||'relative';track.style.overflow='hidden';track.style.touchAction='none';
- const knob=document.createElement('div');knob.setAttribute('style','position:absolute;left:4px;top:50%;width:48px;height:calc(100% - 8px);max-height:52px;transform:translateY(-50%);border-radius:999px;background:#E0442E;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:2;cursor:grab');
- knob.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';track.appendChild(knob);
- let x0=null,dx=0;const max=()=>track.clientWidth-knob.offsetWidth-8;
- const set=v=>{knob.style.left=4+v+'px';lab.style.opacity=String(1-v/max())};
- knob.addEventListener('pointerdown',e=>{if(track._done)return;x0=e.clientX;knob.setPointerCapture(e.pointerId);knob.style.transition='none';e.stopPropagation()});
- knob.addEventListener('pointermove',e=>{if(x0==null)return;const k=track.getBoundingClientRect().width/track.offsetWidth;dx=Math.max(0,Math.min(max(),(e.clientX-x0)/k));set(dx);e.stopPropagation()});
- const end=()=>{if(x0==null)return;x0=null;knob.style.transition='left .25s';
-  if(dx>max()*.85){set(max());track._done=1;buzz([10,40,18]);track.classList.add('chk-done');track.style.transition='background .3s';knob.innerHTML='✓';knob.style.background='#fff';knob.style.color='#00A86B';lab.style.opacity='1';lab.style.color='#fff';lab.textContent='체크인 완료 · 즐거운 시간 보내세요';lab.style.paddingLeft='48px';toast('체크인했어요')}
-  else{dx=0;set(0)}};
+/* 입장권: slide the white knob across to check in */
+function slideCheckin(page){const track=[...page.querySelectorAll('div')].find(d=>d.children.length===3&&(d.getAttribute('style')||'').includes('border-radius: 30px')&&/체크인/.test(d.textContent));
+ if(!track||track._sl)return;track._sl=1;const [fill,lab,knob]=track.children,id=CUR().id;
+ track.style.touchAction='none';knob.style.touchAction='none';knob.style.cursor='grab';knob.style.zIndex=2;lab.style.transition='opacity .15s';
+ const max=()=>track.clientWidth-knob.offsetWidth-8;
+ const set=v=>{knob.style.left=4+v+'px';fill.style.width=60+v+'px';lab.style.opacity=String(Math.max(0,1-v/(max()*.6)))};
+ const done=quiet=>{track._done=1;knob.style.transition=fill.style.transition=quiet?'none':'left .25s, width .25s';knob.style.left='calc(100% - 56px)';fill.style.width='100%';knob.style.cursor='default';
+  knob.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0442E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  lab.textContent='체크인 완료';lab.style.color='#fff';lab.style.opacity='1';lab.style.paddingRight='52px'};
+ if(ME.checked[id]){done(true);return}
+ let x0=null,dx=0,moved=false;const ease='cubic-bezier(.32,.72,0,1)';
+ knob.addEventListener('pointerdown',e=>{if(track._done)return;x0=e.clientX;dx=0;moved=false;try{knob.setPointerCapture(e.pointerId)}catch(_){ }knob.style.transition=fill.style.transition='none';e.stopPropagation()});
+ knob.addEventListener('pointermove',e=>{if(x0==null)return;const k=track.getBoundingClientRect().width/track.offsetWidth;dx=Math.max(0,Math.min(max(),(e.clientX-x0)/k));if(dx>4)moved=true;set(dx);e.stopPropagation()});
+ const back=()=>{knob.style.transition=fill.style.transition=`left .3s ${ease}, width .3s ${ease}`;set(0)};
+ const end=()=>{if(x0==null)return;x0=null;
+  if(dx>max()*.8){ME.checked[id]=1;save();done();buzz([10,40,18]);toast('체크인했어요. 즐거운 시간 보내세요')}
+  else{back();if(!moved)nudge()}};
+ /* a tap shows which way to slide */
+ const nudge=()=>{if(track._done)return;knob.style.transition=fill.style.transition=`left .18s ${ease}, width .18s ${ease}`;set(22);setTimeout(back,190)};
  knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);
+ lab.addEventListener('click',nudge);
  ['touchstart','touchmove'].forEach(t=>knob.addEventListener(t,e=>e.stopPropagation(),{passive:true}))}
 
 /* variant screens: a pill back to the list */
@@ -3157,7 +3336,9 @@ function fixImgs(page){page.querySelectorAll('img').forEach(i=>{const s=i.getAtt
  page.querySelectorAll('[style*="url("]').forEach(e=>{const st=e.getAttribute('style');const n=st.replace(/url\((['"]?)img\/([0-9a-f]{32})\1\)/g,'url($1img/$2.jpg$1)');if(n!==st)e.setAttribute('style',n)})}
 
 /* ---------- boot ---------- */
-const first=screen('Onb2-1-Welcome');screens.appendChild(first);stack.push(first);first._mode='root';
+if(/[?#&]new\b/.test(location.search+location.hash)){try{sessionStorage.removeItem(SKEY)}catch(e){}}
+const resumed=load()&&ME.onboarded;
+const first=screen(resumed?'Main':'Onb2-1-Welcome');screens.appendChild(first);stack.push(first);first._mode='root';
 light(true);
 setTimeout(()=>buzz(12),504);
 setTimeout(()=>{$('#splash').classList.add('out');light(!!top()._light);setTimeout(()=>$('#splash').remove(),600)},1500);
